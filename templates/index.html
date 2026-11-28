@@ -283,6 +283,29 @@ header {
 .campaign-item.has-cover .del-campaign-btn:hover { background: var(--danger); color: #fff; }
 .campaign-item.has-cover .rename-campaign-btn:hover { color: var(--accent); }
 
+/* Tentacle style (Settings → Appearance, saved as tentacle_style). The
+   body carries tentacles-<style>; "original" adds nothing. */
+body.tentacles-outline .cth-arms { filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px rgba(0, 0, 0, .9)); }
+body.tentacles-outline .cthulhu-mark .cth-skin { stroke: #050807; stroke-width: 1; stroke-opacity: .9; }
+body.tentacles-glow .cth-arms { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)) drop-shadow(0 0 3px rgba(70, 255, 170, .75)); }
+body.tentacles-glow .cthulhu-mark .cth-skin { stroke: #7fe8bb; stroke-width: .8; stroke-opacity: .9; }
+body.tentacles-pale .cth-arms linearGradient stop:nth-child(1) { stop-color: #9cc2ad; }
+body.tentacles-pale .cth-arms linearGradient stop:nth-child(2) { stop-color: #557a66; }
+body.tentacles-pale .cth-arms linearGradient stop:nth-child(3) { stop-color: #263a30; }
+body.tentacles-pale .cth-arms { filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px rgba(0, 0, 0, .85)); }
+body.tentacles-pale .cthulhu-mark .cth-skin { stroke: #0a120e; stroke-width: .8; stroke-opacity: .9; }
+body.tentacles-dim .campaign-item.active.has-cover, body.tentacles-dim .campaign-item.active.has-cover:hover {
+  background:
+    radial-gradient(ellipse 60px 46px at 12px 55%, rgba(60, 200, 140, .22), transparent 70%),
+    linear-gradient(90deg, rgba(8, 20, 40, .92) 0%, rgba(8, 20, 40, .78) 60%, rgba(8, 20, 40, .55) 100%),
+    var(--cover) center / cover no-repeat, var(--bg3);
+}
+/* Settings preview: a copy of the selected row. Its SVG gets its own ids
+   (the sidebar's sit in a hidden tab while Settings is open) */
+.tentacle-preview { width: 260px; max-width: 100%; margin-top: 12px; border: 1px solid var(--border); pointer-events: none; }
+.tentacle-preview .campaign-item { border-bottom: none; }
+.tentacle-preview .cthulhu-mark .cth-skin { fill: url(#cthArmPreview); filter: url(#cthFleshPreview); }
+
 .campaign-item.dragging { opacity: 0.4; }
 .campaign-item.drag-over-campaign { border-top: 2px solid var(--accent); }
 
@@ -1374,6 +1397,7 @@ input:focus { outline: none; border-color: var(--accent); }
 /* ── Settings Tab ── */
 #settings-tab {
   flex-direction: column;
+  overflow-y: auto;
   padding: 32px;
   gap: 24px;
   max-width: 600px;
@@ -1677,6 +1701,21 @@ input:focus { outline: none; border-color: var(--accent); }
       <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
       <div class="status-msg" id="settingsStatus"></div>
     </div>
+    <div class="import-section">
+      <h2>Appearance</h2>
+      <div class="form-group" style="margin-bottom:4px">
+        <label>Cthulhu's tentacles (selected campaign)</label>
+        <select id="settingsTentacles" onchange="saveTentacleStyle(this.value)" style="width:100%;padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:14px;">
+          <option value="original">Original: dark, painted flesh</option>
+          <option value="outline">Dark outline: black edge and shadow</option>
+          <option value="glow">Eldritch glow: pale green edge with a green glow</option>
+          <option value="pale">Paler skin with outline</option>
+          <option value="dim">Darker cover art behind them</option>
+        </select>
+      </div>
+      <div class="tentacle-preview" id="tentaclePreview" aria-hidden="true"></div>
+      <div class="status-msg" id="appearanceStatus"></div>
+    </div>
   </div>
 </div>
 
@@ -1708,7 +1747,7 @@ input:focus { outline: none; border-color: var(--accent); }
 
     <h3>Getting started</h3>
     <ol>
-      <li><strong>Settings:</strong> enter your ElevenLabs API key and a voice ID, and choose a voice model.</li>
+      <li><strong>Settings:</strong> enter your ElevenLabs API key and a voice ID, and choose a voice model. Under <em>Appearance</em> you can pick how Cthulhu's tentacles look on the selected campaign.</li>
       <li><strong>Import → Download from FFG:</strong> pick a campaign. The app downloads the official guide PDF and pulls out every read-aloud passage, grouped by scenario. You can also upload a PDF yourself.</li>
       <li><strong>Import → ArkhamDB cards:</strong> select the campaign's packs to add the agenda and act card texts (front and back) to each scenario.</li>
       <li><strong>Check the text before generating audio.</strong> Generation uses ElevenLabs credits, so make sure the passages read right first.</li>
@@ -1868,7 +1907,8 @@ let currentCampaignId = null;
 let currentCampaignData = null;
 let currentPlayingEntry = null;
 const campaignNames = {};
-const campaignHasGuide = {};  // imported from a Fantasy Flight guide → can be re-read and merged
+const campaignHasGuide = {};
+let libraryCampaigns = [];  // imported from a Fantasy Flight guide → can be re-read and merged
 
 // Cthulhu marker for the selected campaign: painted head (side view) + inline
 // SVG arms (inline so they can animate). Eye positions are % of the image.
@@ -1877,22 +1917,27 @@ let cthulhuArmsSvg = '';
 let cthulhuShownFor = null;
 fetch('/static/cthulhu-arms.svg').then(r => r.ok ? r.text() : '').then(svg => {
   cthulhuArmsSvg = svg;
-  const active = document.querySelector('.campaign-item.active');
+  const active = document.querySelector('#campaignList .campaign-item.active');
   if (active && svg && !active.querySelector('.cthulhu-mark')) addCthulhu(active, currentCampaignId);
+  renderTentaclePreview();
 }).catch(() => {});
 
-function addCthulhu(el, campaignId) {
+function addCthulhu(el, campaignId, preview = false) {
   if (!cthulhuArmsSvg) return;
   const eyes = CTHULHU_ART.eyes.map(([x, y, size]) =>
     `<span class="cth-eye-glow${size ? ' ' + size : ''}" style="left:${x}%;top:${y}%"></span>`).join('');
+  const arms = preview
+    ? cthulhuArmsSvg.replace('id="cthArm"', 'id="cthArmPreview"').replace('id="cthFlesh"', 'id="cthFleshPreview"')
+    : cthulhuArmsSvg;
   el.insertAdjacentHTML('afterbegin', `
     <div class="cthulhu-mark" aria-hidden="true">
-      ${cthulhuArmsSvg}
+      ${arms}
       <div class="cth-art"><img src="${CTHULHU_ART.src}" alt="">${eyes}</div>
     </div>`);
   // Stretch rather than crop when the sidebar is narrower than the 260px the arms are drawn for
-  const arms = el.querySelector('.cthulhu-mark svg');
-  if (arms) arms.setAttribute('preserveAspectRatio', 'none');
+  const svg = el.querySelector('.cthulhu-mark svg');
+  if (svg) svg.setAttribute('preserveAspectRatio', 'none');
+  if (preview) return;
   if (cthulhuShownFor === campaignId) el.querySelector('.cthulhu-mark').classList.add('no-grow');
   cthulhuShownFor = campaignId;
 }
@@ -1947,6 +1992,7 @@ async function loadLibrary() {
     return;
   }
 
+  libraryCampaigns = campaigns;
   campaigns.forEach((c, idx) => {
     campaignNames[c.id] = c.full_name;
     campaignHasGuide[c.id] = !!c.has_guide;
@@ -1973,7 +2019,7 @@ async function loadLibrary() {
     });
     el.addEventListener('dragend', () => {
       el.classList.remove('dragging');
-      document.querySelectorAll('.campaign-item.drag-over-campaign').forEach(x => x.classList.remove('drag-over-campaign'));
+      document.querySelectorAll('#campaignList .campaign-item.drag-over-campaign').forEach(x => x.classList.remove('drag-over-campaign'));
       dragCampaignId = null;
     });
     el.addEventListener('dragover', (e) => {
@@ -1991,7 +2037,7 @@ async function loadLibrary() {
       if (!dragCampaignId || dragCampaignId === c.id) return;
       const srcId = dragCampaignId;
       dragCampaignId = null;
-      const items = document.querySelectorAll('.campaign-item');
+      const items = document.querySelectorAll('#campaignList .campaign-item');
       const order = [];
       items.forEach(item => {
         if (item.dataset.id === srcId) return;
@@ -2012,7 +2058,7 @@ async function loadLibrary() {
 async function selectCampaign(id) {
   if (id !== currentCampaignId) playScenario = null;
   currentCampaignId = id;
-  document.querySelectorAll('.campaign-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('#campaignList .campaign-item').forEach(el => el.classList.remove('active'));
   if (event.currentTarget) event.currentTarget.classList.add('active');
 
   const res = await fetch(`/api/campaign/${id}`);
@@ -3649,6 +3695,55 @@ async function loadSettings() {
     : 'sk_...';
   document.getElementById('settingsVoiceId').value = s.voice_id || '';
   document.getElementById('settingsModel').value = s.model_id || 'eleven_v4';
+  applyTentacleStyle(s.tentacle_style);
+}
+
+// ── Appearance: tentacle style ──
+const TENTACLE_STYLES = ['original', 'outline', 'glow', 'pale', 'dim'];
+
+function applyTentacleStyle(style) {
+  if (TENTACLE_STYLES.indexOf(style) < 0) style = 'original';
+  TENTACLE_STYLES.forEach(s => document.body.classList.remove('tentacles-' + s));
+  document.body.classList.add('tentacles-' + style);
+  const select = document.getElementById('settingsTentacles');
+  if (select) select.value = style;
+  renderTentaclePreview();
+}
+
+async function saveTentacleStyle(style) {
+  applyTentacleStyle(style);
+  const status = document.getElementById('appearanceStatus');
+  try {
+    const res = await fetch('/api/settings', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tentacle_style: style }),
+    });
+    if (!res.ok) throw new Error(res.status);
+    status.textContent = 'Saved. Applies on every device.';
+    status.className = 'status-msg success';
+  } catch (e) {
+    status.textContent = 'Could not save the style.';
+    status.className = 'status-msg error';
+  }
+  setTimeout(() => { status.textContent = ''; }, 3000);
+}
+
+// The selected campaign's row (or the first with cover art) as it would look
+function renderTentaclePreview() {
+  const box = document.getElementById('tentaclePreview');
+  if (!box) return;
+  const c = libraryCampaigns.filter(x => x.id === currentCampaignId && x.cover)[0]
+    || libraryCampaigns.filter(x => x.cover)[0] || libraryCampaigns[0];
+  box.innerHTML = '';
+  if (!c || !cthulhuArmsSvg) { box.style.display = 'none'; return; }
+  box.style.display = '';
+  const el = document.createElement('div');
+  el.className = 'campaign-item active' + (c.cover ? ' has-cover' : '');
+  if (c.cover) el.style.setProperty('--cover', `url("${c.cover}")`);
+  el.innerHTML = `<div class="campaign-info"><div class="name">${escHtml(c.full_name)}</div></div>`;
+  addCthulhu(el, c.id, true);
+  box.appendChild(el);
 }
 
 async function saveSettings() {
@@ -3929,6 +4024,7 @@ async function loadCredits() {
 
 // ── Init ──
 loadLibrary();
+fetch('/api/settings').then(r => r.ok ? r.json() : {}).then(s => applyTentacleStyle(s.tentacle_style)).catch(() => {});
 loadCredits();
 setInterval(loadCredits, 60000);
 </script>
