@@ -7,7 +7,9 @@ from extract import (
     _detect_entry_label,
     _ends_sentence,
     _entry_sort_key,
+    _join_label_runs,
     _looks_like_non_narrative,
+    _make_labels_unique,
     _precedes_header,
 )
 
@@ -26,6 +28,11 @@ from extract import (
     ("Dream 8.Dream 11:", "Dream 11"),
     ("Dream 10.Dream 12:", "Dream 12"),
     ("Dr. Francis Morgan’s Notes:", "Dr. Francis Morgan’s Notes"),
+    # the end of a sentence glued on: "…You may embark.Special Delivery 2:"
+    ("embark.Special Delivery 2:", "Special Delivery 2"),
+    ("The Bomoh 4.The Bomoh 3:", "The Bomoh 3"),
+    ("Read only if an investigator has the Criminal trait:", None),
+    ("No matter what:", None),
     # supply-point table rows
     ("4 investigators:", None),
     # game-mechanics instructions are not labels
@@ -50,6 +57,10 @@ def test_detect_entry_label(bold, expected):
     "Sebastien Moreau is not listed under VIPs Interviewed or VIPs Slain.",
     "(The Path to Carcosa #59) to their deck.",
     "(Scion of Yig) and Alejandro Vela (Or, Is He?) Note: These cards are double-sided…",
+    "(In future scenarios, The Eye of Ravens begins play attached to the investigator…",
+    "(If The Red-Gloved Man is the bearer of any keys, attach them only to his enemy version.)",
+    "(i.e., an effect that deals 3 damage to each enemy at a location does not expose…",
+    "Note that the following characters may vote “yea,” but do not have enemy cards…",
 ])
 def test_non_narrative_filtered(text):
     assert _looks_like_non_narrative(text)
@@ -124,3 +135,65 @@ def test_sort_key_intros_first():
     order = [e["display_label"] for e in sorted(entries, key=_entry_sort_key)]
     assert order == ["Campaign Intro", "Intro", "Intro 2", "Part 1",
                      "If no resolution was reached", "Resolution 1"]
+
+
+def _run(text, style, top, x0=54):
+    return {"text": text, "style": style, "is_narrative": style == "bold_italic",
+            "top": top, "bottom": top + 9, "x0": x0}
+
+
+def test_join_label_runs_trait_names():
+    runs = [_run("Read only if an investigator has the ", "bold", 310),
+            _run("Sorcerer", "bold_italic", 310),
+            _run(" or", "bold", 310),
+            _run("Clairvoyant", "bold_italic", 321),
+            _run(" trait:", "bold", 321),
+            _run("As you study Melati’s aura…", "italic", 321)]
+    out = _join_label_runs(runs)
+    assert out[0]["text"] == "Read only if an investigator has the Sorcerer orClairvoyant trait:"
+    assert out[0]["style"] == "bold"
+    assert out[1]["text"].startswith("As you study")
+
+
+def test_join_label_runs_roman_colon_and_sub_header():
+    out = _join_label_runs([_run("Strange Architecture 2", "bold", 314), _run(":", "regular", 314)])
+    assert [r["text"] for r in out] == ["Strange Architecture 2:"]
+    out = _join_label_runs([_run(" Codex ", "sub_header", 411), _run("Φ", "bold", 412.7),
+                            _run(":", "regular", 412.6), _run(" Servant of Flame", "sub_header", 411)])
+    assert [r["text"] for r in out] == [" Codex Φ: Servant of Flame"]
+    assert out[0]["style"] == "sub_header"
+
+
+def test_join_label_runs_leaves_plain_bold_alone():
+    # bold-italic inside a label that doesn't end in ":" is not joined
+    runs = [_run("Resolution 2 (", "bold", 100), _run("note", "bold_italic", 100),
+            _run(")", "bold", 100), _run("text", "italic", 120)]
+    assert _join_label_runs(runs) == runs
+
+
+def test_make_labels_unique():
+    entries = [
+        {"scenario": "S", "label": "The Trial 1 (if none of the above are true)", "after": "Ece Şahin votes “nay.”"},
+        {"scenario": "S", "label": "The Trial 1 (if none of the above are true)", "after": "Thorne abstains."},
+        {"scenario": "S", "label": "Dream 1", "after": None},
+        {"scenario": "S", "label": "Dream 1", "after": None},
+        {"scenario": "T", "label": "Dream 1", "after": None},
+    ]
+    _make_labels_unique(entries)
+    assert [e["label"] for e in entries] == [
+        "The Trial 1 (Ece Şahin, if none of the above are true)",
+        "The Trial 1 (Thorne, if none of the above are true)",
+        "Dream 1", "Dream 1 (2)", "Dream 1"]
+
+
+def test_sort_key_numbered_sections():
+    entries = [
+        {"display_label": "Cast a Light 4", "page": 18},
+        {"display_label": "Cast a Light 1", "page": 18},
+        {"display_label": "Dream 10", "page": 20},
+        {"display_label": "Dream 2", "page": 21},
+        {"display_label": "Resolution 1", "page": 19},
+    ]
+    groups = {"Cast a Light": 18, "Dream": 20}
+    order = [e["display_label"] for e in sorted(entries, key=lambda e: _entry_sort_key(e, groups))]
+    assert order == ["Resolution 1", "Cast a Light 1", "Cast a Light 4", "Dream 2", "Dream 10"]

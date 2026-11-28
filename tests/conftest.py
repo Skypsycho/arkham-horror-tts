@@ -17,6 +17,7 @@ GUIDES = {
     "carcosa": "ahc68_campaign_guide_v4-compressed.pdf",
     "forgotten": "ahc73_campaign_guide_v2-compressed.pdf",
     "brethren": "ahc100_campaign_guide-web.pdf",
+    "scarlet": "ahc70_the_scarlet_keys_campaign_guide-compressed.pdf",
 }
 
 _cache = {}

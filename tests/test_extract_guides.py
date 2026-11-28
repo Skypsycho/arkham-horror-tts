@@ -32,6 +32,7 @@ JUNK = [
     ("carcosa", 12, 0),
     ("forgotten", 17, 6),
     ("brethren", 5, 7),
+    ("scarlet", 29, 3),
 ])
 def test_shape(guide, key, scenarios, max_unlabeled):
     g = guide(key)
@@ -40,7 +41,10 @@ def test_shape(guide, key, scenarios, max_unlabeled):
     assert len(unlabeled) <= max_unlabeled, [(s, e["text"][:60]) for s, e in unlabeled]
 
 
-@pytest.mark.parametrize("key", ["zealot", "dunwich", "carcosa", "forgotten", "brethren"])
+ALL = ["zealot", "dunwich", "carcosa", "forgotten", "brethren", "scarlet"]
+
+
+@pytest.mark.parametrize("key", ALL)
 def test_no_rules_text_in_narrative(guide, key):
     bad = []
     for scen, e in guide(key).entries():
@@ -50,15 +54,15 @@ def test_no_rules_text_in_narrative(guide, key):
     assert not bad
 
 
-@pytest.mark.parametrize("key", ["zealot", "dunwich", "carcosa", "forgotten", "brethren"])
+@pytest.mark.parametrize("key", ALL)
 def test_no_stray_card_groups_or_ungrouped(guide, key):
     names = guide(key).names
     assert "Ungrouped" not in names
     for n in names:
-        assert re.match(r"(Scenario|Part|Interlude|Codex|Prologue|Epilogue)", n), n
+        assert re.match(r"(Scenario|Part|Interlude|Codex|Prologue|Epilogue|File #|Status Reports)", n), n
 
 
-@pytest.mark.parametrize("key", ["zealot", "dunwich", "carcosa", "forgotten", "brethren"])
+@pytest.mark.parametrize("key", ALL)
 def test_labels_unique_within_scenario(guide, key):
     for s in guide(key).scenarios:
         labels = [e["label"] for e in s["entries"]]
@@ -231,7 +235,7 @@ def test_forgotten_conditions_not_read(guide):
     g = guide("forgotten")
     for _, e in g.entries():
         assert not e["text"].startswith("If "), e["text"][:80]
-        assert not re.search(r"If the investigators [^.!?]*$", e["text"]), e["text"][-80:]
+        assert not re.search(r"\bIf the investigators [^.!?]*$", e["text"]), e["text"][-80:]
     _, e = g.find("The loss of the Eztli relic weighs heavily")
     assert e["text"].endswith("but for what purpose?")
     _, e = g.find("Your hand traces over the lines carved")
@@ -266,3 +270,123 @@ def test_brethren_intros(guide):
     assert g.labels("Scenario II:")[0] == "Intro"
     # Codex groups never get an "Intro"
     assert "Intro" not in g.labels("Codex: Queen of Ash")
+
+
+def test_brethren_codex_phi(guide):
+    # "Codex" and the name in Teutonic, "Φ" in Arno Bold, ":" in roman
+    g = guide("brethren")
+    assert "Codex Phi: Servant of Flame" in g.labels("Codex: Queen of Ash")
+    assert "Codex Phi: Servant of Flame" in g.labels("Codex: Smoke and Mirrors")
+
+
+def test_brethren_campaign_log_not_in_resolutions(guide):
+    # "In your campaign log, record …" (29 chars of roman) isn't an inline title
+    for _, e in guide("brethren").entries():
+        assert "In your campaign log" not in e["text"], e["display_label"]
+
+
+# ------------------------------------------------- side effects on other guides
+
+def test_numbered_passages_in_order(guide):
+    dreams = [l for l in guide("carcosa").labels("Phantom of Truth") if l.startswith("Dream ")]
+    assert dreams == [f"Dream {n}" for n in range(1, 14)]
+    ends = [l for l in guide("forgotten").labels("Expedition’s End") if l.startswith("Expedition")]
+    assert ends == [f"Expedition’s End {n}" for n in range(1, 6)]
+
+
+def test_design_notes_epigraph_skipped(guide):
+    assert not any(e["text"].startswith("“An’ he says, says he, Mis’ Corey")
+                   for _, e in guide("dunwich").entries())
+
+
+# ------------------------------------------------------------ The Scarlet Keys
+
+def test_scarlet_files_are_scenarios(guide):
+    names = guide("scarlet").names
+    assert names[0] == "File #5–A (Prologue): Riddles and Rain"
+    assert "Interlude: The Foundation" in names
+    # the letter Y is set in Teutonic inside the typewriter title
+    assert "File #56–Y: Without a Trace" in names
+    assert names[-3:] == ["File #59–Z (Finale): Congress of the Keys", "Epilogue", "Status Reports"]
+    assert sum(n.startswith("File #") for n in names) == 26
+
+
+def test_scarlet_letters_are_narrative(guide):
+    # typed letters (9pt typewriter) and the signature are read aloud
+    g = guide("scarlet")
+    _, e = g.find("The dark stifles.")
+    assert "That’s when the letter arrived. Greetings, I hope this letter finds you well." in e["text"]
+    # …signed, then the intro carries on in the right column
+    assert "Come alone. In truth, Li Flint The ticket in the envelope" in e["text"]
+    _, e = g.find("You have only just checked into your lodge in Anchorage")
+    assert "Agents, We have lost contact with several operatives" in e["text"]
+    assert "“October the 4th, 1923:" in e["text"]  # the journal in the next column
+    # the 8pt dossier sidebars are not
+    assert not any("Subject Class:" in e["text"] for _, e in g.entries())
+
+
+def test_scarlet_rules_pages_dropped(guide):
+    g = guide("scarlet")
+    assert not any(e["text"].startswith(("A decoy marks", "(i.e.,", "(In future scenarios",
+                                         "Note that the following", "(If The Red-Gloved"))
+                   for _, e in g.entries())
+    assert g.labels("Riddles and Rain")[0] == "Campaign Intro"
+    assert "Intro" not in g.labels("Riddles and Rain")
+
+
+def test_scarlet_campaign_log_lists_dropped(guide):
+    # italic key lists inside "(…)" of a Campaign Log check
+    for _, e in guide("scarlet").entries():
+        assert "you haven’t seen the last of La Chica Roja, you" not in e["text"]
+        assert not e["text"].startswith(("the cell is assisting", "the cell hid the truth",
+                                         "La Chica Roja is on your side, the cell"))
+
+
+def test_scarlet_dogs_of_war_flow(guide):
+    # p38–40: each intro runs on into the next column/page; the PDF lists the
+    # right column first, so the pieces must be joined by reading position
+    g = guide("scarlet")
+    labels = {e["display_label"]: e["text"] for e in g.scenario("Dogs of War")["entries"]}
+    assert "We have guarded this implement" in labels["Intro 2"]
+    assert "I fought tooth and nail to prevent it from joining our ranks" in labels["Intro 3"]
+    assert "We have guarded this implement" not in labels["Intro 5"]
+    assert "claim the knight’s Key for your own" in labels["Intro 5"]
+    assert "claim the Beast’s Key before the Coterie does" in labels["Intro 7"]
+    assert labels["Intro 4"] == "You agree to help defend the Light of Pharos."
+    assert "Intro 2 (if an investigator has the Miskatonic or Scholar trait)" in labels
+
+
+def test_scarlet_side_story_labels(guide):
+    g = guide("scarlet")
+    assert g.labels("Strange Architecture") == [f"Strange Architecture {n}" for n in range(1, 7)]
+    assert g.labels("Special Delivery") == [f"Special Delivery {n}" for n in range(1, 5)]
+    cast = [l for l in g.labels("Sanguine Shadows") if l.startswith("Cast a Light")]
+    assert cast == [f"Cast a Light {n}" for n in range(1, 8)]
+    bomoh = [l for l in g.labels("Shades of Suffering") if l.startswith("The Bomoh")]
+    assert bomoh[:2] == ["The Bomoh 1", "The Bomoh 1 (if an investigator has the Sorcerer or Clairvoyant trait)"]
+    assert {"The Bomoh 2", "The Bomoh 3", "The Bomoh 4"} <= set(bomoh)
+    ruses = g.labels("Ruses and Reclamation")
+    assert "Ruses and Reclamation 2 (if The Claret Knight stole the Key(s))" in ruses
+    assert len([l for l in ruses if l.startswith("Ruses and Reclamation 2 (if")]) == 10
+    # "Ready only if…" is the guide's own typo
+    assert "Intro (if an investigator has the Wayfarer trait)" in g.labels("On Thin Ice")
+    assert "Intro 2 (if an investigator has the Criminal trait)" in g.labels("Sanguine Shadows")
+
+
+def test_scarlet_trial_votes(guide):
+    g = guide("scarlet")
+    labels = g.labels("Congress of the Keys")
+    assert "The Trial 1 (if Ece trusts the cell)" in labels
+    assert "The Trial 1 (no matter what)" in labels
+    # the condition moves into the label
+    _, e = g.find("Ece steps forward and clears her throat.")
+    # "none of the above" variants are told apart by who votes
+    for who in ["The Claret Knight", "Amaranth", "Thorne", "Aliki", "La Chica Roja"]:
+        assert f"The Trial 1 ({who}, if none of the above are true)" in labels
+    assert not any(l.startswith("Intro 2 (") for l in labels)
+
+
+def test_scarlet_epilogue_and_status_reports(guide):
+    g = guide("scarlet")
+    assert g.labels("Epilogue") == [f"Epilogue {n}" for n in range(1, 6)]
+    assert len(g.labels("Status Reports")) == 8
