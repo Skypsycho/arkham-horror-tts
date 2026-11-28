@@ -54,3 +54,14 @@ def test_ungrouped_becomes_campaign_intro(env):
     assert saved[0]["scenario"] == "Campaign Intro"
     # the audio file keeps its path
     assert saved[0]["entries"][0]["audio_file"] == "The Path To Carcosa/Ungrouped/Entry 1.mp3"
+
+
+def test_audio_path_with_hash_is_served(env, tmp_path):
+    # Scarlet Keys case files: "File #11–B: Dead Heat" → folder with a "#"
+    client, _ = env
+    folder = tmp_path / "audio" / "The Scarlet Keys" / "File #11–B Dead Heat"
+    folder.mkdir(parents=True)
+    (folder / "Intro.mp3").write_bytes(b"ID3")
+    r = client.get("/audio/The%20Scarlet%20Keys/File%20%2311%E2%80%93B%20Dead%20Heat/Intro.mp3")
+    assert r.status_code == 200
+    r.close()

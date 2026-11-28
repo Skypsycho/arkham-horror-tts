@@ -3224,7 +3224,9 @@ function playEntry(audioPath, label, scenario, entryId) {
 
   currentPlayingEntry = entryId;
 
-  audioEl.src = `/audio/${encodeURI(audioPath)}`;
+  // Encode each path part: scenario names can hold "#" (Scarlet Keys "File #11–B"),
+  // which encodeURI leaves as is and the browser would cut off as a fragment
+  audioEl.src = '/audio/' + audioPath.split('/').map(encodeURIComponent).join('/');
   audioEl.play();
 
   document.getElementById('nowPlaying').textContent = label;
