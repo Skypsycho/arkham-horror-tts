@@ -259,6 +259,30 @@ header {
 .campaign-item:hover .rename-campaign-btn { display: flex; }
 .campaign-item .rename-campaign-btn:hover { color: var(--accent); }
 
+/* Cover art: a strip of the guide's first page (covers.py) behind the name,
+   darkened on the left where the name sits. --cover is set per row. */
+.campaign-item.has-cover:not(.active) {
+  min-height: 54px;
+  background: linear-gradient(90deg, rgba(10, 14, 30, .9) 0%, rgba(10, 14, 30, .62) 50%, rgba(10, 14, 30, .2) 100%),
+    var(--cover) center / cover no-repeat, var(--bg2);
+}
+.campaign-item.has-cover:hover {
+  background: linear-gradient(90deg, rgba(10, 14, 30, .8) 0%, rgba(10, 14, 30, .42) 50%, rgba(10, 14, 30, .05) 100%),
+    var(--cover) center / cover no-repeat, var(--bg2);
+}
+.campaign-item.active.has-cover, .campaign-item.active.has-cover:hover {
+  background:
+    radial-gradient(ellipse 60px 46px at 12px 55%, rgba(60, 200, 140, .22), transparent 70%),
+    linear-gradient(90deg, rgba(8, 20, 40, .9) 0%, rgba(8, 20, 40, .55) 55%, rgba(8, 20, 40, .1) 100%),
+    var(--cover) center / cover no-repeat, var(--bg3);
+  box-shadow: inset 0 0 0 1px rgba(201, 169, 89, .45);
+}
+.campaign-item.has-cover .name { text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, .8); }
+.campaign-item.has-cover .rename-campaign-btn,
+.campaign-item.has-cover .del-campaign-btn { background: rgba(10, 14, 30, .7); color: var(--text); }
+.campaign-item.has-cover .del-campaign-btn:hover { background: var(--danger); color: #fff; }
+.campaign-item.has-cover .rename-campaign-btn:hover { color: var(--accent); }
+
 .campaign-item.dragging { opacity: 0.4; }
 .campaign-item.drag-over-campaign { border-top: 2px solid var(--accent); }
 
@@ -1927,7 +1951,8 @@ async function loadLibrary() {
     campaignNames[c.id] = c.full_name;
     campaignHasGuide[c.id] = !!c.has_guide;
     const el = document.createElement('div');
-    el.className = 'campaign-item' + (currentCampaignId === c.id ? ' active' : '');
+    el.className = 'campaign-item' + (currentCampaignId === c.id ? ' active' : '') + (c.cover ? ' has-cover' : '');
+    if (c.cover) el.style.setProperty('--cover', `url("${c.cover}")`);
     el.draggable = true;
     el.dataset.id = c.id;
     el.dataset.idx = idx;

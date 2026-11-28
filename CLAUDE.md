@@ -18,11 +18,13 @@ extract.py              - PDF extraction logic (font-based italic text detection
 generate.py             - ElevenLabs TTS generation (supports model selection)
 arkham_tts.py           - CLI entry point (extract / generate / voices / merge)
 merge.py                - Merge a fresh extraction into an existing, user-edited campaign
+covers.py               - Renders a strip of a guide's first page (cover art) for the sidebar row
 templates/index.html    - Full UI (single file, inline CSS/JS)
 templates/login.html    - Login / first-run account setup page
 data/                   - Campaign JSON files (extracted sections)
 data/_arkhamdb_packs.json - Cached ArkhamDB pack list (with cycle grouping)
 data/_auth.json         - Login account (username, password hash), session secret — never commit
+data/_covers/           - Cover strips per campaign (`<id>-r<COVER_REV>.jpg`), re-rendered from the PDF in uploads/
 audio/                  - Generated audio files in human-readable paths (<Campaign>/<Scenario>/<Entry>.ext)
 uploads/                - Temporarily stored PDFs uploaded via web UI
 settings.json           - ElevenLabs API key, voice ID, model ID
@@ -128,6 +130,7 @@ CLAUDE.md               - This file (project context for Claude Code)
 ### Frontend (`templates/index.html`)
 - Three tabs: Library, Import, Settings; an "i" button after them opens the help dialog (`#helpDialog`, native `<dialog>`). Update its text when the UI changes
 - **Library tab**: campaign sidebar (renameable, reorderable via drag-and-drop), scenario groups with collapsible subgroups, entry cards with inline audio player
+- **Campaign cover art**: each sidebar row shows a strip of its guide's first page (`covers.py`: 640px wide, vertical centre per guide PDF in `GUIDE_CENTERS`, default 0.52 = the art band of the FFG covers) behind a left-to-right dark gradient (`.has-cover`, `--cover` set per row from `cover` in `/api/library`). Rendered on import (`/api/ffg-download`, `/api/extract`, which records the PDF name as `pdf` in `_campaign_meta.json`) or on first request of `/api/campaign/<id>/cover.jpg` when the PDF is in `uploads/` (so existing NAS campaigns get one without re-importing). Night of the Zealot's guide has no cover art: its strip is the teal Arkham Horror banner of page 1. Bump `COVER_REV` after changing a crop so saved covers are re-rendered
 - **Campaigns**: renameable (pencil icon), drag-and-drop reordering, deleteable; display names and order stored in `_campaign_meta.json`. The sidebar shows names only; the audio count is in the library toolbar
 - **Selected campaign marker**: the active row (70px tall) shows the painted side-view Cthulhu head (`static/cthulhu-profile.png`) emerging from the left edge (1.5× the row height with the crown and eyes in view, shoulders cut off below, ~35% past the left edge), with pulsing eye glows (positions are % of the image in `CTHULHU_ART`) and seven tentacle arms (the last two reach to the row's right end and close around the name) inlined from `static/cthulhu-arms.svg` (drawn for 260×70; `preserveAspectRatio="none"` + `width: 100%` stretch them when the sidebar is narrower, e.g. 210px on the tablet). Everything is clipped to the row (`.cthulhu-mark { overflow: hidden }`). Entrance animation (head rises, arms grow) plays only when switching campaigns (`no-grow` class on re-render); honours `prefers-reduced-motion`. To change the arms edit `ARMS` in `tools/cthulhu_svg.py` and run it; to re-cut art run `tools/cutout_checkerboard.py <src> static/cthulhu-profile.png`
 - **Play / Edit modes** (toolbar switch, remembered in localStorage `viewMode`): Edit mode shows the full scenario/subgroup tree with all tools plus a 2-line text preview. Play mode (`renderPlayMode`) shows a list of scenarios; clicking one (`playScenario`) fills the panel with: intro button(s) (ungrouped + `Intros` entries), one big Agenda card and one big Act card, then the other subgroups (Resolutions, Codex…) as collapsible play rows. "‹ Previous" / "Next ›" in the header step to the neighbouring scenario
@@ -196,11 +199,13 @@ python -m pytest -m "not pdf"   # fast unit + ArkhamDB tests only
 - `tests/test_auth.py` — login, setup token, lockout, logout, API key never returned
 - `tests/test_generate_bulk.py` — bulk generation scope, skipping, edits during a job, one job per campaign (fake TTS)
 - `tests/test_merge_endpoint.py` — Update from guide endpoint (preview, apply + backup, non-catalog campaigns)
+- `tests/test_covers.py` — cover strips: render on request / on upload, library URL, cleanup on delete, crop centre
 - `tests/test_merge.py` — merge rules on synthetic campaigns (edits/audio/cards protected, moves, fragments, additions)
 - Run the suite after any change to `extract.py`; fixes for one campaign often regress another
 
 ## API Endpoints
-- `GET /api/library` - List all campaigns with entry/audio counts (respects custom names/order)
+- `GET /api/library` - List all campaigns with entry/audio counts and cover URL (respects custom names/order)
+- `GET /api/campaign/<id>/cover.jpg` - Cover strip for the sidebar row (rendered from the guide PDF on first request)
 - `GET /api/campaign/<id>` - Get campaign data with audio status per entry
 - `POST /api/campaign/<id>/rename` - Rename campaign display name
 - `POST /api/reorder-campaigns` - Set campaign display order

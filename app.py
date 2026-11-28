@@ -13,11 +13,13 @@ import shutil
 import threading
 import time
 import uuid
+from glob import escape as glob_escape
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
 import auth
+import covers
 from extract import extract_sections
 from generate import generate_audio_entry
 
@@ -146,6 +148,56 @@ def _save_campaign_meta(meta):
         json.dump(meta, f, indent=2)
 
 
+COVERS_DIR = DATA_DIR / "_covers"
+cover_lock = threading.Lock()
+
+
+def _cover_path(campaign_id):
+    # The revision in the name re-renders every cover when covers.py changes
+    return COVERS_DIR / f"{campaign_id}-r{covers.COVER_REV}.jpg"
+
+
+def _cover_pdf(campaign_id, meta=None):
+    """The guide PDF on disk the campaign was extracted from, if any."""
+    if meta is None:
+        meta = _load_campaign_meta()
+    names = [meta.get(campaign_id, {}).get("pdf")]
+    guide = _guide_for_campaign(campaign_id)
+    if guide:
+        names.append(guide["url"].rsplit("/", 1)[-1])
+    for name in names:
+        if name and (UPLOAD_DIR / name).is_file():
+            return UPLOAD_DIR / name
+    return None
+
+
+def _cover_url(campaign_id, meta):
+    """URL of the campaign's cover strip, or None when there's no art for it."""
+    path = _cover_path(campaign_id)
+    if path.exists():
+        version = int(path.stat().st_mtime)
+    elif _cover_pdf(campaign_id, meta):
+        version = 0  # rendered on first request
+    else:
+        return None
+    return f"/api/campaign/{campaign_id}/cover.jpg?v={version}"
+
+
+def _remove_covers(campaign_id):
+    for old in COVERS_DIR.glob(f"{glob_escape(campaign_id)}-r*.jpg"):
+        old.unlink(missing_ok=True)
+
+
+def _render_cover(campaign_id, pdf_path):
+    """(Re)render the campaign's cover strip; never fails the caller."""
+    try:
+        with cover_lock:
+            _remove_covers(campaign_id)
+            covers.render_cover(pdf_path, _cover_path(campaign_id))
+    except Exception as e:
+        app.logger.warning("Cover for %s failed: %s", campaign_id, e)
+
+
 def _get_campaigns():
     meta = _load_campaign_meta()
     campaigns = []
@@ -180,6 +232,7 @@ def _get_campaigns():
             "total_entries": total,
             "generated_entries": generated,
             "has_guide": _guide_for_campaign(campaign_id) is not None,
+            "cover": _cover_url(campaign_id, meta),
         })
 
     order = meta.get("_order", [])
@@ -203,6 +256,23 @@ def serve_banner():
 @app.route("/background.jpg")
 def serve_background():
     return send_from_directory(str(BASE_DIR), "Background.jpg")
+
+
+@app.route("/api/campaign/<campaign_id>/cover.jpg")
+def api_campaign_cover(campaign_id):
+    """Strip of the guide's cover art for the sidebar row (see covers.py)."""
+    if not (DATA_DIR / f"{campaign_id}.json").exists():
+        return jsonify({"error": "Campaign not found"}), 404
+    path = _cover_path(campaign_id)
+    if not path.exists():
+        pdf_path = _cover_pdf(campaign_id)
+        if not pdf_path:
+            return jsonify({"error": "No guide PDF for this campaign"}), 404
+        _render_cover(campaign_id, pdf_path)
+        if not path.exists():
+            return jsonify({"error": "Cover could not be rendered"}), 500
+    # The URL carries the file's version, so it can be cached for long
+    return send_from_directory(str(COVERS_DIR), path.name, max_age=30 * 86400)
 
 
 @app.route("/api/library")
@@ -378,6 +448,7 @@ def api_ffg_download():
     output_path = DATA_DIR / f"{campaign_id}.json"
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(sections, f, indent=2, ensure_ascii=False)
+    _render_cover(campaign_id, pdf_path)
 
     total = sum(len(s["entries"]) for s in sections)
     return jsonify({
@@ -416,6 +487,11 @@ def api_extract():
     output_path = DATA_DIR / f"{campaign_id}.json"
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(sections, f, indent=2, ensure_ascii=False)
+    # Remember the source PDF so the cover can be re-rendered from it
+    meta = _load_campaign_meta()
+    meta.setdefault(campaign_id, {})["pdf"] = pdf_path.name
+    _save_campaign_meta(meta)
+    _render_cover(campaign_id, pdf_path)
 
     total = sum(len(s["entries"]) for s in sections)
     return jsonify({
@@ -954,6 +1030,7 @@ def api_delete_campaign(campaign_id):
     path = DATA_DIR / f"{campaign_id}.json"
     if path.exists():
         path.unlink()
+    _remove_covers(campaign_id)
     if not keep_audio:
         old_dir = AUDIO_DIR / campaign_id
         if old_dir.exists():
