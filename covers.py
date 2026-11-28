@@ -10,10 +10,11 @@ from pathlib import Path
 import pypdfium2 as pdfium
 
 # Bump to re-render every saved cover (e.g. after changing a crop below)
-COVER_REV = 1
+COVER_REV = 2
 
-# Width of the saved strip in pixels (the sidebar is 260px wide; 2x for HiDPI)
-STRIP_WIDTH = 640
+# Width of the saved strip in pixels: also shown behind the scenario panel's
+# toolbar, which is ~1000px wide on a desktop
+STRIP_WIDTH = 1200
 # Height : width of the strip — between the normal row (~260×54) and the
 # selected row (260×70); the browser crops the rest with background-size: cover
 STRIP_ASPECT = 0.27

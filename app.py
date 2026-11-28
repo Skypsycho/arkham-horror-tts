@@ -198,6 +198,41 @@ def _render_cover(campaign_id, pdf_path):
         app.logger.warning("Cover for %s failed: %s", campaign_id, e)
 
 
+# Words kept lowercase inside a campaign name ("The Path to Carcosa")
+SMALL_WORDS = {"a", "an", "and", "as", "at", "but", "by", "for", "from", "in",
+               "into", "nor", "of", "on", "or", "the", "to", "with"}
+
+
+def _default_campaign_name(campaign_id):
+    """Name shown until the user renames the campaign: the official name for
+    a Fantasy Flight guide, otherwise the id in title case."""
+    guide = _guide_for_campaign(campaign_id)
+    if guide:
+        return guide["name"]
+    words = campaign_id.replace("_", " ").split()
+    out = []
+    for i, w in enumerate(words):
+        if i and w in SMALL_WORDS:
+            out.append(w)
+        else:
+            out.append("-".join(part[:1].upper() + part[1:] for part in w.split("-")))
+    return " ".join(out)
+
+
+def _migrate_scenario_names(campaign_id, data):
+    """Older extractions kept the campaign's opening narrative in a scenario
+    called "Ungrouped"; it is the campaign intro. Audio paths are stored per
+    entry, so renaming the scenario doesn't move any audio."""
+    changed = False
+    for scenario in data:
+        if scenario.get("scenario") == "Ungrouped":
+            scenario["scenario"] = "Campaign Intro"
+            changed = True
+    if changed:
+        with open(DATA_DIR / f"{campaign_id}.json", "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+
+
 def _get_campaigns():
     meta = _load_campaign_meta()
     campaigns = []
@@ -210,6 +245,7 @@ def _get_campaigns():
             continue
         campaign_id = path.stem
         _migrate_campaign_audio(campaign_id, data)
+        _migrate_scenario_names(campaign_id, data)
 
         total = 0
         generated = 0
@@ -222,7 +258,7 @@ def _get_campaigns():
                     generated += 1
 
         cm = meta.get(campaign_id, {})
-        display_name = cm.get("name", campaign_id.replace("_", " ").title())
+        display_name = cm.get("name") or _default_campaign_name(campaign_id)
 
         campaigns.append({
             "id": campaign_id,
@@ -511,6 +547,7 @@ def api_campaign(campaign_id):
         data = json.load(f)
 
     _migrate_campaign_audio(campaign_id, data)
+    _migrate_scenario_names(campaign_id, data)
     for scenario in data:
         for entry in scenario["entries"]:
             audio_path = _resolve_audio_path(campaign_id, scenario, entry)

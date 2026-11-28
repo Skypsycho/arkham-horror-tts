@@ -112,7 +112,8 @@ CLAUDE.md               - This file (project context for Claude Code)
 
 ### Web App (`app.py`)
 - Campaign data stored as JSON arrays of scenario objects in `data/`
-- Campaign metadata (display names, sort order) stored in `data/_campaign_meta.json`
+- Campaign metadata (display names, sort order) stored in `data/_campaign_meta.json`. Without a custom name a campaign shows `_default_campaign_name`: the FFG catalog name, else the id in title case with small words lowercase ("The Path to Carcosa"). Audio folders still use the id's `.title()` form, so names never move audio
+- `_migrate_scenario_names` (on load): a scenario still called "Ungrouped" (older extractions) is renamed "Campaign Intro" and saved; audio paths are stored per entry, so nothing moves
 - Files starting with `_` in data/ are skipped (cache files); non-list JSON also skipped
 - FFG campaign guide catalog (`FFG_CAMPAIGN_GUIDES`): auto-download PDFs from Fantasy Flight Games CDN via `/api/ffg-download`
 - Audio organized as `audio/<Campaign Name>/<Scenario Name>/<[Subgroup - ]Display Label>.<ext>` (human-readable paths)
@@ -128,9 +129,9 @@ CLAUDE.md               - This file (project context for Claude Code)
 - Credits indicator via ElevenLabs `/v1/user/subscription` endpoint (requires `user_read` API key permission)
 
 ### Frontend (`templates/index.html`)
-- Three tabs: Library, Import, Settings; an "i" button after them opens the help dialog (`#helpDialog`, native `<dialog>`). Update its text when the UI changes
+- Three tabs: Library, Import, Settings (only the active one is shown; Import and Settings scroll as a whole with their sections in a centred column); an "i" button after them opens the help dialog (`#helpDialog`, native `<dialog>`). Update its text when the UI changes
 - **Library tab**: campaign sidebar (renameable, reorderable via drag-and-drop), scenario groups with collapsible subgroups, entry cards with inline audio player
-- **Campaign cover art**: each sidebar row shows a strip of its guide's first page (`covers.py`: 640px wide, vertical centre per guide PDF in `GUIDE_CENTERS`, default 0.52 = the art band of the FFG covers) behind a left-to-right dark gradient (`.has-cover`, `--cover` set per row from `cover` in `/api/library`). Rendered on import (`/api/ffg-download`, `/api/extract`, which records the PDF name as `pdf` in `_campaign_meta.json`) or on first request of `/api/campaign/<id>/cover.jpg` when the PDF is in `uploads/` (so existing NAS campaigns get one without re-importing). Night of the Zealot's guide has no cover art: its strip is the teal Arkham Horror banner of page 1. Bump `COVER_REV` after changing a crop so saved covers are re-rendered
+- **Campaign cover art**: each sidebar row shows a strip of its guide's first page (`covers.py`: 640px wide, vertical centre per guide PDF in `GUIDE_CENTERS`, default 0.52 = the art band of the FFG covers) behind a left-to-right dark gradient (`.has-cover`, `--cover` set per row from `cover` in `/api/library`). The same strip sits behind the scenario panel's toolbar (`.library-toolbar.has-cover`, set in `buildLibraryToolbar`); 1200px wide so it stays sharp there. Rendered on import (`/api/ffg-download`, `/api/extract`, which records the PDF name as `pdf` in `_campaign_meta.json`) or on first request of `/api/campaign/<id>/cover.jpg` when the PDF is in `uploads/` (so existing NAS campaigns get one without re-importing). Night of the Zealot's guide has no cover art: its strip is the teal Arkham Horror banner of page 1. Bump `COVER_REV` after changing a crop so saved covers are re-rendered
 - **Campaigns**: renameable (pencil icon), drag-and-drop reordering, deleteable; display names and order stored in `_campaign_meta.json`. The sidebar shows names only; the audio count is in the library toolbar
 - **Selected campaign marker**: the active row (70px tall) shows the painted side-view Cthulhu head (`static/cthulhu-profile.png`) emerging from the left edge (1.5× the row height with the crown and eyes in view, shoulders cut off below, ~35% past the left edge), with pulsing eye glows (positions are % of the image in `CTHULHU_ART`) and seven tentacle arms (the last two reach to the row's right end and close around the name) inlined from `static/cthulhu-arms.svg` (drawn for 260×70; `preserveAspectRatio="none"` + `width: 100%` stretch them when the sidebar is narrower, e.g. 210px on the tablet). Everything is clipped to the row (`.cthulhu-mark { overflow: hidden }`). Entrance animation (head rises, arms grow) plays only when switching campaigns (`no-grow` class on re-render); honours `prefers-reduced-motion`. To change the arms edit `ARMS` in `tools/cthulhu_svg.py` and run it; to re-cut art run `tools/cutout_checkerboard.py <src> static/cthulhu-profile.png`
 - **Play / Edit modes** (toolbar switch, remembered in localStorage `viewMode`): Edit mode shows the full scenario/subgroup tree with all tools plus a 2-line text preview. Play mode (`renderPlayMode`) shows a list of scenarios; clicking one (`playScenario`) fills the panel with: intro button(s) (ungrouped + `Intros` entries), one big Agenda card and one big Act card, then the other subgroups (Resolutions, Codex…) as collapsible play rows. "‹ Previous" / "Next ›" in the header step to the neighbouring scenario
@@ -144,7 +145,7 @@ CLAUDE.md               - This file (project context for Claude Code)
   - After any drop, `is-dragging` cleared and `dragData` nulled BEFORE re-render
   - After mutations, data re-fetched from server (`refreshAndRender()`) — no local state manipulation
 - Open/collapsed state of scenarios and subgroups preserved across re-renders via `getOpenState()`
-- **Audio player bar**: fixed at bottom, shows current track, progress bar with seek, play/pause
+- **Audio player bar**: fixed at bottom, shows current track, progress bar with seek, play/pause, back 10 s (`skipBack`), mute + volume slider (`setVolume`/`toggleMute`, remembered per device in localStorage `volume` / `lastVolume`)
 - **Import tab**: FFG campaign guide download (auto-downloads from FFG CDN) or manual PDF upload; ArkhamDB card import with cycle-based accordion pack picker
 - **ArkhamDB import**: accordion pack picker grouped by cycle with select-all cycle checkboxes; packs without agenda/act cards filtered out; imported Act/Agenda Deck subgroups auto-positioned before Resolutions
 - **Settings tab**: API key, voice ID, TTS model dropdown, save button; Appearance section with the tentacle style (`tentacle_style` in settings.json, saved on change so it applies on every device: `original` / `outline` / `glow` / `pale` / `dim` → `tentacles-<style>` class on body, CSS next to `.campaign-item.dragging`) and a live preview row (`renderTentaclePreview`; its SVG gets its own gradient/filter ids because the sidebar's sit in a hidden tab). Sidebar queries are scoped to `#campaignList .campaign-item` so the preview row isn't counted
@@ -200,6 +201,7 @@ python -m pytest -m "not pdf"   # fast unit + ArkhamDB tests only
 - `tests/test_generate_bulk.py` — bulk generation scope, skipping, edits during a job, one job per campaign (fake TTS)
 - `tests/test_merge_endpoint.py` — Update from guide endpoint (preview, apply + backup, non-catalog campaigns)
 - `tests/test_covers.py` — cover strips: render on request / on upload, library URL, cleanup on delete, crop centre
+- `tests/test_library_names.py` — default campaign names, custom name wins, "Ungrouped" → "Campaign Intro"
 - `tests/test_merge.py` — merge rules on synthetic campaigns (edits/audio/cards protected, moves, fragments, additions)
 - Run the suite after any change to `extract.py`; fixes for one campaign often regress another
 

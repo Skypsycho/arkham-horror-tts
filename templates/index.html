@@ -128,7 +128,6 @@ header {
 .tab-content.active { display: flex; }
 
 /* ── Library Tab ── */
-#library-tab { display: flex; }
 
 .campaign-list {
   width: 260px;
@@ -747,6 +746,14 @@ body.is-dragging .scenario-header > * { pointer-events: none; }
 
 .library-toolbar .toolbar-stats { font-size: 12px; color: var(--text2); white-space: nowrap; }
 .library-toolbar { flex-wrap: wrap; }
+/* The campaign's cover strip (covers.py) behind the toolbar, faded on the left under the title */
+.library-toolbar.has-cover {
+  min-height: 60px;
+  background: linear-gradient(90deg, rgba(22, 33, 62, .96) 0%, rgba(22, 33, 62, .8) 35%, rgba(22, 33, 62, .45) 70%, rgba(22, 33, 62, .6) 100%),
+    var(--cover) center / cover no-repeat, var(--bg2);
+}
+.library-toolbar.has-cover .toolbar-title { font-size: 24px; text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, .8); }
+.library-toolbar.has-cover .toolbar-stats { color: var(--text); text-shadow: 0 1px 2px #000; }
 
 .gen-all-btn {
   border: 1px solid var(--border);
@@ -1120,6 +1127,8 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 
 @media (max-width: 1100px) {
   .campaign-list { width: 210px; }
+  #volumeSlider { width: 70px; }
+  .player-info { min-width: 150px; }
   .ps-head { gap: 10px; }
   .ps-head h2 { font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
@@ -1152,6 +1161,18 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 
 .player-bar .player-btn:hover { background: var(--accent2); color: #fff; }
 .player-bar .player-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+/* back 10 s: a counter-clockwise arrow around "10" */
+.player-bar .player-back { background: transparent; border: 1px solid var(--accent2); color: var(--accent); flex-shrink: 0; }
+.player-bar .player-back:disabled:hover { background: transparent; color: var(--accent); }
+
+.volume-control { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.mute-btn { width: 30px; height: 30px; border: none; background: transparent; color: var(--text2); font-size: 16px; cursor: pointer; border-radius: 4px; }
+.mute-btn:hover { color: var(--accent); }
+.mute-btn.muted { color: var(--danger); }
+#volumeSlider { -webkit-appearance: none; appearance: none; width: 90px; height: 4px; border-radius: 2px; background: var(--border); cursor: pointer; outline: none; }
+#volumeSlider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: none; }
+#volumeSlider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: none; }
+#volumeSlider::-moz-range-track { height: 4px; background: transparent; }
 
 .player-info {
   min-width: 200px;
@@ -1199,15 +1220,16 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 }
 
 /* ── Import Tab ── */
+/* The tab scrolls as a whole (scrollbar at the window edge); its sections
+   are a centred column */
 #import-tab {
   flex-direction: column;
   padding: 32px;
   gap: 24px;
   overflow-y: auto;
-  max-width: 800px;
-  margin: 0 auto;
   width: 100%;
 }
+#import-tab > * { width: 100%; max-width: 736px; align-self: center; flex-shrink: 0; }
 
 .import-section {
   background: var(--surface);
@@ -1400,10 +1422,9 @@ input:focus { outline: none; border-color: var(--accent); }
   overflow-y: auto;
   padding: 32px;
   gap: 24px;
-  max-width: 600px;
-  margin: 0 auto;
   width: 100%;
 }
+#settings-tab > * { width: 100%; max-width: 536px; align-self: center; flex-shrink: 0; }
 
 /* ── Delete button on entries ── */
 .entry-actions .del-btn {
@@ -1722,6 +1743,7 @@ input:focus { outline: none; border-color: var(--accent); }
 <!-- Player Bar -->
 <div class="player-bar">
   <button class="player-btn" id="playerPlayBtn" onclick="togglePlayback()" disabled>&#9654;</button>
+  <button class="player-btn player-back" id="playerBackBtn" onclick="skipBack()" disabled title="Back 10 seconds" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><polyline points="1 4 1 10 7 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="12.5" y="15.2" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" font-family="Segoe UI, Arial, sans-serif">10</text></svg></button>
   <div class="player-info">
     <div class="now-playing" id="nowPlaying">No track selected</div>
     <div class="now-scenario" id="nowScenario"></div>
@@ -1731,6 +1753,10 @@ input:focus { outline: none; border-color: var(--accent); }
       <div class="progress-fill" id="progressFill"></div>
     </div>
     <div class="time-display" id="timeDisplay">0:00 / 0:00</div>
+  </div>
+  <div class="volume-control">
+    <button class="mute-btn" id="muteBtn" onclick="toggleMute()" title="Mute" aria-label="Mute">&#128266;</button>
+    <input type="range" id="volumeSlider" min="0" max="100" step="1" value="100" aria-label="Volume" oninput="setVolume(this.value / 100)">
   </div>
 </div>
 
@@ -1779,7 +1805,7 @@ input:focus { outline: none; border-color: var(--accent); }
     <h3>Good to know</h3>
     <ul>
       <li>The bar at the top right shows your remaining ElevenLabs characters and when they reset.</li>
-      <li>The player at the bottom shows what's playing. Click its progress bar to jump.</li>
+      <li>The player at the bottom shows what's playing. Click its progress bar to jump, use &#8634;10 to go back 10 seconds (when someone talks over the narration), and set the volume on the right. The volume is remembered on each device.</li>
       <li>Only you can log in. <span class="help-key">Log out</span> is next to the credits bar.</li>
     </ul>
   </div>
@@ -2653,6 +2679,11 @@ function renderScenarios() {
 function buildLibraryToolbar() {
   const bar = document.createElement('div');
   bar.className = 'library-toolbar';
+  const campaign = libraryCampaigns.filter(c => c.id === currentCampaignId)[0];
+  if (campaign && campaign.cover) {
+    bar.classList.add('has-cover');
+    bar.style.setProperty('--cover', `url("${campaign.cover}")`);
+  }
   let total = 0, withAudio = 0;
   currentCampaignData.forEach(s => s.entries.forEach(e => { total++; if (e.has_audio) withAudio++; }));
   const name = campaignNames[currentCampaignId] || currentCampaignId;
@@ -3199,6 +3230,7 @@ function playEntry(audioPath, label, scenario, entryId) {
   document.getElementById('nowPlaying').textContent = label;
   document.getElementById('nowScenario').textContent = scenario;
   document.getElementById('playerPlayBtn').disabled = false;
+  document.getElementById('playerBackBtn').disabled = false;
   document.getElementById('playerPlayBtn').innerHTML = '&#9646;&#9646;';
 }
 
@@ -3222,6 +3254,41 @@ function _syncEntryPlayBtn(icon) {
     if (btn) btn.innerHTML = icon;
   }
 }
+
+function skipBack() {
+  if (!audioEl.src) return;
+  audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+}
+
+// Volume and mute, remembered per device
+let lastVolume = 1;
+function setVolume(v) {
+  v = Math.min(1, Math.max(0, Number(v)));
+  if (isNaN(v)) v = 1;
+  audioEl.volume = v;
+  audioEl.muted = v === 0;
+  if (v > 0) {
+    lastVolume = v;
+    try { localStorage.setItem('lastVolume', String(v)); } catch (e) {}
+  }
+  document.getElementById('volumeSlider').value = Math.round(v * 100);
+  const btn = document.getElementById('muteBtn');
+  btn.innerHTML = v === 0 ? '&#128263;' : v < 0.5 ? '&#128265;' : '&#128266;';
+  btn.classList.toggle('muted', v === 0);
+  btn.title = v === 0 ? 'Unmute' : 'Mute';
+  try { localStorage.setItem('volume', String(v)); } catch (e) {}
+}
+function toggleMute() {
+  setVolume(audioEl.volume > 0 && !audioEl.muted ? 0 : (lastVolume || 1));
+}
+(function restoreVolume() {
+  let v = null;
+  try { v = localStorage.getItem('volume'); } catch (e) {}
+  if (v !== null && v !== '') {
+    try { lastVolume = Number(localStorage.getItem('lastVolume')) || 1; } catch (e) {}
+    setVolume(v);
+  }
+})();
 
 function seekAudio(e) {
   if (!audioEl.duration) return;
