@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arkham Horror TTS</title>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #1a1a2e;
@@ -910,6 +910,148 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 }
 .pl-arrow { font-size: 22px; color: var(--text2); transition: all 0.15s; }
 
+/* ── Play mode: map campaigns (The Scarlet Keys) ── */
+.map-view { padding: 16px 24px 32px; }
+.map-section { margin-top: 22px; }
+.map-section h3 {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 6px 4px;
+}
+.map-section h3:empty { display: none; }
+
+.time-track {
+  padding: 12px 16px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(15, 52, 96, 0.55);
+}
+.tt-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tt-title { font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 19px; color: var(--accent); margin-right: 4px; }
+.tt-value { font-size: 20px; font-weight: 600; min-width: 28px; text-align: center; color: var(--text); }
+.tt-step {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--accent2); background: var(--surface); color: var(--accent);
+  font-size: 18px; line-height: 1; cursor: pointer;
+}
+.tt-step:hover:not(:disabled) { background: var(--accent2); color: #fff; }
+.tt-step:disabled { opacity: 0.35; cursor: default; }
+.tt-next { margin-left: auto; font-size: 12px; color: var(--text2); }
+.tt-boxes { display: grid; grid-template-columns: repeat(35, 1fr); gap: 3px; }
+.tt-box {
+  height: 26px; min-width: 0; padding: 0;
+  border: 1px solid var(--border); border-radius: 4px;
+  background: var(--bg2); color: var(--accent);
+  font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s;
+}
+.tt-box:hover { border-color: var(--accent2); }
+.tt-box.filled { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+.tt-box.marked { border-color: var(--accent); }
+.tt-box.marked.filled { background: var(--accent); color: var(--bg); }
+
+.map-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+.map-filter { display: flex; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.map-filter button { background: transparent; border: none; color: var(--text2); padding: 5px 14px; font-size: 13px; cursor: pointer; }
+.map-filter button.active { background: var(--bg3); color: var(--accent); }
+.map-jump { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.map-jump input[type=text] {
+  width: 70px; flex: none; padding: 4px 8px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg2); color: var(--text);
+  font-family: 'Special Elite', 'Courier New', monospace; text-transform: uppercase;
+}
+.map-jump input[type=text].miss { border-color: var(--danger); }
+.map-count { font-size: 12px; color: var(--text2); margin-left: auto; }
+.map-reset { background: transparent; border: 1px solid var(--border); color: var(--text2); border-radius: 14px; padding: 4px 12px; font-size: 12px; cursor: pointer; }
+.map-reset:hover { color: var(--text); border-color: var(--danger); }
+
+.file-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background 0.15s;
+}
+.file-row:hover { background: var(--surface); }
+.file-row:hover .pl-arrow { color: var(--accent); transform: translateX(3px); }
+.file-code {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 14px; color: #2b2116;
+  background: #d9c9a3; border-radius: 3px;
+  padding: 2px 7px; min-width: 54px; text-align: center; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25);
+}
+.file-code.none { background: transparent; box-shadow: none; }
+.file-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.file-title { font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 19px; font-weight: 500; }
+.file-place { font-size: 12px; color: var(--text2); }
+.file-kind {
+  width: 74px; text-align: center; flex-shrink: 0;
+  font-size: 11px; border-radius: 10px; padding: 2px 0; white-space: nowrap;
+  border: 1px solid var(--border); color: var(--text2);
+}
+.file-kind.scenario, .file-kind.prologue, .file-kind.finale { border-color: #8b2a2a; color: #f0b9b0; background: rgba(139, 42, 42, 0.35); }
+.file-dossier {
+  background: transparent; border: 1px solid var(--border); color: var(--text2);
+  border-radius: 14px; padding: 3px 10px; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.file-dossier:hover { color: var(--text); border-color: var(--accent2); }
+.file-dossier { width: 86px; flex-shrink: 0; }
+.file-dossier.none { border: none; padding: 0; }
+.file-visited {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--border); background: transparent; color: var(--success);
+  font-size: 14px; cursor: pointer; flex-shrink: 0;
+}
+.file-visited:hover { border-color: var(--success); }
+.file-row.visited .file-visited { background: rgba(39, 174, 96, 0.18); border-color: var(--success); }
+.file-row.visited .file-title { color: var(--text2); }
+
+.sr-buttons { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; }
+.sr-letter { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--accent); min-width: 14px; text-align: center; }
+.sr-lead { margin-bottom: 12px; color: var(--text); }
+.sr-list { padding: 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+
+.ps-head h2 .file-code { font-size: 15px; vertical-align: middle; margin-right: 4px; }
+.ps-place { display: block; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; color: var(--text2); }
+.ps-visited.on { color: var(--success); border-color: var(--success); }
+
+/* Dossier: typed sheet with redaction bars */
+.dossier-text {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 14px; line-height: 1.55; color: #2b2116;
+}
+.dossier-text p { margin: 0 0 6px; }
+.dossier-text b { font-weight: normal; text-decoration: underline; text-underline-offset: 3px; }
+.redacted { background: #111; color: #111; border-radius: 1px; letter-spacing: -0.12em; user-select: none; word-break: break-all; }
+.dossier-paper, .dossier-card {
+  background: #e9dcbc linear-gradient(180deg, rgba(255,255,255,0.25), rgba(0,0,0,0.04));
+  border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+}
+.dossier-paper { position: relative; padding: 18px 22px 20px; }
+.dossier-stamp {
+  display: inline-block; margin-bottom: 12px;
+  font-family: 'Special Elite', 'Courier New', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: #8b1a1a; border: 2px solid #8b1a1a; padding: 1px 8px; transform: rotate(-2deg); opacity: 0.85;
+}
+.dossier-paper .dossier-play { float: right; margin: 0 0 8px 12px; background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.3); color: #2b2116; font-size: 15px; }
+.dossier-paper .dossier-play.no-audio, .dossier-card .intro-btn.no-audio { opacity: 0.75; }
+.dossier-paper .play-btn, .dossier-card .play-btn { color: #6b1a1a; border-color: #6b1a1a; }
+.dossier-paper .play-btn:hover:not(:disabled), .dossier-card .play-btn:hover:not(:disabled) { background: #6b1a1a; color: #fff; }
+.app-dialog .help-body { padding: 18px 20px; }
+
+.dossier-card { max-width: 820px; margin: 0 auto 24px; padding: 10px 14px; }
+.dossier-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dossier-card .intro-btn { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.25); color: #2b2116; }
+.dossier-toggle { background: transparent; border: 1px solid rgba(0,0,0,0.3); color: #2b2116; border-radius: 14px; padding: 4px 12px; font-size: 12px; cursor: pointer; }
+.dossier-card .dossier-text { display: none; padding: 12px 4px 4px; }
+.dossier-card.open .dossier-text { display: block; }
+@media (max-width: 760px) {
+  .map-view { padding: 12px 12px 24px; }
+  .tt-boxes { grid-template-columns: repeat(18, 1fr); }
+  .file-row { gap: 8px; padding: 10px 6px; flex-wrap: wrap; }
+  .file-dossier.none { display: none; }
+  .map-count { margin-left: 0; }
+}
+
 /* ── Play mode: one scenario, full panel ── */
 .play-scenario { padding: 16px 24px 32px; }
 
@@ -1787,6 +1929,8 @@ input:focus { outline: none; border-color: var(--accent); }
       <li><strong>Agenda and Act cards</strong> show the card you're on. Press <span class="help-key">&#9654;</span> to hear the front, <span class="help-key">Flip to back &#8250;</span> when the card advances, then <span class="help-key">&#9654;</span> again and <span class="help-key">Next card &#8250;</span>. Use <span class="help-key">&#8249;</span> to step back if you went too far. When what you read depends on how the card advanced (or which copy of the card you drew), the side shows one button per choice; play the one that matches.</li>
       <li>Each scenario remembers where its decks are, even after closing the browser. <span class="help-key">Reset decks</span> starts them over.</li>
       <li><strong>Resolutions</strong> and other passages are listed below the cards.</li>
+      <li><strong>The Scarlet Keys</strong> opens as a map instead of a list: files are sorted by the code printed on the map (type it in <em>Go to file</em>), marked <em>Scenario</em> or <em>Story</em>, with a <span class="help-key">&#128193; Dossier</span> you can read at any time without opening the file. Files you've played in get a &#10003;. <em>Time passed</em> follows the Campaign Log: press <span class="help-key">+</span> each time the guide says "Mark 1 time"; filling a box with a Greek letter brings up its status report. Progress is saved on the server, so every device sees the same.</li>
+      <li><strong>Redacted dossiers</strong>: blacked-out words play as radio static. They don't cost ElevenLabs characters.</li>
       <li><span class="help-key">&#8249; Previous</span> / <span class="help-key">Next &#8250;</span> move between scenarios. <span class="help-key">&#8249; Scenarios</span> goes back to the list.</li>
       <li><span class="help-key">&#182;</span> shows the text, so you can read along.</li>
     </ul>
@@ -1987,6 +2131,9 @@ function setViewMode(mode) {
 }
 
 // "Agenda: The Tide Rises (Front)" / "Agenda: Let The Storm Rage – The Vortex Above (Back)"
+// Characters ElevenLabs bills for: redactions (█) become static, not speech
+function ttsChars(text) { return (text || '').replace(/█/g, '').length; }
+
 function parseCard(entry) {
   if (!(entry.subgroup || '').endsWith('Deck')) return null;
   const m = (entry.display_label || '').match(/^(Act|Agenda): (.+?)(?: – (.+?))? \((Front|Back)\)$/);
@@ -2089,6 +2236,8 @@ async function selectCampaign(id) {
 
   const res = await fetch(`/api/campaign/${id}`);
   currentCampaignData = await res.json();
+  campaignProgress = { visited: [], time: 0 };
+  if (isMapCampaign()) await loadProgress(id);
   renderScenarios();
   loadLibrary();
   resumeBulkJob(id);
@@ -2099,7 +2248,7 @@ function buildExpandedHtml(si, ei, entry, caption = '') {
     <div class="entry-expanded" id="expanded-${si}-${ei}">
       ${caption ? `<div class="side-caption">${escHtml(caption)}</div>` : ''}
       <textarea id="text-${si}-${ei}" oninput="updateCharCount(${si}, ${ei})">${escHtml(entry.text)}</textarea>
-      <div class="char-count" id="charcount-${si}-${ei}">${entry.text.length} characters</div>
+      <div class="char-count" id="charcount-${si}-${ei}">${ttsChars(entry.text)} characters</div>
       <div class="expand-actions">
         <button class="btn btn-secondary" onclick="toggleExpand(${si}, ${ei})">Collapse</button>
       </div>
@@ -2179,6 +2328,7 @@ function classifyScenario(scenario) {
   scenario.entries.forEach((entry, ei) => {
     if (parseCard(entry)) return;
     const sg = entry.subgroup || null;
+    if (sg === 'Dossier') return;  // shown as its own card (map campaigns)
     if (!sg || sg === 'Intros') { intros.push(ei); return; }
     if (!other.has(sg)) other.set(sg, []);
     other.get(sg).push(ei);
@@ -2221,9 +2371,324 @@ function setDeckPos(scenario, type, pos) {
   try { localStorage.setItem(k, String(pos)); } catch (e) {}
 }
 
+// ── Map campaigns (The Scarlet Keys): files read in any order ──
+// "File #11–B: Dead Heat", "File #5–A (Prologue): Riddles and Rain"
+const FILE_RE = /^File #(\d+)\s*[–-]\s*([A-Z])(?:\s*\(([^)]+)\))?\s*:\s*(.+)$/;
+// Time Passed track of the Campaign Log: boxes that send you to a status report
+const TIME_TRACK = { size: 35, marks: { 7: 'α', 10: 'ε', 15: 'β', 20: 'ζ', 24: 'γ', 35: 'Ω' } };
+const GREEK_NAMES = { 'α': 'Alpha', 'β': 'Beta', 'γ': 'Gamma', 'ε': 'Epsilon', 'ζ': 'Zeta', 'Ω': 'Omega', 'θ': 'Theta', 'ψ': 'Psi' };
+
+function fileInfo(scenario) {
+  const m = (scenario.scenario || '').match(FILE_RE);
+  if (!m) return null;
+  return { num: Number(m[1]), code: `${m[1]}–${m[2]}`, tag: m[3] || null, title: m[4] };
+}
+function isMapCampaign() {
+  return !!currentCampaignData && currentCampaignData.filter(s => fileInfo(s)).length >= 5;
+}
+function dossierIndex(scenario) {
+  return scenario.entries.findIndex(e => e.subgroup === 'Dossier');
+}
+function fileKind(scenario) {
+  const f = fileInfo(scenario);
+  if (f && /prologue/i.test(f.tag || '')) return 'prologue';
+  if (f && /finale/i.test(f.tag || '')) return 'finale';
+  const playable = scenario.entries.some(e => e.subgroup === 'Resolutions' || parseCard(e));
+  return playable ? 'scenario' : 'story';
+}
+// Where the file takes place, from its dossier (redacted parts left out)
+function filePlace(scenario) {
+  const di = dossierIndex(scenario);
+  if (di < 0) return '';
+  const text = scenario.entries[di].text;
+  for (const field of ['Last Known Location', 'Area of Operation', 'Sanctum Locations?', 'Current Assignment']) {
+    const m = text.match(new RegExp('^' + field + ':\\s*(.+)$', 'm'));
+    if (!m || /^See /.test(m[1])) continue;
+    const visible = m[1].split(/█+/).join(';');
+    const cities = [];
+    visible.replace(/([A-Z][\w'’.\- ]*?), [A-Z][\w'’. ]*?(?=;|\.|$)/g, (_, city) => { cities.push(city.trim()); return _; });
+    if (cities.length) return cities.join(', ');
+    const plain = visible.split(';').map(s => s.trim()).filter(s => /\w/.test(s)).join(', ').replace(/\.$/, '');
+    if (plain) return plain;
+  }
+  return '';
+}
+
+// Progress shared by every device (visited files, time passed)
+let campaignProgress = { visited: [], time: 0 };
+async function loadProgress(id) {
+  try {
+    const r = await fetch(`/api/campaign/${id}/progress`);
+    if (r.ok && id === currentCampaignId) campaignProgress = await r.json();
+  } catch (e) {}
+}
+async function saveProgress(change) {
+  const id = currentCampaignId;
+  const r = await fetch(`/api/campaign/${id}/progress`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change),
+  });
+  if (r.ok && id === currentCampaignId) campaignProgress = await r.json();
+  return campaignProgress;
+}
+function progressKey(scenario) {
+  const f = fileInfo(scenario);
+  return f ? f.code : scenario.scenario;
+}
+function isVisited(scenario) { return campaignProgress.visited.indexOf(progressKey(scenario)) >= 0; }
+async function setVisited(scenario, visited) {
+  await saveProgress({ visit: progressKey(scenario), visited });
+  if (isPlayMode()) renderScenarios();
+}
+// Playing anything in a file marks it visited
+function markVisitedFromEntry(entryId) {
+  if (!isMapCampaign()) return;
+  const [si, ei] = String(entryId).split('-').map(Number);
+  const scenario = currentCampaignData[si];
+  // Dossiers can be read at any time, from anywhere: not a visit
+  if (!scenario || (scenario.entries[ei] || {}).subgroup === 'Dossier') return;
+  if (fileInfo(scenario) && !isVisited(scenario)) setVisited(scenario, true);
+}
+
+function statusReportEntry(letter) {
+  const name = GREEK_NAMES[letter];
+  for (let si = 0; si < currentCampaignData.length; si++) {
+    const ei = currentCampaignData[si].entries.findIndex(e => /status report/i.test(e.display_label) && e.display_label.indexOf(name) >= 0);
+    if (ei >= 0) return { si, ei };
+  }
+  return null;
+}
+
+async function setTime(value) {
+  const before = campaignProgress.time;
+  const after = Math.max(0, Math.min(TIME_TRACK.size, value));
+  if (after === before) return;
+  await saveProgress({ time: after });
+  renderScenarios();
+  // Filling a lettered box sends you to its status report
+  const reached = Object.keys(TIME_TRACK.marks).map(Number).filter(b => b > before && b <= after);
+  if (reached.length) showStatusReports(reached.map(b => TIME_TRACK.marks[b]));
+}
+
+function showStatusReports(letters) {
+  const rows = letters.map(letter => {
+    const at = statusReportEntry(letter);
+    const label = `Status Report ${GREEK_NAMES[letter]} (${letter})`;
+    if (!at) return `<div class="sr-row"><span class="sr-letter">${letter}</span><span>${escHtml(label)}</span></div>`;
+    const scenario = currentCampaignData[at.si], e = scenario.entries[at.ei];
+    return `<div class="sr-row intro-btn${e.has_audio ? '' : ' no-audio'}" id="entry-${at.si}-${at.ei}">
+      <button class="play-btn" ${e.has_audio ? '' : 'disabled'} onclick="${playCall(scenario, at.si, at.ei)}">&#9654;</button>
+      <span class="sr-letter">${letter}</span><span>${escHtml(label)}</span></div>`;
+  }).join('');
+  showDialog('statusDialog', 'Status report', `
+    <p class="sr-lead">You filled a box marked with a Greek letter. Read the status report${letters.length > 1 ? 's' : ''} now:</p>
+    <div class="sr-list play-scenario">${rows}</div>`);
+}
+
+function buildTimeTrack() {
+  const el = document.createElement('div');
+  el.className = 'time-track';
+  const t = campaignProgress.time;
+  let boxes = '';
+  for (let b = 1; b <= TIME_TRACK.size; b++) {
+    const mark = TIME_TRACK.marks[b];
+    boxes += `<button class="tt-box${b <= t ? ' filled' : ''}${mark ? ' marked' : ''}" data-box="${b}"
+      title="${b}${mark ? ` — Status Report ${GREEK_NAMES[mark]} (${mark})` : ''}">${mark || ''}</button>`;
+  }
+  const next = Object.keys(TIME_TRACK.marks).map(Number).find(b => b > t);
+  el.innerHTML = `
+    <div class="tt-head">
+      <span class="tt-title">Time passed</span>
+      <button class="tt-step" data-d="-1" title="Undo one time" ${t ? '' : 'disabled'}>&minus;</button>
+      <span class="tt-value">${t}</span>
+      <button class="tt-step" data-d="1" title="Mark 1 time">+</button>
+      <span class="tt-next">${next ? `Next status report at ${next} (${TIME_TRACK.marks[next]})` : 'All boxes filled'}</span>
+    </div>
+    <div class="tt-boxes">${boxes}</div>`;
+  el.querySelectorAll('.tt-step').forEach(b => b.onclick = () => setTime(t + Number(b.dataset.d)));
+  el.querySelectorAll('.tt-box').forEach(b => b.onclick = () => {
+    const box = Number(b.dataset.box);
+    const mark = TIME_TRACK.marks[box];
+    // Clicking a box you already passed with a letter replays its report
+    if (box <= t && mark) { showStatusReports([mark]); return; }
+    setTime(box <= t ? box - 1 : box);
+  });
+  return el;
+}
+
+let mapFilter = 'all';
+try { mapFilter = localStorage.getItem('mapFilter') || 'all'; } catch (e) {}
+
+function renderMapList(panel) {
+  const view = document.createElement('div');
+  view.className = 'map-view';
+  view.appendChild(buildTimeTrack());
+
+  const bar = document.createElement('div');
+  bar.className = 'map-bar';
+  bar.innerHTML = `
+    <div class="map-filter">
+      ${[['all', 'All'], ['scenario', 'Scenarios'], ['story', 'Story']].map(([k, l]) =>
+        `<button data-f="${k}" class="${mapFilter === k ? 'active' : ''}">${l}</button>`).join('')}
+    </div>
+    <label class="map-jump">Go to file <input type="text" placeholder="11-B" maxlength="6" spellcheck="false"></label>
+    <span class="map-count">${campaignProgress.visited.length} visited</span>
+    <button class="map-reset" title="Clear visited files and time passed">Reset progress</button>`;
+  bar.querySelectorAll('.map-filter button').forEach(b => b.onclick = () => {
+    mapFilter = b.dataset.f;
+    try { localStorage.setItem('mapFilter', mapFilter); } catch (e) {}
+    renderScenarios();
+  });
+  const jump = bar.querySelector('.map-jump input');
+  jump.onkeydown = (e) => {
+    if (e.key !== 'Enter') return;
+    const m = jump.value.trim().toUpperCase().match(/^(\d+)\s*[–\- ]?\s*([A-Z])?$/);
+    if (!m) return;
+    const si = currentCampaignData.findIndex(s => {
+      const f = fileInfo(s);
+      return f && f.num === Number(m[1]) && (!m[2] || f.code.slice(-1) === m[2]);
+    });
+    if (si >= 0) openPlayScenario(si);
+    else { jump.classList.add('miss'); setTimeout(() => jump.classList.remove('miss'), 600); }
+  };
+  bar.querySelector('.map-reset').onclick = () => showModal('Reset progress',
+    'Clear the visited files and set time passed back to 0? (This is shared by every device.)',
+    async () => { await saveProgress({ reset: true }); renderScenarios(); },
+    false, 'Reset', 'btn-danger');
+  view.appendChild(bar);
+
+  const sections = { start: [], files: [], reports: [], finale: [], after: [] };
+  let seenFile = false;
+  currentCampaignData.forEach((scenario, si) => {
+    const f = fileInfo(scenario);
+    if (/^status reports?$/i.test(scenario.scenario)) { sections.reports.push(si); return; }
+    if (!f) { (seenFile && sections.files.length ? sections.after : sections.start).push(si); return; }
+    seenFile = true;
+    const kind = fileKind(scenario);
+    if (kind === 'prologue') sections.start.push(si);
+    else if (kind === 'finale') sections.finale.push(si);
+    else sections.files.push(si);
+  });
+  sections.files.sort((a, b) => fileInfo(currentCampaignData[a]).num - fileInfo(currentCampaignData[b]).num);
+
+  const addSection = (title, indices, filter) => {
+    const shown = indices.filter(si => !filter || mapFilter === 'all' || fileKind(currentCampaignData[si]) === mapFilter);
+    if (!shown.length) return;
+    const sec = document.createElement('div');
+    sec.className = 'map-section';
+    sec.innerHTML = `<h3>${escHtml(title)}</h3>`;
+    shown.forEach(si => sec.appendChild(buildFileRow(si)));
+    view.appendChild(sec);
+  };
+  addSection('Start', sections.start);
+  addSection('Destinations', sections.files, true);
+  if (sections.reports.length) {
+    const sec = document.createElement('div');
+    sec.className = 'map-section';
+    sec.innerHTML = '<h3>Status reports</h3>';
+    const wrap = document.createElement('div');
+    wrap.className = 'sr-buttons play-scenario';
+    sections.reports.forEach(si => {
+      const scenario = currentCampaignData[si];
+      scenario.entries.forEach((e, ei) => {
+        const m = e.display_label.match(/\((.)\)\s*$/);
+        const b = document.createElement('div');
+        b.className = 'intro-btn' + (e.has_audio ? '' : ' no-audio');
+        b.id = `entry-${si}-${ei}`;
+        b.title = e.display_label;
+        b.innerHTML = `<button class="play-btn" ${e.has_audio ? '' : 'disabled'} onclick="${playCall(scenario, si, ei)}">&#9654;</button>
+          <span class="sr-letter">${m ? escHtml(m[1]) : ''}</span><span>${escHtml(e.display_label.replace(/^Status Report\s*/i, '').replace(/\s*\(.\)\s*$/, ''))}</span>`;
+        wrap.appendChild(b);
+      });
+    });
+    sec.appendChild(wrap);
+    view.appendChild(sec);
+  }
+  addSection('Finale', sections.finale);
+  addSection('', sections.after);
+  panel.appendChild(view);
+}
+
+function buildFileRow(si) {
+  const scenario = currentCampaignData[si];
+  const f = fileInfo(scenario);
+  const kind = f ? fileKind(scenario) : null;
+  const place = f ? filePlace(scenario) : '';
+  const di = dossierIndex(scenario);
+  const visited = isVisited(scenario);
+  const row = document.createElement('div');
+  row.className = 'file-row' + (visited ? ' visited' : '');
+  row.innerHTML = `
+    ${f ? `<span class="file-code">${escHtml(f.code)}</span>` : '<span class="file-code none"></span>'}
+    <span class="file-main">
+      <span class="file-title">${escHtml(f ? f.title : scenario.scenario)}</span>
+      ${place ? `<span class="file-place">${escHtml(place)}</span>` : ''}
+    </span>
+    ${kind ? `<span class="file-kind ${kind}">${kind === 'story' ? 'Story' : kind === 'scenario' ? 'Scenario' : kind === 'prologue' ? 'Prologue' : 'Finale'}</span>` : ''}
+    ${di >= 0 ? `<button class="file-dossier" title="Read the dossier">&#128193; Dossier</button>` : '<span class="file-dossier none"></span>'}
+    <button class="file-visited" title="${visited ? 'Visited — click to unmark' : 'Mark as visited'}">${visited ? '&#10003;' : ''}</button>
+    <span class="pl-arrow">&#8250;</span>`;
+  row.onclick = (e) => { if (!e.target.closest('button')) openPlayScenario(si); };
+  if (di >= 0) row.querySelector('.file-dossier').onclick = () => openDossier(si);
+  row.querySelector('.file-visited').onclick = () => setVisited(scenario, !visited);
+  return row;
+}
+
+// Dossier text → HTML: field labels in bold, redactions as black bars
+function dossierHtml(text) {
+  return text.split('\n').map(line => {
+    let html = escHtml(line).replace(/█+/g, m => `<span class="redacted" aria-label="redacted">${m}</span>`);
+    html = html.replace(/^([A-Z][^:<]{0,40}:)/, '<b>$1</b>');
+    return `<p>${html}</p>`;
+  }).join('');
+}
+
+function openDossier(si) {
+  const scenario = currentCampaignData[si];
+  const ei = dossierIndex(scenario);
+  if (ei < 0) return;
+  const e = scenario.entries[ei];
+  const f = fileInfo(scenario);
+  showDialog('dossierDialog', `File #${f ? f.code : ''} — ${f ? f.title : scenario.scenario}`, `
+    <div class="dossier-paper play-scenario">
+      <div class="dossier-play intro-btn${e.has_audio ? '' : ' no-audio'}" id="entry-${si}-${ei}">
+        <button class="play-btn" ${e.has_audio ? '' : 'disabled'} onclick="${playCall(scenario, si, ei)}">&#9654;</button>
+        <span>${e.has_audio ? 'Listen' : 'No audio yet'}</span>
+      </div>
+      <div class="dossier-stamp">Foundation dossier</div>
+      <div class="dossier-text">${dossierHtml(e.text)}</div>
+    </div>`, () => openPlayScenario(si), 'Open file &#8250;');
+}
+
+// A reusable <dialog>: title, body HTML, optional action button
+function showDialog(id, title, bodyHtml, action, actionLabel) {
+  let dlg = document.getElementById(id);
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = id;
+    dlg.className = 'help-dialog app-dialog';
+    dlg.innerHTML = `
+      <div class="help-head"><h2></h2><button class="help-close" title="Close">&times;</button></div>
+      <div class="help-body"></div>
+      <div class="merge-foot"><button class="btn btn-secondary dlg-close">Close</button><button class="btn btn-primary dlg-action"></button></div>`;
+    document.body.appendChild(dlg);
+    dlg.querySelectorAll('.help-close, .dlg-close').forEach(b => b.onclick = () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+  dlg.querySelector('h2').textContent = title;
+  dlg.querySelector('.help-body').innerHTML = bodyHtml;
+  const act = dlg.querySelector('.dlg-action');
+  act.style.display = action ? '' : 'none';
+  if (action) {
+    act.innerHTML = actionLabel || 'OK';
+    act.onclick = () => { dlg.close(); action(); };
+  }
+  markPlaying(dlg);
+  if (!dlg.open) dlg.showModal();
+}
+
 function renderPlayMode(panel) {
   if (playScenario !== null && !currentCampaignData[playScenario]) playScenario = null;
-  if (playScenario === null) renderPlayList(panel);
+  if (playScenario === null) (isMapCampaign() ? renderMapList : renderPlayList)(panel);
   else renderPlayScenario(panel, playScenario);
 }
 
@@ -2267,25 +2732,65 @@ function renderPlayScenario(panel, si) {
   view.className = 'play-scenario';
 
   const prevS = currentCampaignData[si - 1], nextS = currentCampaignData[si + 1];
+  const mapMode = isMapCampaign();
+  const file = mapMode ? fileInfo(scenario) : null;
+  const hasDecks = parts.agenda.steps.length || parts.act.steps.length;
   const head = document.createElement('div');
   head.className = 'ps-head';
-  head.innerHTML = `
-    <button class="ps-back" title="Back to the scenario list">&#8249; Scenarios</button>
-    <h2 title="${escAttr(scenario.scenario)}">${escHtml(scenario.scenario)}</h2>
-    <div class="ps-nav">
-      <button class="ps-step" data-step="-1" ${prevS ? `title="Previous: ${escAttr(prevS.scenario)}"` : 'disabled title="This is the first scenario"'}>&#8249; Previous</button>
-      <button class="ps-step" data-step="1" ${nextS ? `title="Next: ${escAttr(nextS.scenario)}"` : 'disabled title="This is the last scenario"'}>Next &#8250;</button>
-    </div>
-    <button class="btn btn-secondary ps-reset" title="Put both decks back on their first card">Reset decks</button>`;
+  if (mapMode) {
+    // Files are read in any order: back to the map instead of previous / next
+    const place = file ? filePlace(scenario) : '';
+    const visited = isVisited(scenario);
+    head.innerHTML = `
+      <button class="ps-back" title="Back to the map">&#8249; Map</button>
+      <h2 title="${escAttr(scenario.scenario)}">${file ? `<span class="file-code">${escHtml(file.code)}</span> ${escHtml(file.title)}` : escHtml(scenario.scenario)}
+        ${place ? `<span class="ps-place">${escHtml(place)}</span>` : ''}</h2>
+      ${file ? `<button class="ps-step ps-visited${visited ? ' on' : ''}" title="${visited ? 'Visited — click to unmark' : 'Mark as visited'}">${visited ? '&#10003; Visited' : 'Mark visited'}</button>` : ''}
+      ${hasDecks ? '<button class="btn btn-secondary ps-reset" title="Put both decks back on their first card">Reset decks</button>' : ''}`;
+    const vb = head.querySelector('.ps-visited');
+    if (vb) vb.onclick = () => setVisited(scenario, !visited);
+  } else {
+    head.innerHTML = `
+      <button class="ps-back" title="Back to the scenario list">&#8249; Scenarios</button>
+      <h2 title="${escAttr(scenario.scenario)}">${escHtml(scenario.scenario)}</h2>
+      <div class="ps-nav">
+        <button class="ps-step" data-step="-1" ${prevS ? `title="Previous: ${escAttr(prevS.scenario)}"` : 'disabled title="This is the first scenario"'}>&#8249; Previous</button>
+        <button class="ps-step" data-step="1" ${nextS ? `title="Next: ${escAttr(nextS.scenario)}"` : 'disabled title="This is the last scenario"'}>Next &#8250;</button>
+      </div>
+      <button class="btn btn-secondary ps-reset" title="Put both decks back on their first card">Reset decks</button>`;
+    head.querySelectorAll('.ps-step').forEach(b => b.onclick = () => {
+      if (!b.disabled) openPlayScenario(si + Number(b.dataset.step));
+    });
+  }
   head.querySelector('.ps-back').onclick = closePlayScenario;
-  head.querySelectorAll('.ps-step').forEach(b => b.onclick = () => {
-    if (!b.disabled) openPlayScenario(si + Number(b.dataset.step));
-  });
-  head.querySelector('.ps-reset').onclick = () => {
+  const resetBtn = head.querySelector('.ps-reset');
+  if (resetBtn) resetBtn.onclick = () => {
     ['Agenda', 'Act'].forEach(t => setDeckPos(scenario, t, 0));
     renderScenarios();
   };
   view.appendChild(head);
+
+  // The file's dossier, readable at any time
+  const di = dossierIndex(scenario);
+  if (di >= 0) {
+    const e = scenario.entries[di];
+    const card = document.createElement('div');
+    card.className = 'dossier-card play-scenario-dossier';
+    card.innerHTML = `
+      <div class="dossier-card-head">
+        <div class="intro-btn${e.has_audio ? '' : ' no-audio'}" id="entry-${si}-${di}">
+          <button class="play-btn" ${e.has_audio ? '' : 'disabled'} onclick="${playCall(scenario, si, di)}">&#9654;</button>
+          <span>Dossier</span>
+        </div>
+        <button class="dossier-toggle">Read &#9662;</button>
+      </div>
+      <div class="dossier-text">${dossierHtml(e.text)}</div>`;
+    card.querySelector('.dossier-toggle').onclick = (ev) => {
+      card.classList.toggle('open');
+      ev.target.innerHTML = card.classList.contains('open') ? 'Hide &#9652;' : 'Read &#9662;';
+    };
+    view.appendChild(card);
+  }
 
   if (parts.intros.length) {
     const intros = document.createElement('div');
@@ -2331,7 +2836,7 @@ function renderPlayScenario(panel, si) {
     view.appendChild(sec);
   });
 
-  if (!parts.intros.length && !parts.agenda.steps.length && !parts.act.steps.length && !parts.other.size) {
+  if (!parts.intros.length && !parts.agenda.steps.length && !parts.act.steps.length && !parts.other.size && di < 0) {
     view.insertAdjacentHTML('beforeend', '<div class="ps-empty">Nothing to play in this scenario.</div>');
   }
   panel.appendChild(view);
@@ -3179,7 +3684,7 @@ document.addEventListener('click', (e) => {
 
 function updateCharCount(si, ei) {
   const textarea = document.getElementById(`text-${si}-${ei}`);
-  document.getElementById(`charcount-${si}-${ei}`).textContent = textarea.value.length + ' characters';
+  document.getElementById(`charcount-${si}-${ei}`).textContent = ttsChars(textarea.value) + ' characters';
 }
 
 async function saveText(si, ei) {
@@ -3223,6 +3728,7 @@ function playEntry(audioPath, label, scenario, entryId) {
   }
 
   currentPlayingEntry = entryId;
+  markVisitedFromEntry(entryId);
 
   // Encode each path part: scenario names can hold "#" (Scarlet Keys "File #11–B"),
   // which encodeURI leaves as is and the browser would cut off as a fragment
@@ -3627,7 +4133,7 @@ async function confirmBulkGenerate(si, sgName) {
   if (!settings.api_key_set) { alert('Set your ElevenLabs API key in Settings first.'); return; }
   if (!settings.voice_id) { alert('Set a voice ID in Settings first.'); return; }
 
-  const chars = entries.reduce((n, e) => n + e.text.length, 0);
+  const chars = entries.reduce((n, e) => n + ttsChars(e.text), 0);
   let creditsNote = '';
   try {
     const c = await (await fetch('/api/credits')).json();

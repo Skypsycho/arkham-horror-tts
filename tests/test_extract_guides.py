@@ -321,8 +321,8 @@ def test_scarlet_letters_are_narrative(guide):
     _, e = g.find("You have only just checked into your lodge in Anchorage")
     assert "Agents, We have lost contact with several operatives" in e["text"]
     assert "“October the 4th, 1923:" in e["text"]  # the journal in the next column
-    # the 8pt dossier sidebars are not
-    assert not any("Subject Class:" in e["text"] for _, e in g.entries())
+    # the 8pt dossier sidebars are not part of the narrative (they are their own entries)
+    assert not any("Subject Class:" in e["text"] for _, e in g.entries() if e["subgroup"] != "Dossier")
 
 
 def test_scarlet_rules_pages_dropped(guide):
@@ -359,7 +359,7 @@ def test_scarlet_dogs_of_war_flow(guide):
 def test_scarlet_side_story_labels(guide):
     g = guide("scarlet")
     assert g.labels("Strange Architecture") == [f"Strange Architecture {n}" for n in range(1, 7)]
-    assert g.labels("Special Delivery") == [f"Special Delivery {n}" for n in range(1, 5)]
+    assert g.labels("Special Delivery") == ["Dossier"] + [f"Special Delivery {n}" for n in range(1, 5)]
     cast = [l for l in g.labels("Sanguine Shadows") if l.startswith("Cast a Light")]
     assert cast == [f"Cast a Light {n}" for n in range(1, 8)]
     bomoh = [l for l in g.labels("Shades of Suffering") if l.startswith("The Bomoh")]
@@ -390,3 +390,30 @@ def test_scarlet_epilogue_and_status_reports(guide):
     g = guide("scarlet")
     assert g.labels("Epilogue") == [f"Epilogue {n}" for n in range(1, 6)]
     assert len(g.labels("Status Reports")) == 8
+
+
+def test_scarlet_dossiers(guide):
+    """Each file's dossier sidebar is its own entry, first in the file; the
+    words under the black redaction bars become █ (the text is still in the
+    PDF under the bars)."""
+    g = guide("scarlet")
+    dossiers = {s: e for s, e in g.entries() if e["subgroup"] == "Dossier"}
+    assert len(dossiers) == 15
+    for s, e in dossiers.items():
+        assert e["label"] == "dossier" and e["display_label"] == "Dossier"
+    dead_heat = dossiers["File #11–B: Dead Heat"]["text"]
+    lines = dead_heat.split("\n")
+    assert lines[:3] == ["Subject Class: Red", "Real Identity: Unknown", "Last Known Location: Marrakesh, Morocco"]
+    assert "Paradimensional Capabilities: Power to █████████████ and █████. Channels" in dead_heat
+    assert any(line.startswith("2. January 11, 1924: Lisbon, Portugal.") for line in lines)
+    # Special Delivery's profile is blacked out entirely (it hides a note from the designer)
+    special = dossiers["File #37–M: Special Delivery"]["text"]
+    assert "Most people" not in special and "kudos" not in special
+    assert re.search("Current Assignment: █+ Tokyo, Japan; █+ Lagos, Nigeria.", special)
+    # unredacted dossiers stay clean
+    assert "█" not in dossiers["File #32–J: The Coiled Serpent"]["text"]
+    # files without a dossier (story files such as Ruses and Reclamation) have none
+    assert "File #14–C: Ruses and Reclamation" not in dossiers
+    # it comes first in its file
+    for s, e in dossiers.items():
+        assert g.scenarios[g.names.index(s)]["entries"][0] is e

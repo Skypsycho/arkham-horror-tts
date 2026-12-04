@@ -167,6 +167,83 @@ def _file_header(page):
     return text, (band[0]["x0"], min(c["top"] for c in band))
 
 
+REDACTED = "█"
+_DOSSIER_FIELD = re.compile(r"^(?:[A-Z][\w'’()/-]*(?: [A-Za-z][\w'’()/-]*){0,4}:|\d+\.)")
+
+
+def _dossier_text(page, image, scale):
+    """The dossier sidebar of a Scarlet Keys file page ("You may read this
+    dossier at any time"): 8pt typewriter text. Words hidden under the black
+    redaction bars (drawn as images over the text, which is still in the PDF)
+    become █, one per character, so the length of a redaction is kept."""
+    chars = [c for c in page.chars
+             if "typewriter" in c.get("fontname", "").lower() and c.get("size", 0) < 8.5]
+    if not chars:
+        return ""
+
+    def covered(c):
+        w, h = image.size
+        x0, x1 = max(int(c["x0"] * scale) + 1, 0), min(int(c["x1"] * scale) - 1, w)
+        t, b = max(int(c["top"] * scale) + 1, 0), min(int(c["bottom"] * scale) - 1, h)
+        if x1 <= x0 or b <= t:
+            return False
+        px = [image.getpixel((x, y)) for x in range(x0, x1) for y in range(t, b)]
+        return sum(v < 60 for v in px) / len(px) > 0.85
+
+    lines = []  # [[top, [(x0, x1, char)]]]
+    for c in sorted(chars, key=lambda c: (c["top"], c["x0"])):
+        if lines and abs(c["top"] - lines[-1][0]) <= 2:
+            lines[-1][1].append(c)
+        else:
+            lines.append([c["top"], [c]])
+
+    out = []
+    for _, line in lines:
+        line.sort(key=lambda c: c["x0"])
+        text, prev = "", None
+        for c in line:
+            if prev is not None and c["x0"] - prev["x1"] > c["size"] * 0.25 and not text.endswith(" "):
+                text += " "
+            text += REDACTED if (c["text"].strip() and covered(c)) else c["text"]
+            prev = c
+        text = re.sub(r"\s+", " ", text).strip()
+        if text and not re.match(r"File #", text):  # the file number heading
+            out.append(text)
+
+    paragraphs = []
+    for line in out:
+        if paragraphs and not _DOSSIER_FIELD.match(line):
+            paragraphs[-1] += " " + line
+        else:
+            paragraphs.append(line)
+    text = "\n".join(paragraphs)
+    # Spaces and stray punctuation between redacted words are part of the bar
+    text = re.sub(REDACTED + r"[ .,:;'’\-–]{1,3}(?=" + REDACTED + ")",
+                  lambda m: REDACTED * len(m.group(0)), text)
+    return text
+
+
+def _extract_dossiers(pdf, pdf_path):
+    """page number → dossier text, for pages that carry one."""
+    found = {}
+    pages = [n for n, p in enumerate(pdf.pages, start=1)
+             if "dossier at any time" in re.sub(r"\s+", " ", p.extract_text() or "")]
+    if not pages:
+        return found
+    import pypdfium2 as pdfium
+    scale = 2
+    doc = pdfium.PdfDocument(str(pdf_path))
+    try:
+        for n in pages:
+            image = doc[n - 1].render(scale=scale).to_pil().convert("L")
+            text = _dossier_text(pdf.pages[n - 1], image, scale)
+            if text:
+                found[n] = text
+    finally:
+        doc.close()
+    return found
+
+
 def _prescan_scenarios(pdf):
     """Build a mapping of page_number → [(scenario name, (x0, top)), …] from
     Teutonic headers, in reading order (a page can hold two, e.g. the end of
@@ -624,6 +701,7 @@ def extract_sections(pdf_path):
     """Extract read-aloud sections from an Arkham Horror campaign guide PDF."""
     with pdfplumber.open(pdf_path) as pdf:
         page_headers = _prescan_scenarios(pdf)
+        dossiers = _extract_dossiers(pdf, pdf_path)
 
         current_scenario = "Ungrouped"
         last_main_scenario = "Ungrouped"
@@ -992,6 +1070,19 @@ def extract_sections(pdf_path):
             if m:
                 group_pages[m.group(1)] = min(group_pages.get(m.group(1), e["page"]), e["page"])
         scen_data["entries"].sort(key=lambda e: _entry_sort_key(e, group_pages))
+
+    # Scarlet Keys: each file's dossier, first in its file
+    for page_num, text in sorted(dossiers.items()):
+        files = [name for name, _ in page_headers.get(page_num, []) if name.startswith("File #")]
+        if not files or files[0] not in scenarios:
+            continue
+        scenarios[files[0]]["entries"].insert(0, {
+            "label": "dossier",
+            "display_label": "Dossier",
+            "text": text,
+            "page": page_num,
+            "subgroup": "Dossier",
+        })
 
     return list(scenarios.values())
 

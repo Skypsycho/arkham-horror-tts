@@ -21,7 +21,7 @@ from flask import Flask, jsonify, render_template, request, send_from_directory
 import auth
 import covers
 from extract import extract_sections
-from generate import generate_audio_entry
+from generate import audio_ext, generate_audio_entry
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 100 * 1024 * 1024
@@ -146,6 +146,73 @@ def _load_campaign_meta():
 def _save_campaign_meta(meta):
     with open(CAMPAIGN_META_FILE, "w") as f:
         json.dump(meta, f, indent=2)
+
+
+# Campaign progress (companion state shared by every device): files visited
+# on the map and time passed (Scarlet Keys). {campaign_id: {"visited": [key],
+# "time": n}}; a key is the file code ("11–B") or the scenario name.
+progress_lock = threading.Lock()
+
+
+def _progress_file():
+    return DATA_DIR / "_progress.json"
+
+
+def _load_progress_all():
+    try:
+        with open(_progress_file(), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _campaign_progress(all_progress, campaign_id):
+    p = all_progress.get(campaign_id) or {}
+    return {"visited": list(p.get("visited") or []), "time": int(p.get("time") or 0)}
+
+
+@app.route("/api/campaign/<campaign_id>/progress", methods=["GET"])
+def api_get_progress(campaign_id):
+    return jsonify(_campaign_progress(_load_progress_all(), campaign_id))
+
+
+@app.route("/api/campaign/<campaign_id>/progress", methods=["POST"])
+def api_update_progress(campaign_id):
+    """{"visit": key, "visited": bool} | {"time": n} | {"reset": true}"""
+    if not (DATA_DIR / f"{campaign_id}.json").exists():
+        return jsonify({"error": "Campaign not found"}), 404
+    body = request.get_json(silent=True) or {}
+    with progress_lock:
+        all_progress = _load_progress_all()
+        p = _campaign_progress(all_progress, campaign_id)
+        if body.get("reset"):
+            p = {"visited": [], "time": 0}
+        if body.get("visit"):
+            key = str(body["visit"])[:200]
+            if body.get("visited", True):
+                if key not in p["visited"]:
+                    p["visited"].append(key)
+            else:
+                p["visited"] = [k for k in p["visited"] if k != key]
+        if "time" in body:
+            try:
+                p["time"] = max(0, min(999, int(body["time"])))
+            except (TypeError, ValueError):
+                return jsonify({"error": "time must be a number"}), 400
+        all_progress[campaign_id] = p
+        tmp = _progress_file().with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(all_progress, f, indent=2, ensure_ascii=False)
+        os.replace(tmp, _progress_file())
+    return jsonify(p)
+
+
+def _remove_progress(campaign_id):
+    with progress_lock:
+        all_progress = _load_progress_all()
+        if all_progress.pop(campaign_id, None) is not None:
+            with open(_progress_file(), "w", encoding="utf-8") as f:
+                json.dump(all_progress, f, indent=2, ensure_ascii=False)
 
 
 COVERS_DIR = DATA_DIR / "_covers"
@@ -952,7 +1019,7 @@ def api_generate_single_entry(campaign_id):
     if old_audio.exists():
         old_audio.unlink()
 
-    new_rel = _build_audio_path(campaign_id, scenario, entry, ext='mp3')
+    new_rel = _build_audio_path(campaign_id, scenario, entry, ext=audio_ext(entry['text']))
     filepath = AUDIO_DIR / new_rel
     filepath.parent.mkdir(parents=True, exist_ok=True)
 
@@ -1068,6 +1135,7 @@ def api_delete_campaign(campaign_id):
     if path.exists():
         path.unlink()
     _remove_covers(campaign_id)
+    _remove_progress(campaign_id)
     if not keep_audio:
         old_dir = AUDIO_DIR / campaign_id
         if old_dir.exists():
@@ -1173,7 +1241,7 @@ def api_generate(campaign_id):
             for si, ei in todo:
                 scenario = sections[si]
                 entry = scenario["entries"][ei]
-                new_rel = _build_audio_path(campaign_id, scenario, entry, ext='mp3')
+                new_rel = _build_audio_path(campaign_id, scenario, entry, ext=audio_ext(entry['text']))
                 filepath = AUDIO_DIR / new_rel
                 filepath.parent.mkdir(parents=True, exist_ok=True)
 
