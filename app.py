@@ -1354,6 +1354,95 @@ def api_arkhamdb_packs():
         return jsonify({"error": f"Could not reach ArkhamDB: {e}"}), 500
 
 
+def _card_html_text(text):
+    import html as html_mod
+    if not text:
+        return ""
+    return html_mod.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+
+
+_SHARED_CONDITION = re.compile(r"^(in either case|regardless|no matter)|also read", re.IGNORECASE)
+
+
+def card_back_choices(text):
+    """Read-aloud text of a card side from its HTML rules text, as a list of
+    (condition, text). condition is None for a single passage; a side with
+    several "If …:" branches gives one choice per branch.
+
+    Read-aloud text is italic, a <blockquote>, or a quoted paragraph after a
+    bold "…read the following:" (Lost in Time and Space agendas). Passages
+    outside a condition or under "In either case" / "Regardless…" / "No matter
+    how…" are shared and added to every choice; with only one condition, an
+    "Otherwise" choice holds the shared passages alone."""
+    if not text:
+        return []
+    text = re.sub(r"<(/?)em>", r"<\1i>", text)
+    text = re.sub(r"<b>\s*<hr\s*/?>", "<hr><b>", text)
+    text = re.sub(r"<(hr|br)\s*/?>", "\n", text)
+    # one header / passage per line
+    text = re.sub(r":\s*</b>", ":</b>\n", text)
+    text = re.sub(r"</blockquote>", "</blockquote>\n", text)
+
+    sections = [[None, []]]  # [condition, lines]
+    for line in text.split("\n"):
+        plain = _card_html_text(line)
+        is_header = (
+            len(plain) < 200 and (
+                (line.lstrip().startswith("<b>") and plain.endswith(":"))
+                or re.search(r"read the following", plain, re.IGNORECASE)
+            )
+        )
+        if is_header:
+            # "Check your supplies. If X, that investigator reads the following:" → "If X"
+            cond = re.sub(r"^.*?\.\s+(?=If )", "", plain)
+            cond = re.sub(r',"', '"', cond)  # If "you took the keys by force,"
+            cond = re.split(r"(?:,[^,]*)?\breads? the following", cond, flags=re.IGNORECASE)[0]
+            cond = cond.rstrip(" :.")
+            # only real conditions name a choice; "In either case", "Regardless…"
+            # and instructions ("The investigator entering the Engine Car
+            # reads…") are passages everyone reads
+            if not re.match(r"(If|Otherwise)\b", cond) or _SHARED_CONDITION.search(cond):
+                cond = None
+            sections.append([cond, [line]])
+        else:
+            sections[-1][1].append(line)
+
+    def passages(cond, lines):
+        body = "\n".join(lines)
+        parts = re.findall(r"<i>(.*?)</i>", body, re.DOTALL)
+        if not parts:
+            parts = re.findall(r"<blockquote>(.*?)</blockquote>", body, re.DOTALL)
+        if not parts:
+            parts = [m.strip()[1:-1] for m in re.findall(
+                r"read the following:?\s*</b>\s*\n\s*(\"[^\n]+\")", body, re.IGNORECASE)]
+        parts = [_card_html_text(p) for p in parts]
+        return [p for p in parts if len(p) > 20
+                and not (p.startswith("(") and p.endswith(")"))   # "(page 23)"
+                and not re.match(r"If .*[,:]$", p)]               # italic sub-conditions
+
+    choices, shared_before, shared_after = [], [], []
+    for cond, lines in sections:
+        found = passages(cond, lines)
+        if not found:
+            continue
+        if cond is None:
+            (shared_after if choices else shared_before).extend(found)
+        else:
+            choices.append((cond, found))
+
+    if len(choices) >= 2 or (choices and (shared_before or shared_after)):
+        result = [(c, " ".join(shared_before + found + shared_after)) for c, found in choices]
+        if len(choices) == 1:
+            result.append(("Otherwise", " ".join(shared_before + shared_after)))
+        return result
+    if len(choices) == 1:
+        # one condition, nothing else to read: the condition is kept so the
+        # card can show when to read it
+        return [(choices[0][0], " ".join(choices[0][1]))]
+    everything = shared_before + shared_after
+    return [(None, " ".join(everything))] if everything else []
+
+
 @app.route("/api/arkhamdb/import/<campaign_id>", methods=["POST"])
 def api_arkhamdb_import(campaign_id):
     path = DATA_DIR / f"{campaign_id}.json"
@@ -1365,7 +1454,6 @@ def api_arkhamdb_import(campaign_id):
         return jsonify({"error": "Pack code required"}), 400
 
     import urllib.request
-    import html as html_mod
     req = urllib.request.Request(
         f"https://arkhamdb.com/api/public/cards/{pack_code}",
         headers={"User-Agent": "ArkhamTTS/1.0"},
@@ -1390,21 +1478,6 @@ def api_arkhamdb_import(campaign_id):
     existing_scenarios = {
         s["scenario"].lower().replace(" ", ""): i for i, s in enumerate(data)
     }
-
-    def clean_html(text):
-        if not text:
-            return ""
-        text = re.sub(r"<[^>]+>", "", text)
-        return html_mod.unescape(text).strip()
-
-    def extract_italic_from_html(text):
-        if not text:
-            return ""
-        parts = re.findall(r"<i>(.*?)</i>", text, re.DOTALL)
-        if not parts:
-            return ""
-        cleaned = " ".join(clean_html(p) for p in parts if len(clean_html(p)) > 20)
-        return cleaned
 
     def match_scenario(encounter_code):
         if not encounter_code:
@@ -1434,26 +1507,42 @@ def api_arkhamdb_import(campaign_id):
             si = match_scenario(pack_scenario_code)
         return si
 
-    # Some packs have several cards sharing one name (alternate agenda decks).
-    # Those need a suffix to stay distinct — but only on the side whose text
-    # actually differs between the copies.
+    # Some packs have several cards sharing one name: alternate agenda decks
+    # (Black Stars Rise) or alternate backs of one act (Threads of Fate's
+    # "At the Exhibit"). Copies whose read-aloud text differs on a side get a
+    # suffix there: the encounter set when the copies come from different
+    # sets, else the card's back title.
     by_name = {}
     for c in agenda_act:
         by_name.setdefault((c["type_code"], c["name"]), []).append(c)
 
     def card_sides(c):
-        front = clean_html(c.get("flavor", ""))
-        back = clean_html(c.get("back_flavor", "")) or extract_italic_from_html(c.get("back_text", ""))
-        return front, back
+        """Read-aloud choices per side: [(condition or None, text)]."""
+        front = _card_html_text(c.get("flavor", ""))
+        back = _card_html_text(c.get("back_flavor", ""))
+        return ([(None, front)] if front else [],
+                [(None, back)] if back else card_back_choices(c.get("back_text", "")))
 
-    def needs_suffix(card, side):
-        twins = by_name[(card["type_code"], card["name"])]
-        if len(twins) < 2:
-            return False
-        return len({card_sides(t)[side] for t in twins}) > 1
+    def twin_suffix(card, side):
+        """(label part, display part) telling this copy apart, or None."""
+        twins = [t for t in by_name[(card["type_code"], card["name"])]
+                 if any(len(x) > 20 for _, x in card_sides(t)[side])]
+        if len(twins) < 2 or len({tuple(card_sides(t)[side]) for t in twins}) < 2:
+            return None
+        enc = card.get("encounter_code", "")
+        if len({t.get("encounter_code") for t in twins}) > 1:
+            return enc, card.get("encounter_name") or enc.replace("_", " ").title()
+        name = (side and card.get("back_name")) or f"v. {twins.index(card) + 1}"
+        return slug(name, 40).strip("_"), name
+
+    def slug(text, limit=60):
+        text = re.sub(r"[^\w\s\-]", "", text)
+        return re.sub(r"\s+", "_", text).lower()[:limit]
 
     added = 0
     skipped = 0
+    replaced = []
+    relabeled = []
     for card in agenda_act:
         card_type = card["type_code"].title()
         enc = card.get("encounter_code", "")
@@ -1469,35 +1558,78 @@ def api_arkhamdb_import(campaign_id):
             si = len(data) - 1
             existing_scenarios[scenario_name.lower().replace(" ", "")] = si
 
-        front_flavor, back_flavor = card_sides(card)
+        entries = data[si]["entries"]
+        card_prefix = f"{card_type.lower()}_{slug(card['name'])}_"
+        suffixes = [twin_suffix(card, 0), twin_suffix(card, 1)]
+        card_bases = [card_prefix + (f"{sfx[0]}_" if sfx else "") + name
+                      for sfx, name in zip(suffixes, ("front", "back"))]
 
-        sanitized = re.sub(r"[^\w\s\-]", "", card["name"])
-        sanitized = re.sub(r"\s+", "_", sanitized).lower()[:60]
-        enc_name = card.get("encounter_name") or enc.replace("_", " ").title()
+        def of_this_card(label):
+            # any side, choice or copy of a card with this name
+            rest = label[len(card_prefix):] if label.startswith(card_prefix) else None
+            return rest is not None and re.search(r"(^|_)(front|back)(_|$)", rest) is not None
 
-        existing_labels = {e["label"] for e in data[si]["entries"]}
-
-        for side, side_name, text in ((0, "front", front_flavor), (1, "back", back_flavor)):
-            if not text or len(text) <= 20:
+        for side, side_name in ((0, "front"), (1, "back")):
+            choices = [(c, t) for c, t in card_sides(card)[side] if t and len(t) > 20]
+            if not choices:
                 continue
-            if needs_suffix(card, side):
-                label = f"{card_type.lower()}_{sanitized}_{enc}_{side_name}"
-                display = f"{card_type}: {card['name']} – {enc_name} ({side_name.title()})"
-            else:
-                label = f"{card_type.lower()}_{sanitized}_{side_name}"
-                display = f"{card_type}: {card['name']} ({side_name.title()})"
-            if label in existing_labels:
-                skipped += 1
-                continue
-            data[si]["entries"].append({
-                "label": label,
-                "display_label": display,
-                "text": text,
-                "page": 0,
-                "subgroup": f"{card_type} Deck",
-            })
-            existing_labels.add(label)
-            added += 1
+            twin = suffixes[side]
+            base_label = card_bases[side]
+
+            # Choices (branches or alternate copies) replace an entry imported
+            # before they were split: all branches in one text, or only one
+            # copy. Its audio file stays on disk.
+            split = len(choices) > 1
+            if split or twin:
+                plain = card_prefix + side_name
+                old = next((e for e in entries if e["label"] == plain), None)
+                if old is not None:
+                    entries.remove(old)
+                    replaced.append(old.get("display_label") or plain)
+
+            used = set()
+            for cond, text in choices:
+                variant = ", ".join(v for v in (twin and twin[1], cond) if v)
+                label = base_label
+                if cond and split:
+                    label = f"{base_label}_{slug(cond, 50).strip('_')}"
+                    n = 2
+                    while label in used:
+                        label = f"{base_label}_{slug(cond, 50).strip('_')}_{n}"
+                        n += 1
+                used.add(label)
+                display = (f"{card_type}: {card['name']}"
+                           + (f" – {variant}" if variant else "")
+                           + f" ({side_name.title()})")
+                existing = next((e for e in entries if e["label"] == label), None)
+                if existing is not None:
+                    # an older import without the condition: add it to the name
+                    # (label, text and audio unchanged)
+                    unconditional = (f"{card_type}: {card['name']}"
+                                     + (f" – {twin[1]}" if twin else "")
+                                     + f" ({side_name.title()})")
+                    if display != unconditional and existing.get("display_label") == unconditional:
+                        existing["display_label"] = display
+                        relabeled.append(display)
+                    else:
+                        skipped += 1
+                    continue
+                new_entry = {
+                    "label": label,
+                    "display_label": display,
+                    "text": text,
+                    "page": 0,
+                    "subgroup": f"{card_type} Deck",
+                }
+                # Keep a card's sides together: a back (or a choice) added on
+                # a later import goes after the card's last entry
+                last = max((i for i, e in enumerate(entries)
+                            if of_this_card(e["label"])), default=None)
+                if last is not None:
+                    entries.insert(last + 1, new_entry)
+                else:
+                    entries.append(new_entry)
+                added += 1
 
     # Reorder entries so Act/Agenda Deck subgroups come before Resolutions
     for scenario in data:
@@ -1519,7 +1651,9 @@ def api_arkhamdb_import(campaign_id):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
-    return jsonify({"ok": True, "added": added, "skipped": skipped, "cards": len(agenda_act)})
+    return jsonify({"ok": True, "added": added, "skipped": skipped,
+                    "replaced": replaced, "relabeled": relabeled,
+                    "cards": len(agenda_act)})
 
 
 @app.route("/audio/<path:filepath>")

@@ -1775,7 +1775,7 @@ input:focus { outline: none; border-color: var(--accent); }
     <ol>
       <li><strong>Settings:</strong> enter your ElevenLabs API key and a voice ID, and choose a voice model. Under <em>Appearance</em> you can pick how Cthulhu's tentacles look on the selected campaign.</li>
       <li><strong>Import → Download from FFG:</strong> pick a campaign. The app downloads the official guide PDF and pulls out every read-aloud passage, grouped by scenario. You can also upload a PDF yourself.</li>
-      <li><strong>Import → ArkhamDB cards:</strong> select the campaign's packs to add the agenda and act card texts (front and back) to each scenario.</li>
+      <li><strong>Import → ArkhamDB cards:</strong> select the campaign's packs to add the agenda and act card texts (front and back) to each scenario. Importing a pack again only adds what's missing, and splits older card entries that held several choices in one text.</li>
       <li><strong>Check the text before generating audio.</strong> Generation uses ElevenLabs credits, so make sure the passages read right first.</li>
       <li>Generate audio in the Library (Edit mode) with each entry's <span class="help-key">&#9889; Generate audio</span> button.</li>
     </ol>
@@ -1784,7 +1784,7 @@ input:focus { outline: none; border-color: var(--accent); }
     <ul>
       <li>Pick a campaign on the left, then a scenario from the list.</li>
       <li><strong>Intro:</strong> the big button at the top plays the scenario's opening text.</li>
-      <li><strong>Agenda and Act cards</strong> show the card you're on. Press <span class="help-key">&#9654;</span> to hear the front, <span class="help-key">Flip to back &#8250;</span> when the card advances, then <span class="help-key">&#9654;</span> again and <span class="help-key">Next card &#8250;</span>. Use <span class="help-key">&#8249;</span> to step back if you went too far.</li>
+      <li><strong>Agenda and Act cards</strong> show the card you're on. Press <span class="help-key">&#9654;</span> to hear the front, <span class="help-key">Flip to back &#8250;</span> when the card advances, then <span class="help-key">&#9654;</span> again and <span class="help-key">Next card &#8250;</span>. Use <span class="help-key">&#8249;</span> to step back if you went too far. When what you read depends on how the card advanced (or which copy of the card you drew), the side shows one button per choice; play the one that matches.</li>
       <li>Each scenario remembers where its decks are, even after closing the browser. <span class="help-key">Reset decks</span> starts them over.</li>
       <li><strong>Resolutions</strong> and other passages are listed below the cards.</li>
       <li><span class="help-key">&#8249; Previous</span> / <span class="help-key">Next &#8250;</span> move between scenarios. <span class="help-key">&#8249; Scenarios</span> goes back to the list.</li>
