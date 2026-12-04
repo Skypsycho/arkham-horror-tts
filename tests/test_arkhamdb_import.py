@@ -241,3 +241,20 @@ def test_reimport_adds_condition_to_old_name(client, tmp_path):
                if e["label"] == "agenda_all_is_one_back")
     assert old["display_label"].endswith("failed to save the students (Back)")
     assert old["text"] == "edited text" and old["audio_file"] == "x.mp3"
+
+
+def test_campaign_expansion_sub_encounter_sets(client, tmp_path):
+    """The Path to Carcosa Campaign Expansion holds all eight scenarios, so
+    the vortex/flood agendas are placed by the scenario card before them."""
+    names = ["Prologue", "Scenario I: Curtain Call", "Scenario II: The Last King",
+             "Scenario III: Echoes of the Past", "Scenario IV: The Unspeakable Oath",
+             "Scenario V: A Phantom of Truth", "Scenario VI: The Pallid Mask",
+             "Scenario VII: Black Stars Rise", "Scenario VIII: Dim Carcosa", "Epilogue"]
+    write_campaign(tmp_path, "ptc", names)
+    r = client.post("/api/arkhamdb/import/ptc", json={"pack_code": "ptcc"}).json
+    assert r["ok"]
+    data = read_campaign(tmp_path, "ptc")
+    assert [s["scenario"] for s in data] == names, "no Vortex / Flood groups"
+    bsr = [e["display_label"] for e in data[7]["entries"]]
+    assert "Agenda: Let The Storm Rage – The Vortex Above (Back)" in bsr
+    assert "Agenda: The Entity Above – The Flood Below (Back)" in bsr

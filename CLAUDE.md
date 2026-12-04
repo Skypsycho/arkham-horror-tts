@@ -169,7 +169,7 @@ CLAUDE.md               - This file (project context for Claude Code)
 - Duplicate detection by `label` field before adding entries
 - Multi-pack import: frontend loops through selected packs sequentially, shows progress
 - Cards matched to existing scenarios by fuzzy encounter_code comparison, with `ENCOUNTER_ALIASES` in `app.py` for sub-encounter sets whose names aren't in the scenario title (e.g. Heart of the Elders: `pillars_of_judgment` → Part 1, `knyan` → Part 2)
-- Fallback: if a pack has exactly one `scenario` card, unmatched encounter codes go to that scenario (e.g. Black Stars Rise's `vortex`/`flood` agendas)
+- Fallback for unmatched encounter codes: the scenario whose `scenario` card comes last before the card in pack position order (else the pack's only scenario). Campaign expansions hold every scenario, each followed by its cards: `ptcc` vortex/flood → Black Stars Rise, `tcuc` music_of_the_damned/secrets_of_the_universe → In the Clutches of Chaos, `eoec` sub-sets → Ice and Death / The Heart of Madness. ArkhamDB's all-cards endpoint omits these reprints — fetch the pack itself to check
 - Cards sharing a name get a suffix (label + display variant) on a side where two or more copies have differing read-aloud text: the encounter set name when the copies come from different sets (Black Stars Rise alternate agenda decks), else the card's `back_name` (Threads of Fate "At the Exhibit" → The Relic's Location / The Brotherhood's Plot; Curtain Call "The Stranger"). Copies without text on that side don't count (Harlan's Curse); identical sides are imported once
 - Old campaigns split across multiple packs (e.g., Dunwich: dwl, tmm, tece, bota, uau, wda, litas); newer campaigns have single Campaign Expansion packs (e.g., dwlc)
 

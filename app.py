@@ -1489,22 +1489,34 @@ def api_arkhamdb_import(campaign_id):
                 return idx
         return None
 
-    # Fallback for sub-encounter sets (e.g. Black Stars Rise's "vortex" and
-    # "flood" agendas): if the pack has exactly one scenario card, unmatched
-    # cards belong to that scenario.
-    scenario_codes = {c.get("encounter_code") for c in cards
-                      if c.get("type_code") == "scenario" and c.get("encounter_code")}
-    pack_scenario_code = next(iter(scenario_codes)) if len(scenario_codes) == 1 else None
+    # Fallback for sub-encounter sets whose name isn't a scenario (Black
+    # Stars Rise's "vortex"/"flood" agendas, In the Clutches of Chaos's
+    # "music_of_the_damned"): such a card belongs to the scenario whose
+    # scenario card comes last before it in the pack. Campaign expansions
+    # (ptcc, tcuc, eoec…) hold every scenario, each followed by its cards.
+    scenario_cards = sorted(
+        (c.get("position", 0), c["encounter_code"]) for c in cards
+        if c.get("type_code") == "scenario" and c.get("encounter_code"))
 
-    def resolve_scenario(encounter_code):
+    def pack_scenario_code(card):
+        before = [code for pos, code in scenario_cards if pos <= card.get("position", 0)]
+        if before:
+            return before[-1]
+        codes = {code for _, code in scenario_cards}
+        return next(iter(codes)) if len(codes) == 1 else None
+
+    def resolve_scenario(card):
+        encounter_code = card.get("encounter_code", "")
         alias = ENCOUNTER_ALIASES.get(encounter_code)
         if alias:
             si = match_scenario(alias)
             if si is not None:
                 return si
         si = match_scenario(encounter_code)
-        if si is None and pack_scenario_code:
-            si = match_scenario(pack_scenario_code)
+        if si is None:
+            fallback = pack_scenario_code(card)
+            if fallback:
+                si = match_scenario(fallback)
         return si
 
     # Some packs have several cards sharing one name: alternate agenda decks
@@ -1546,7 +1558,7 @@ def api_arkhamdb_import(campaign_id):
     for card in agenda_act:
         card_type = card["type_code"].title()
         enc = card.get("encounter_code", "")
-        si = resolve_scenario(enc)
+        si = resolve_scenario(card)
 
         if si is None:
             scenario_name = enc.replace("_", " ").title()
