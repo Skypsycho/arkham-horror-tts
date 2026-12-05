@@ -815,7 +815,7 @@ body.is-dragging .scenario-header > * { pointer-events: none; }
 body.mode-play .drag-handle,
 body.mode-play .edit-label-btn,
 body.mode-play .entry-info .preview,
-body.mode-play .entry-actions > :not(.text-btn),
+body.mode-play .entry-actions > :not(.text-btn):not(.rec-btn),
 body.mode-play .scenario-header .edit-name-btn,
 body.mode-play .scenario-header .del-campaign-btn,
 body.mode-play .subgroup-header .edit-name-btn,
@@ -909,6 +909,256 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
   white-space: nowrap;
 }
 .pl-arrow { font-size: 22px; color: var(--text2); transition: all 0.15s; }
+
+/* ── Campaign companion ── */
+.pt-chip {
+  display: flex; align-items: center; gap: 7px; max-width: 220px;
+  background: rgba(15, 52, 96, 0.75); border: 1px solid var(--accent2); color: var(--accent);
+  border-radius: 16px; padding: 5px 12px; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.pt-chip:hover { border-color: var(--accent); background: var(--bg3); }
+.pt-chip.none { color: var(--text2); border-style: dashed; }
+.pt-name { overflow: hidden; text-overflow: ellipsis; }
+.pt-more { font-size: 10px; background: var(--accent2); color: #fff; border-radius: 8px; padding: 0 6px; }
+
+.ptd-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+.ptd-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+}
+.ptd-row.on { border-color: var(--accent); }
+.ptd-row input { accent-color: var(--accent); }
+.ptd-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.ptd-group { color: var(--text); font-size: 15px; }
+.ptd-sub { font-size: 12px; color: var(--text2); }
+.ptd-del { background: transparent; border: none; color: var(--text2); cursor: pointer; font-size: 13px; padding: 4px; }
+.ptd-del:hover { color: var(--danger); }
+.ptd-h { margin: 18px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); }
+.ptd-empty { margin-bottom: 8px; }
+.ptd-form { display: flex; flex-direction: column; gap: 10px; }
+.ptd-form input, .ptd-form select, .log-view input, .log-view select, .log-view textarea {
+  background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+  border-radius: 6px; padding: 6px 9px; font: inherit; font-size: 14px; min-width: 0;
+}
+.ptd-form input:focus, .log-view input:focus, .log-view textarea:focus { outline: none; border-color: var(--accent2); }
+.ptd-line { display: flex; gap: 12px; flex-wrap: wrap; }
+.ptd-line label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text2); }
+.ptd-line label:first-child { flex: 1; }
+.ptd-invs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px; }
+.ptd-inv { display: flex; gap: 6px; }
+.ptd-inv input { flex: 1; width: 0; }
+.ptd-foot { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+.ptd-hint { font-size: 12px; color: var(--text2); }
+
+/* Log view */
+.log-view { padding: 16px 24px 40px; max-width: 1100px; margin: 0 auto; }
+.log-empty { max-width: 640px; margin: 24px auto; }
+.log-empty h2, .log-group {
+  font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 26px; font-weight: 500; color: var(--accent);
+}
+.log-empty p { color: var(--text2); line-height: 1.55; margin: 8px 0 18px; }
+.log-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.log-view .log-group { flex: 1; min-width: 180px; background: transparent; border-color: transparent; padding: 2px 6px; font-size: 26px; }
+.log-view .log-group:hover { border-color: var(--border); }
+.log-diff { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text2); }
+.log-undo { padding: 6px 12px; font-size: 13px; }
+.log-undo:disabled { opacity: 0.4; cursor: default; }
+.log-sec { margin-top: 18px; }
+.log-sec h3 {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 8px 2px;
+}
+.log-none { font-size: 13px; color: var(--text2); font-style: italic; }
+.log-cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 28px; }
+.log-side { min-width: 0; }
+
+.log-invs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+.inv-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 12px;
+  border: 1px solid var(--border); border-radius: 12px; background: rgba(30, 42, 74, 0.9);
+}
+.inv-card.out { opacity: 0.65; }
+.inv-card.killed { border-color: #8b2a2a; }
+.inv-card.insane { border-color: #6b3fa0; }
+.inv-top { display: flex; gap: 6px; align-items: center; }
+.log-view .inv-name {
+  flex: 1; font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 19px; color: var(--accent);
+  background: transparent; border-color: transparent; padding: 2px 4px;
+}
+.log-view .inv-player { font-size: 13px; background: transparent; border-color: transparent; padding: 2px 4px; color: var(--text2); }
+.log-view .inv-name:hover, .log-view .inv-player:hover { border-color: var(--border); }
+.inv-del { background: transparent; border: none; color: var(--text2); cursor: pointer; opacity: 0.5; }
+.inv-del:hover { opacity: 1; color: var(--danger); }
+.inv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 6px; }
+.inv-stats > div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--text2); text-align: center; }
+.inv-stats small { font-size: 10px; opacity: 0.8; }
+.log-view .inv-assets { font-size: 13px; resize: vertical; }
+.log-view .inv-status { font-size: 12px; padding: 4px 6px; }
+.inv-add {
+  border: 1px dashed var(--border); border-radius: 12px; background: transparent; color: var(--text2);
+  min-height: 80px; cursor: pointer; font-size: 14px;
+}
+.inv-add:hover { color: var(--accent); border-color: var(--accent2); }
+
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg2); }
+.stepper button { width: 23px; height: 26px; border: none; background: transparent; color: var(--accent); font-size: 16px; cursor: pointer; }
+.stepper button:hover { background: var(--accent2); color: #fff; }
+.stepper .sv { min-width: 20px; text-align: center; font-size: 15px; font-weight: 600; color: var(--text); }
+.log-counter { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.log-counter h3 { margin: 0; }
+
+.note-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.note-list li {
+  display: flex; align-items: baseline; gap: 8px; padding: 7px 10px;
+  border-left: 2px solid var(--accent2); background: rgba(30, 42, 74, 0.7); border-radius: 0 8px 8px 0; margin-bottom: 4px;
+}
+.note-text { flex: 1; font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-style: italic; font-size: 17px; color: var(--text); }
+.note-src { font-size: 11px; color: var(--text2); white-space: nowrap; }
+.note-list li.crossed { border-left-color: var(--border); }
+.note-list li.crossed .note-text { text-decoration: line-through; color: var(--text2); }
+.note-list button { background: transparent; border: none; color: var(--text2); cursor: pointer; font-size: 13px; padding: 0 2px; opacity: 0.6; }
+.note-list button:hover { opacity: 1; color: var(--text); }
+.note-add, .list-add { display: flex; gap: 6px; }
+.note-add input, .list-add input { flex: 1; }
+.note-add .btn, .list-add .btn, .chaos-add .btn { padding: 6px 12px; font-size: 13px; }
+
+.tok {
+  display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600;
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border); white-space: nowrap; font-style: normal;
+}
+.tok.sym { background: #3a1f2b; border-color: #7a3a4f; color: #f3c9d4; }
+.tok-elder_sign.sym, .tok-bless.sym { background: #1f3a2b; border-color: #3a7a50; color: #c9f3d6; }
+.tok-autofail.sym, .tok-curse.sym { background: #2b1a1a; border-color: #a33; color: #ffb3b3; }
+.tok-frost.sym { background: #1a2b3a; border-color: #4a7aa3; color: #cfe6ff; }
+.chaos-bag { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chaos-tok { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text2); }
+.chaos-tok b { color: var(--text); font-weight: 600; }
+.chaos-tok button { background: transparent; border: none; color: var(--text2); cursor: pointer; padding: 0 3px; }
+.chaos-tok button:hover { color: var(--danger); }
+.chaos-add { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.chaos-total { font-size: 12px; color: var(--text2); margin-right: auto; }
+.chaos-reset { background: transparent; border: 1px solid var(--border); color: var(--text2); border-radius: 14px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.chaos-reset:hover { color: var(--text); border-color: var(--accent2); }
+
+.log-listvals { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.lv { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 12px; background: #3a1f2b; border: 1px solid #7a3a4f; font-size: 13px; }
+.lv button { background: transparent; border: none; color: #f3c9d4; cursor: pointer; font-size: 11px; opacity: 0.6; }
+.lv button:hover { opacity: 1; }
+
+.log-scen { display: flex; flex-direction: column; }
+.ls-row { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+.ls-mark { width: 16px; color: var(--success); text-align: center; }
+.ls-row.next .ls-mark, .ls-row.next .ls-res { color: var(--accent); }
+.ls-title { flex: 1; font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 17px; }
+.ls-row:not(.done):not(.next) .ls-title { color: var(--text2); }
+.ls-res { font-size: 12px; color: var(--text2); }
+.ls-open, .ls-toggle { background: transparent; border: 1px solid var(--border); color: var(--text2); border-radius: 12px; padding: 2px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.ls-open:hover, .ls-toggle:hover { color: var(--text); border-color: var(--accent2); }
+.log-view .log-free { width: 100%; resize: vertical; font-size: 14px; line-height: 1.5; }
+.log-hist { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.log-hist li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.log-hist time { color: var(--text2); font-size: 12px; white-space: nowrap; }
+
+/* Play mode: what the log says */
+.play-list-item.done .pl-name { color: var(--text2); }
+.play-list-item.next { background: rgba(201, 169, 89, 0.08); box-shadow: inset 3px 0 0 var(--accent); }
+.pl-status { font-size: 12px; white-space: nowrap; border-radius: 10px; padding: 2px 9px; }
+.pl-status.done { color: #8fd6a8; }
+.pl-status.next { color: var(--bg); background: var(--accent); font-weight: 600; }
+
+.rule-tag {
+  display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 10px; vertical-align: middle;
+  font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 600; font-style: normal; letter-spacing: 0.3px;
+}
+.rule-tag.yes { background: var(--accent); color: var(--bg); }
+.rule-tag.no { border: 1px solid var(--border); color: var(--text2); }
+.intro-btn.rule-yes, .dc-play.rule-yes { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 14px rgba(201, 169, 89, 0.25); }
+.intro-btn.rule-no, .dc-play.rule-no, .entry-wrapper.rule-no .entry-item { opacity: 0.45; }
+.intro-btn.rule-no:hover, .dc-play.rule-no:hover, .entry-wrapper.rule-no .entry-item:hover { opacity: 0.8; }
+.entry-wrapper.rule-yes .entry-item { box-shadow: inset 3px 0 0 var(--accent); }
+
+.rec-btn {
+  background: transparent; border: 1px solid var(--accent2); color: var(--accent);
+  border-radius: 14px; padding: 4px 12px; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.rec-btn:hover { background: var(--accent2); color: #fff; }
+.rec-btn.done { border-color: var(--border); color: #8fd6a8; }
+body:not(.mode-play) .rec-btn { display: none; }
+
+.setup-box {
+  max-width: 820px; margin: 0 auto 22px; padding: 12px 16px;
+  border: 1px solid var(--accent2); border-radius: 12px; background: rgba(15, 52, 96, 0.6);
+}
+.sb-head { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.setup-box ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; }
+.setup-box li { margin: 3px 0; }
+.sb-apply { margin-left: 6px; background: transparent; border: 1px solid var(--accent2); color: var(--accent); border-radius: 12px; padding: 1px 10px; font-size: 12px; cursor: pointer; }
+.sb-apply.done { border-color: var(--border); color: #8fd6a8; cursor: default; }
+
+.record-bar {
+  max-width: 820px; margin: 28px auto 0; padding: 14px 16px;
+  border: 1px solid var(--border); border-radius: 12px; background: rgba(30, 42, 74, 0.85);
+}
+.rb-head { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.rb-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.rb-btn {
+  background: var(--surface2); border: 1px solid var(--accent2); color: var(--text);
+  border-radius: 16px; padding: 6px 14px; font-size: 13px; cursor: pointer;
+}
+.rb-btn:hover { background: var(--bg3); border-color: var(--accent); }
+.rb-btn.done { color: #8fd6a8; border-color: var(--border); }
+.rb-btn.suggest { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+.rb-status { margin-top: 12px; font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rb-next { background: var(--accent); color: var(--bg); border: none; border-radius: 16px; padding: 6px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.rb-next:hover { filter: brightness(1.1); }
+
+/* Record dialog */
+.rs-steps { list-style: none; margin: 0; padding: 0; counter-reset: rs; }
+.rs-step { padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+.rs-step.na { opacity: 0.55; }
+.rs-step.rs-note { background: transparent; border-style: dashed; color: var(--text2); }
+.rs-text { font-size: 14px; line-height: 1.5; }
+.rs-text em { font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 16px; color: var(--accent); }
+.rs-check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.rs-check input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+.rs-ask { display: block; color: var(--accent); margin-bottom: 2px; }
+.rs-na { display: block; color: var(--text2); font-size: 12px; margin-bottom: 2px; }
+.rs-input { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--text2); }
+.rs-input input { width: 70px; background: var(--bg2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 5px 8px; font-size: 15px; }
+.rs-result { margin-left: 14px; font-size: 13px; color: var(--text2); }
+.rs-result b { color: var(--accent); font-size: 15px; }
+.rs-choices { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; align-items: center; }
+.rs-choice { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.rs-choice input { accent-color: var(--accent); }
+.rs-choice.already { color: var(--text2); }
+.rs-radios { flex-direction: column; align-items: flex-start; gap: 6px; }
+.rs-supply-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.rs-supply { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text2); }
+.rs-supply span { min-width: 140px; color: var(--text); }
+.rs-supply small { min-width: 44px; }
+.rs-supply input, .rs-notetext { width: 60px; background: var(--bg2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 4px 6px; font-size: 14px; }
+.rs-notetext { width: 260px; }
+.rs-short { margin-top: 8px; font-size: 13px; color: #8fd6a8; }
+.rs-short.bad { color: #f0c27a; }
+.inv-supplies { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12px; }
+.inv-sup-h { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-right: 2px; }
+.sup { display: inline-flex; align-items: center; gap: 2px; padding: 1px 2px 1px 8px; border-radius: 10px; background: #1f3a2b; border: 1px solid #3a7a50; color: #c9f3d6; }
+.sup button { background: transparent; border: none; color: #c9f3d6; cursor: pointer; opacity: 0.6; padding: 0 4px; }
+.sup button:hover { opacity: 1; }
+.log-view .sup-add { font-size: 12px; padding: 2px 4px; }
+.sup-budget { font-size: 12px; color: var(--text2); margin: -2px 0 8px 2px; }
+.rs-other { background: var(--bg2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 4px 8px; font-size: 13px; width: 160px; }
+.rs-foot-info { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.rs-again { color: #f0c27a; font-size: 13px; margin-bottom: 10px; }
+.rs-done { color: #8fd6a8; font-size: 15px; margin-bottom: 8px; }
+.rs-summary { margin: 0 0 10px; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+.rs-summary em { color: var(--accent); }
+
+@media (max-width: 800px) {
+  .log-view { padding: 12px 12px 32px; }
+  .log-cols { grid-template-columns: minmax(0, 1fr); }
+  .pt-chip { max-width: 140px; }
+}
 
 /* ── Play mode: map campaigns (The Scarlet Keys) ── */
 .map-view { padding: 16px 24px 32px; }
@@ -1929,10 +2179,21 @@ input:focus { outline: none; border-color: var(--accent); }
       <li><strong>Agenda and Act cards</strong> show the card you're on. Press <span class="help-key">&#9654;</span> to hear the front, <span class="help-key">Flip to back &#8250;</span> when the card advances, then <span class="help-key">&#9654;</span> again and <span class="help-key">Next card &#8250;</span>. Use <span class="help-key">&#8249;</span> to step back if you went too far. When what you read depends on how the card advanced (or which copy of the card you drew), the side shows one button per choice; play the one that matches.</li>
       <li>Each scenario remembers where its decks are, even after closing the browser. <span class="help-key">Reset decks</span> starts them over.</li>
       <li><strong>Resolutions</strong> and other passages are listed below the cards.</li>
-      <li><strong>The Scarlet Keys</strong> opens as a map instead of a list: files are sorted by the code printed on the map (type it in <em>Go to file</em>), marked <em>Scenario</em> or <em>Story</em>, with a <span class="help-key">&#128193; Dossier</span> you can read at any time without opening the file. Files you've played in get a &#10003;. <em>Time passed</em> follows the Campaign Log: press <span class="help-key">+</span> each time the guide says "Mark 1 time"; filling a box with a Greek letter brings up its status report. Progress is saved on the server, so every device sees the same.</li>
+      <li><strong>The Scarlet Keys</strong> opens as a map instead of a list: files are sorted by the code printed on the map (type it in <em>Go to file</em>), marked <em>Scenario</em> or <em>Story</em>, with a <span class="help-key">&#128193; Dossier</span> you can read at any time without opening the file. Files you've played in get a &#10003;. <em>Time passed</em> follows the Campaign Log: press <span class="help-key">+</span> each time the guide says "Mark 1 time"; filling a box with a Greek letter brings up its status report. Progress belongs to the group's playthrough and is saved on the server, so every device sees the same.</li>
       <li><strong>Redacted dossiers</strong>: blacked-out words play as radio static. They don't cost ElevenLabs characters.</li>
       <li><span class="help-key">&#8249; Previous</span> / <span class="help-key">Next &#8250;</span> move between scenarios. <span class="help-key">&#8249; Scenarios</span> goes back to the list.</li>
       <li><span class="help-key">&#182;</span> shows the text, so you can read along.</li>
+    </ul>
+
+    <h3>Library: Campaign Log (keeping track)</h3>
+    <ul>
+      <li>Each group playing a campaign gets its own <strong>playthrough</strong>. Start one with <span class="help-key">&#9873; Start a playthrough</span> in the toolbar (group name, difficulty, players and investigators). Several groups can play the same campaign side by side: the same button switches between them. Playthroughs are saved on the server, so every device sees the same log.</li>
+      <li><span class="help-key">&#128220; Log</span> shows the Campaign Log: investigators (unspent experience, trauma, story cards, killed or insane), Campaign Notes (cross out or delete them), the chaos bag, the campaign's own lists and counters, which scenarios were played, and your own notes.</li>
+      <li>In Play mode, after reading a resolution, press <span class="help-key">&#128220; Record</span> beside it (or a button in the box at the bottom of the scenario). It lists the guide's instructions with what each one changes: notes to record, tokens to add, experience (enter the Victory X total), names for a list. Untick anything that didn't happen and press <span class="help-key">&#10003; Record</span>. It then offers to continue with the scenario the guide sends you to.</li>
+      <li>When the log decides which passage to read, it's marked <span class="help-key">Read this</span> and the others say <span class="help-key">Skip</span>. That covers intros like Armitage's Fate 1 or 2, card sides with conditions, and card versions such as Ascending the Hill (the ones that don't apply are left out of the deck). Setup changes from your log appear above the intro.</li>
+      <li>Recorded something wrong? <span class="help-key">&#8630; Undo last record</span> on the Log page puts the log back as it was.</li>
+      <li>Guided recording and "Read this" are available for <em>Night of the Zealot</em>, <em>The Dunwich Legacy</em>, <em>The Path to Carcosa</em>, <em>The Forgotten Age</em> and <em>Brethren of Ash</em> so far. In <em>The Forgotten Age</em>, each investigator's supplies are kept on their card in the Log; passages read by some investigators show who reads them (“Read: Ursula Downs”). For other campaigns the Log works by hand.</li>
+      <li>An investigator who is killed or driven insane stays in the log; add their replacement with <span class="help-key">+ Add investigator</span>.</li>
     </ul>
 
     <h3>Library: Edit mode (preparing a campaign)</h3>
@@ -2116,7 +2377,7 @@ let playScenario = null;
 
 // ── Play / Edit mode ──
 let viewMode = 'play';
-try { viewMode = localStorage.getItem('viewMode') === 'edit' ? 'edit' : 'play'; } catch (e) {}
+try { const m = localStorage.getItem('viewMode'); viewMode = m === 'edit' || m === 'log' ? m : 'play'; } catch (e) {}
 document.body.classList.add(`mode-${viewMode}`);
 
 function isPlayMode() { return viewMode === 'play'; }
@@ -2124,10 +2385,12 @@ function isPlayMode() { return viewMode === 'play'; }
 function setViewMode(mode) {
   if (mode === viewMode) return;
   viewMode = mode;
-  document.body.classList.remove('mode-play', 'mode-edit');
+  document.body.classList.remove('mode-play', 'mode-edit', 'mode-log');
   document.body.classList.add(`mode-${mode}`);
   try { localStorage.setItem('viewMode', mode); } catch (e) {}
   if (currentCampaignData) renderScenarios();
+  const panel = document.getElementById('scenarioPanel');
+  if (panel) panel.scrollTop = 0;
 }
 
 // "Agenda: The Tide Rises (Front)" / "Agenda: Let The Storm Rage – The Vortex Above (Back)"
@@ -2236,8 +2499,7 @@ async function selectCampaign(id) {
 
   const res = await fetch(`/api/campaign/${id}`);
   currentCampaignData = await res.json();
-  campaignProgress = { visited: [], time: 0 };
-  if (isMapCampaign()) await loadProgress(id);
+  await loadCompanion(id);
   renderScenarios();
   loadLibrary();
   resumeBulkJob(id);
@@ -2276,6 +2538,10 @@ function buildEntryWrapper(scenario, si, entry, ei) {
 
   const hasAudio = entry.has_audio;
   const audioPath = entry.audio_file || `${currentCampaignId}/${scenario.scenario_folder}/${entry.label}.mp3`;
+  const rule = isPlayMode() ? entryRule(scenario, entry) : null;
+  const outcome = isPlayMode() ? outcomeForEntry(scenario, entry) : null;
+  const dScen = outcome ? defScenarioFor(scenario) : null;
+  if (rule) wrapper.classList.add(rule.applies ? 'rule-yes' : 'rule-no');
 
   wrapper.innerHTML = `
     <div class="entry-item${hasAudio ? '' : ' no-audio'}" id="entry-${si}-${ei}">
@@ -2284,10 +2550,11 @@ function buildEntryWrapper(scenario, si, entry, ei) {
         &#9654;
       </button>
       <div class="entry-info">
-        <span class="label">${escHtml(entry.display_label)}${hasAudio ? '' : '<span class="no-audio-tag">no audio</span>'}<button class="edit-label-btn" onclick="event.stopPropagation(); startRename(${si}, ${ei}, this.parentElement)" title="Rename">&#9998;</button></span>
+        <span class="label">${escHtml(entry.display_label)}${hasAudio ? '' : '<span class="no-audio-tag">no audio</span>'}${ruleBadge(rule)}<button class="edit-label-btn" onclick="event.stopPropagation(); startRename(${si}, ${ei}, this.parentElement)" title="Rename">&#9998;</button></span>
         <div class="preview" onclick="toggleExpand(${si}, ${ei})" title="Click to expand text">${escHtml(entry.text)}</div>
       </div>
       <div class="entry-actions">
+        ${outcome ? `<button class="rec-btn${wasRecorded(dScen, outcome) ? ' done' : ''}" title="Record this in the Campaign Log">${wasRecorded(dScen, outcome) ? '&#10003; Recorded' : '&#128220; Record'}</button>` : ''}
         <button class="icon-btn text-btn" onclick="toggleExpand(${si}, ${ei})" title="Show / edit text">&#182;</button>
         ${entry.generated_at ? `<button class="icon-btn info-btn" onclick="event.stopPropagation(); toggleInfo(${si}, ${ei})" title="Generation info">&#9432;<div class="info-popover" id="info-${si}-${ei}">Generated: ${escHtml(entry.generated_at)}<br>Model: ${escHtml(entry.generated_model || 'unknown')}</div></button>` : ''}
         <button class="icon-btn ${hasAudio ? 'regen-btn' : 'gen-btn gen-btn-label'}" id="genbtn-${si}-${ei}" onclick="generateSingleEntry(${si}, ${ei})" title="${hasAudio ? 'Regenerate audio' : 'Generate audio'}">
@@ -2302,6 +2569,8 @@ function buildEntryWrapper(scenario, si, entry, ei) {
     ${buildExpandedHtml(si, ei, entry)}
   `;
 
+  const recBtn = wrapper.querySelector('.rec-btn');
+  if (recBtn) recBtn.onclick = (e) => { e.stopPropagation(); openRecord(dScen, outcome, si); };
   // Play mode: the whole row is the play button
   wrapper.querySelector('.entry-item').addEventListener('click', (e) => {
     if (!isPlayMode() || e.target.closest('button, input, textarea')) return;
@@ -2342,6 +2611,8 @@ function buildDeck(scenario, type) {
   scenario.entries.forEach((entry, ei) => {
     const c = parseCard(entry);
     if (!c || c.type !== type) return;
+    const rule = cardRule(scenario, c.name);
+    if (rule && !rule.applies) return;
     if (!byKey.has(c.key)) {
       const card = { name: c.name, front: [], back: [] };
       byKey.set(c.key, card);
@@ -2416,18 +2687,21 @@ function filePlace(scenario) {
 
 // Progress shared by every device (visited files, time passed)
 let campaignProgress = { visited: [], time: 0 };
-async function loadProgress(id) {
-  try {
-    const r = await fetch(`/api/campaign/${id}/progress`);
-    if (r.ok && id === currentCampaignId) campaignProgress = await r.json();
-  } catch (e) {}
-}
+// Map state belongs to the active playthrough (the first one is created on demand)
 async function saveProgress(change) {
   const id = currentCampaignId;
   const r = await fetch(`/api/campaign/${id}/progress`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change),
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(Object.assign({ pt: companion.pt ? companion.pt.id : undefined }, change)),
   });
-  if (r.ok && id === currentCampaignId) campaignProgress = await r.json();
+  if (r.ok && id === currentCampaignId) {
+    if (!companion.pt) await loadCompanion(id);
+    else {
+      const p = await r.json();
+      companion.pt.visited = p.visited; companion.pt.time = p.time;
+      syncProgressFromPt();
+    }
+  }
   return campaignProgress;
 }
 function progressKey(scenario) {
@@ -2686,6 +2960,808 @@ function showDialog(id, title, bodyHtml, action, actionLabel) {
   if (!dlg.open) dlg.showModal();
 }
 
+// ── Campaign companion: playthroughs, Campaign Log, guided recording ──
+// A playthrough is one group's run of the campaign (server-side, shared by
+// every device). The campaign's rules (campaign_rules/<id>.json) say what each
+// resolution records, which passage to read and what changes in setup.
+const companion = { campaignId: null, def: null, tokens: [], pts: [], pt: null, catalogue: null };
+const TOKEN_LABELS = {
+  skull: 'Skull', cultist: 'Cultist', tablet: 'Tablet', elder_thing: 'Elder Thing',
+  autofail: 'Auto-fail', elder_sign: 'Elder Sign', bless: 'Bless', curse: 'Curse', frost: 'Frost',
+};
+const DIFFICULTIES = ['Easy', 'Standard', 'Hard', 'Expert'];
+
+function tokenLabel(t) { return TOKEN_LABELS[t] || t.replace('-', '−'); }
+function tokenPill(t, extra = '') {
+  const sym = TOKEN_LABELS[t] ? ' sym' : '';
+  return `<span class="tok tok-${escAttr(t.replace('+', 'p').replace('-', 'm'))}${sym}${extra}">${escHtml(tokenLabel(t))}</span>`;
+}
+
+function ptStoreKey(id) { return `playthrough|${id}`; }
+
+async function loadCompanion(id) {
+  companion.campaignId = id;
+  companion.def = null; companion.pts = []; companion.pt = null; companion.catalogue = null;
+  try {
+    const r = await fetch(`/api/campaign/${id}/companion`);
+    if (!r.ok || id !== currentCampaignId) return;
+    const data = await r.json();
+    companion.def = data.definition;
+    companion.tokens = data.tokens || [];
+    companion.pts = data.playthroughs || [];
+  } catch (e) { return; }
+  let chosen = null;
+  try { chosen = localStorage.getItem(ptStoreKey(id)); } catch (e) {}
+  companion.pt = companion.pts.find(p => p.id === chosen) ||
+    companion.pts.slice().sort((a, b) => (b.updated || '').localeCompare(a.updated || ''))[0] || null;
+  syncProgressFromPt();
+}
+
+function syncProgressFromPt() {
+  const pt = companion.pt;
+  campaignProgress = pt ? { visited: pt.visited || [], time: pt.time || 0 } : { visited: [], time: 0 };
+}
+
+function setActivePlaythrough(pid) {
+  companion.pt = companion.pts.find(p => p.id === pid) || null;
+  try { localStorage.setItem(ptStoreKey(companion.campaignId), pid || ''); } catch (e) {}
+  syncProgressFromPt();
+  renderScenarios();
+}
+
+function storePt(pt) {
+  const i = companion.pts.findIndex(p => p.id === pt.id);
+  if (i >= 0) companion.pts[i] = pt; else companion.pts.push(pt);
+  if (!companion.pt || companion.pt.id === pt.id) companion.pt = pt;
+  syncProgressFromPt();
+}
+
+// Sends operations for the active playthrough (see companion.py apply_op)
+async function ptOps(ops, record = null) {
+  const pt = companion.pt;
+  if (!pt) return null;
+  const r = await fetch(`/api/campaign/${companion.campaignId}/playthroughs/${pt.id}`, {
+    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(record ? { ops, record } : { ops }),
+  });
+  const data = await r.json();
+  if (!r.ok) { alert(data.error || 'Could not save'); return null; }
+  storePt(data);
+  return data;
+}
+
+async function ptUndo() {
+  const pt = companion.pt;
+  if (!pt) return;
+  const r = await fetch(`/api/campaign/${companion.campaignId}/playthroughs/${pt.id}/undo`, { method: 'POST' });
+  if (r.ok) storePt(await r.json());
+  renderScenarios();
+}
+
+// ── Rules ──
+function normText(s) {
+  return String(s || '').toLowerCase()
+    .replace(/[’‘`´]/g, "'").replace(/[“”„]/g, '"').replace(/[‐‑‒–—―]/g, '-')
+    .replace(/\*/g, '').replace(/\s+/g, ' ').replace(/[\s.:;,!]+$/, '').trim();
+}
+
+function activeNotes() {
+  return companion.pt ? companion.pt.notes.filter(n => !n.crossed).map(n => normText(n.text)) : [];
+}
+function hasNote(text) { return activeNotes().indexOf(normText(text)) >= 0; }
+function listValues(key) { return (companion.pt && companion.pt.lists[key]) || []; }
+function counterValue(key) { return (companion.pt && companion.pt.counters[key]) || 0; }
+function defScenarioByKey(key) { return companion.def ? companion.def.scenarios.find(s => s.key === key) : null; }
+function scenarioRecord(key) { return companion.pt ? companion.pt.scenarios.find(s => s.key === key) : null; }
+
+// A list's length or a counter's value ("doubt", "sacrificed"), or a number
+function countOf(k) {
+  if (typeof k === 'number') return k;
+  if (String(k).startsWith('chaos:')) return (companion.pt && companion.pt.chaos[k.slice(6)]) || 0;
+  return ((companion.def && companion.def.lists) || []).some(l => l.key === k) ? listValues(k).length : counterValue(k);
+}
+
+function invName(inv, i) { return inv.name || inv.player || `Investigator ${i + 1}`; }
+function hasSupply(inv, item) { return ((inv.supplies || {})[item] || 0) > 0; }
+function whoMatches(spec) {
+  if (!companion.pt || !spec) return [];
+  return companion.pt.investigators.map((inv, i) => ({ inv, i })).filter(({ inv }) => !inv.status && (
+    spec.has ? hasSupply(inv, spec.has)
+      : spec.lacks ? !hasSupply(inv, spec.lacks)
+        : spec.asset ? normText(inv.assets).indexOf(normText(spec.asset)) >= 0 : false));
+}
+
+function compare(a, op, b) {
+  return op === '>=' ? a >= b : op === '<=' ? a <= b : op === '>' ? a > b : op === '<' ? a < b : a === b;
+}
+
+// Conditions in the rules: "note text" | {not} | {any} | {all} | {listed: [list, name]}
+// | {count: [list or counter, op, n]} | {done: scenario key} | {resolution: [key, [labels]]}
+function evalCond(c) {
+  if (c === undefined || c === null) return true;
+  if (typeof c === 'string') return hasNote(c);
+  if (c.not !== undefined) return !evalCond(c.not);
+  if (c.any) return c.any.some(evalCond);
+  if (c.all) return c.all.every(evalCond);
+  if (c.listed) return listValues(c.listed[0]).some(v => normText(v) === normText(c.listed[1]));
+  if (c.count) {
+    const [key, op, n] = c.count;
+    const isList = (companion.def.lists || []).some(l => l.key === key);
+    return compare(isList ? listValues(key).length : counterValue(key), op, n);
+  }
+  if (c.done) return !!scenarioRecord(c.done);
+  if (c.resolution) {
+    const rec = scenarioRecord(c.resolution[0]);
+    return !!rec && c.resolution[1].some(l => normText(l) === normText(rec.resolution));
+  }
+  if (c.difficulty) return companion.pt && c.difficulty.indexOf(companion.pt.difficulty) >= 0;
+  if (c.compare) return compare(countOf(c.compare[0]), c.compare[1], countOf(c.compare[2]));
+  if (c.sum) return compare(c.sum[0].reduce((t, k) => t + countOf(k), 0), c.sum[1], c.sum[2]);
+  if (c.investigator) return !!companion.pt && companion.pt.investigators.some(i => normText(i.name) === normText(c.investigator));
+  if (c.chaos) return compare(countOf('chaos:' + c.chaos[0]), c.chaos[1], c.chaos[2]);
+  if (c.supply) return whoMatches({ has: c.supply }).length > 0;
+  if (c.asset) return whoMatches({ asset: c.asset }).length > 0;
+  return false;
+}
+
+// The rules' scenario for a library scenario (by name), and back
+function defScenarioFor(scenario) {
+  if (!companion.def || !scenario) return null;
+  const name = normText(scenario.scenario);
+  return companion.def.scenarios.find(d => name.indexOf(normText(d.match)) >= 0) || null;
+}
+function libraryIndexOf(key) {
+  const d = defScenarioByKey(key);
+  if (!d) return -1;
+  return currentCampaignData.findIndex(s => normText(s.scenario).indexOf(normText(d.match)) >= 0);
+}
+function scenarioTitle(key) {
+  const d = defScenarioByKey(key);
+  return d ? d.title : key;
+}
+
+// An entry matches by label (equal or prefix) or by how its text starts:
+// labels differ between extractions and can be renamed, the text rarely is
+function entryMatches(entry, m) {
+  if (!m) return false;
+  const label = normText(entry.display_label);
+  if ((m.label || []).some(l => { const n = normText(l); return label === n || label.startsWith(n + ' ') || label.startsWith(n + ' ('); })) return true;
+  return !!m.starts && normText(entry.text).startsWith(normText(m.starts));
+}
+
+// Every note the rules can record: a condition naming one of them is decidable
+function noteCatalogue() {
+  if (companion.catalogue) return companion.catalogue;
+  const set = new Set();
+  const add = (ops) => (ops || []).forEach(op => { if (op.op === 'note') set.add(normText(op.text)); });
+  (companion.def ? companion.def.scenarios : []).forEach(s => (s.outcomes || []).forEach(o => (o.steps || []).forEach(st => {
+    add(st.ops);
+    (st.choose || []).forEach(c => add(c.ops));
+  })));
+  companion.catalogue = set;
+  return set;
+}
+
+// "If the investigators failed to save the students" (card choices, "(if …)"
+// labels): decided when it names a note the rules know about
+function autoCondition(text) {
+  let t = normText(text).replace(/^(read only )?if /, '');
+  let negate = false;
+  const neg = t.match(/^(.+?) (?:was|were|is|are|did) not (.+)$/);
+  const cat = noteCatalogue();
+  if (!t) return null;
+  if (cat.has(t)) return { applies: hasNote(t), why: t };
+  if (neg && cat.has(`${neg[1]} ${neg[2]}`)) { t = `${neg[1]} ${neg[2]}`; negate = true; }
+  else if (neg && cat.has(`${neg[1]} was ${neg[2]}`)) { t = `${neg[1]} was ${neg[2]}`; negate = true; }
+  else return null;
+  return { applies: negate ? !hasNote(t) : hasNote(t), why: text };
+}
+
+// The log can only choose a scenario's passages once the scenarios that
+// decide them were played ("decided_after"); before that, no badges
+function decided(d) {
+  return !d.decided_after || [].concat(d.decided_after).every(k => !!scenarioRecord(k));
+}
+
+// Should this passage be read in this playthrough? {applies, why} or null
+function entryRule(scenario, entry) {
+  if (!companion.pt || !companion.def) return null;
+  const d = defScenarioFor(scenario);
+  const rule = d && (d.play || []).find(p => entryMatches(entry, p.entry));
+  if (rule && rule.who) {
+    if (!decided(d)) return null;
+    const names = whoMatches(rule.who).map(x => invName(x.inv, x.i));
+    const applies = names.length > 0 && evalCond(rule.if);
+    return { applies, why: applies ? `${names.join(', ')}${rule.why ? ' — ' + rule.why : ''}` : (rule.why_not || 'nobody in the group'), who: applies ? names : null };
+  }
+  if (rule) return decided(d) ? { applies: evalCond(rule.if), why: rule.why || '' } : null;
+  if (d && !decided(d)) return null;
+  const card = parseCard(entry);
+  if (card && card.variant && /^(if|otherwise)\b/i.test(card.variant)) return autoCondition(card.variant);
+  const m = (entry.display_label || '').match(/\((if [^)]+)\)$/i) || (entry.display_label || '').match(/^(If .+?):?$/);
+  return m ? autoCondition(m[1]) : null;
+}
+
+// A card that doesn't apply to this playthrough (Ascending the Hill v. I/II/III)
+function cardRule(scenario, cardName) {
+  if (!companion.pt) return null;
+  const d = defScenarioFor(scenario);
+  const key = (n) => normText(n).replace(/["']/g, '').replace(/\s+/g, '');
+  const rule = d && decided(d) && (d.cards || []).find(c => key(c.name) === key(cardName));
+  return rule ? { applies: evalCond(rule.if), why: rule.why || '' } : null;
+}
+
+function outcomeForEntry(scenario, entry) {
+  const d = defScenarioFor(scenario);
+  return d ? (d.outcomes || []).find(o => entryMatches(entry, o.entry)) || null : null;
+}
+
+function recordTitle(d, o) { return `${d.title}: ${o.title}`; }
+function wasRecorded(d, o) {
+  return !!companion.pt && companion.pt.history.some(h => h.title === recordTitle(d, o));
+}
+
+function resolveNext(next) {
+  if (!next) return null;
+  if (typeof next === 'string') return next;
+  const hit = next.find(n => evalCond(n.if));
+  return hit ? hit.to : null;
+}
+
+// "{list:sacrificed}" / "{counter:brood}" in setup texts
+function fillTemplate(text) {
+  return text.replace(/\{list:(\w+)\}/g, (_, k) => listValues(k).length)
+    .replace(/\{counter:(\w+)\}/g, (_, k) => counterValue(k));
+}
+
+// Guide text → HTML: *italic*, [token] pills
+function ruleHtml(text) {
+  return escHtml(fillTemplate(text))
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[(skull|cultist|tablet|elder thing|auto-fail|elder sign|bless|curse|frost)\]/gi,
+      (_, t) => tokenPill(t.toLowerCase().replace('auto-fail', 'autofail').replace(' ', '_')));
+}
+
+// ── Toolbar: playthrough picker ──
+function playthroughChip() {
+  const pt = companion.pt;
+  return `<button class="pt-chip${pt ? '' : ' none'}" title="${pt ? 'Playthrough: choose the group playing' : 'Start tracking a group’s playthrough'}">
+    <span class="pt-icon">&#9873;</span><span class="pt-name">${pt ? escHtml(pt.group) : 'Start a playthrough'}</span>${companion.pts.length > 1 ? `<span class="pt-more">${companion.pts.length}</span>` : ''}</button>`;
+}
+
+function openPlaythroughs() {
+  const rows = companion.pts.map(p => {
+    const done = p.scenarios.length;
+    const invs = p.investigators.map(i => i.name || i.player).filter(Boolean).join(', ');
+    return `
+      <label class="ptd-row${companion.pt && companion.pt.id === p.id ? ' on' : ''}">
+        <input type="radio" name="ptPick" value="${escAttr(p.id)}" ${companion.pt && companion.pt.id === p.id ? 'checked' : ''}>
+        <span class="ptd-main"><span class="ptd-group">${escHtml(p.group)}</span>
+          <span class="ptd-sub">${escHtml([p.difficulty, invs, `${done} played`].filter(Boolean).join(' · '))}</span></span>
+        <button type="button" class="ptd-del" data-id="${escAttr(p.id)}" title="Delete this playthrough">&#10005;</button>
+      </label>`;
+  }).join('');
+  const html = `
+    ${companion.pts.length ? `<div class="ptd-list">${rows}</div>` : '<p class="ptd-empty">No playthrough yet. A playthrough keeps one group’s Campaign Log: investigators, notes, chaos bag and which scenarios they played. Several groups can play the same campaign side by side.</p>'}
+    <h4 class="ptd-h">New playthrough</h4>
+    ${newPlaythroughForm()}`;
+  showDialog('ptDialog', 'Playthroughs', html, null);
+  const dlg = document.getElementById('ptDialog');
+  dlg.querySelectorAll('input[name=ptPick]').forEach(r => r.onchange = () => { setActivePlaythrough(r.value); dlg.close(); });
+  dlg.querySelectorAll('.ptd-del').forEach(b => b.onclick = (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const p = companion.pts.find(x => x.id === b.dataset.id);
+    dlg.close();
+    showModal('Delete playthrough', `Delete “${p.group}” and its Campaign Log? A backup copy is kept in data/_backups on the server.`, async () => {
+      await fetch(`/api/campaign/${companion.campaignId}/playthroughs/${p.id}`, { method: 'DELETE' });
+      companion.pts = companion.pts.filter(x => x.id !== p.id);
+      if (companion.pt && companion.pt.id === p.id) companion.pt = companion.pts[0] || null;
+      syncProgressFromPt();
+      renderScenarios();
+    });
+  });
+  bindNewPlaythroughForm(dlg, () => dlg.close());
+}
+
+function newPlaythroughForm() {
+  const diffs = companion.def && companion.def.difficulties ? Object.keys(companion.def.difficulties) : DIFFICULTIES;
+  return `
+    <form class="ptd-form" autocomplete="off">
+      <div class="ptd-line">
+        <label>Group <input name="group" maxlength="80" placeholder="e.g. Tuesday group" required></label>
+        <label>Difficulty <select name="difficulty">${diffs.map(d => `<option${d === 'Standard' ? ' selected' : ''}>${escHtml(d)}</option>`).join('')}</select></label>
+      </div>
+      <div class="ptd-invs">
+        ${[0, 1, 2, 3].map(i => `
+          <div class="ptd-inv"><input name="player${i}" maxlength="80" placeholder="Player ${i + 1}">
+          <input name="inv${i}" maxlength="80" placeholder="Investigator"></div>`).join('')}
+      </div>
+      <div class="ptd-foot">
+        ${companion.def && companion.def.difficulties ? '<span class="ptd-hint">The chaos bag starts with the guide’s tokens for this difficulty.</span>' : '<span class="ptd-hint">Set up the chaos bag on the Log page.</span>'}
+        <button type="submit" class="btn btn-primary">Start playthrough</button>
+      </div>
+    </form>`;
+}
+
+function bindNewPlaythroughForm(root, done) {
+  const form = root.querySelector('.ptd-form');
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const investigators = [0, 1, 2, 3].map(i => ({ player: f.get(`player${i}`), name: f.get(`inv${i}`) }))
+      .filter(i => (i.player || '').trim() || (i.name || '').trim());
+    const r = await fetch(`/api/campaign/${companion.campaignId}/playthroughs`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ group: f.get('group'), difficulty: f.get('difficulty'), investigators }),
+    });
+    if (!r.ok) { alert('Could not create the playthrough'); return; }
+    const pt = await r.json();
+    companion.pts.push(pt);
+    if (done) done();
+    setActivePlaythrough(pt.id);
+  };
+}
+
+// ── Log view ──
+function renderLogView(panel) {
+  const view = document.createElement('div');
+  view.className = 'log-view';
+  const pt = companion.pt;
+  if (!pt) {
+    view.innerHTML = `
+      <div class="log-empty">
+        <h2>Campaign Log</h2>
+        <p>Track a group’s playthrough of ${escHtml(campaignNames[currentCampaignId] || 'this campaign')}: investigators, experience and trauma, Campaign Notes, the chaos bag and every resolution.
+        ${companion.def ? 'The app then records each resolution for you and points out which passages to read.' : ''}</p>
+        ${newPlaythroughForm()}
+      </div>`;
+    bindNewPlaythroughForm(view, null);
+    panel.appendChild(view);
+    return;
+  }
+  const def = companion.def || {};
+  view.innerHTML = `
+    <div class="log-head">
+      <input class="log-group" value="${escAttr(pt.group)}" maxlength="80" title="Group name">
+      <label class="log-diff">Difficulty
+        <select>${(def.difficulties ? Object.keys(def.difficulties) : DIFFICULTIES).map(d => `<option${d === pt.difficulty ? ' selected' : ''}>${escHtml(d)}</option>`).join('')}</select></label>
+      <button class="btn btn-secondary log-undo" ${pt.can_undo ? '' : 'disabled'} title="${pt.can_undo && pt.history.length ? escAttr('Undo: ' + pt.history[pt.history.length - 1].title) : 'Nothing recorded to undo'}">&#8630; Undo last record</button>
+    </div>
+    <section class="log-sec"><h3>Investigators</h3>${supplyBudget()}<div class="log-invs"></div></section>
+    <div class="log-cols">
+      <section class="log-sec"><h3>Campaign Notes</h3><div class="log-notes"></div></section>
+      <div class="log-side">
+        <section class="log-sec"><h3>Chaos Bag</h3><div class="log-chaos"></div></section>
+        <div class="log-extra"></div>
+      </div>
+    </div>
+    <section class="log-sec"><h3>Scenarios</h3><div class="log-scenarios"></div></section>
+    <section class="log-sec"><h3>Other notes</h3>
+      <textarea class="log-free" rows="4" placeholder="Anything else worth remembering: deck changes, house rules, where you stopped…">${escHtml(pt.free_notes || '')}</textarea></section>
+    <section class="log-sec"><h3>Recorded</h3><div class="log-history"></div></section>`;
+
+  const save = (ops) => ptOps(ops).then(p => { if (p) renderScenarios(); });
+  view.querySelector('.log-group').onchange = (e) => save([{ op: 'group', value: e.target.value }]);
+  view.querySelector('.log-diff select').onchange = (e) => save([{ op: 'difficulty', value: e.target.value }]);
+  view.querySelector('.log-undo').onclick = () => {
+    const last = pt.history[pt.history.length - 1];
+    showModal('Undo record', `Undo “${last ? last.title : 'the last record'}”? The log goes back to how it was before it.`, ptUndo, false, 'Undo', 'btn-primary');
+  };
+  view.querySelector('.log-free').onchange = (e) => ptOps([{ op: 'free_notes', value: e.target.value }]);
+
+  fillInvestigators(view.querySelector('.log-invs'), save);
+  fillNotes(view.querySelector('.log-notes'), save);
+  fillChaos(view.querySelector('.log-chaos'), save);
+  fillExtra(view.querySelector('.log-extra'), save);
+  fillScenarioLog(view.querySelector('.log-scenarios'));
+  const hist = view.querySelector('.log-history');
+  hist.innerHTML = pt.history.length
+    ? `<ol class="log-hist">${pt.history.slice().reverse().map(h => `<li><span>${escHtml(h.title)}</span><time>${escHtml((h.at || '').replace('T', ' ').slice(0, 16))}</time></li>`).join('')}</ol>`
+    : `<div class="log-none">${companion.def ? 'Nothing recorded yet. In Play mode, press “Record” after reading a resolution.' : 'Guided recording isn’t set up for this campaign yet: keep the log by hand above.'}</div>`;
+  panel.appendChild(view);
+}
+
+// "Prologue: 7 supply points each" (The Forgotten Age)
+function supplyBudget() {
+  const sd = companion.def && companion.def.supplies;
+  if (!sd || !companion.pt) return '';
+  const n = Math.max(1, Math.min(4, companion.pt.investigators.filter(i => !i.status).length));
+  return `<div class="sup-budget">Supply points per investigator (${n} investigator${n > 1 ? 's' : ''}): ${Object.keys(sd.points).map(k =>
+    `<b>${escHtml(k)}</b> ${sd.points[k][n - 1]}`).join(' · ')}. Costs are shown in the “+ supply” list; leftover points are lost.</div>`;
+}
+
+function stepper(value, attrs, title) {
+  return `<span class="stepper" title="${escAttr(title)}"><button data-d="-1" ${attrs}>&minus;</button><span class="sv">${value}</span><button data-d="1" ${attrs}>+</button></span>`;
+}
+
+function fillInvestigators(box, save) {
+  const pt = companion.pt;
+  const supplyDef = companion.def && companion.def.supplies;
+  const supplyItems = supplyDef ? supplyDef.items : [];
+  box.innerHTML = pt.investigators.map((inv, i) => `
+    <div class="inv-card${inv.status ? ' out ' + inv.status : ''}" data-i="${i}">
+      <div class="inv-top">
+        <input class="inv-name" data-f="name" value="${escAttr(inv.name)}" placeholder="Investigator" maxlength="80">
+        <button class="inv-del" title="Remove investigator">&#10005;</button>
+      </div>
+      <input class="inv-player" data-f="player" value="${escAttr(inv.player)}" placeholder="Player" maxlength="80">
+      <div class="inv-stats">
+        <div><span>Unspent XP</span>${stepper(inv.xp, 'data-f="xp"', 'Experience: + earned, − spent')}<small>${inv.earned || 0} earned</small></div>
+        <div><span>Physical</span>${stepper(inv.physical, 'data-f="physical"', 'Physical trauma')}</div>
+        <div><span>Mental</span>${stepper(inv.mental, 'data-f="mental"', 'Mental trauma')}</div>
+      </div>
+      <textarea class="inv-assets" data-f="assets" rows="2" placeholder="Earned story assets / weaknesses">${escHtml(inv.assets || '')}</textarea>
+      ${supplyItems.length ? `<div class="inv-supplies"><span class="inv-sup-h">Supplies</span>${Object.keys(inv.supplies || {}).map(k =>
+        `<span class="sup">${escHtml(k)}${inv.supplies[k] > 1 ? ` ×${inv.supplies[k]}` : ''}<button data-item="${escAttr(k)}" title="Cross off one">&minus;</button></span>`).join('') || '<span class="log-none">none</span>'}
+        <select class="sup-add"><option value="">+ supply…</option>${supplyItems.map(it => `<option value="${escAttr(it.name)}">${escHtml(it.name)} (${it.cost})</option>`).join('')}</select></div>` : ''}
+      <select class="inv-status" data-f="status">
+        <option value="">In the campaign</option>
+        <option value="killed"${inv.status === 'killed' ? ' selected' : ''}>Killed</option>
+        <option value="insane"${inv.status === 'insane' ? ' selected' : ''}>Insane</option>
+      </select>
+    </div>`).join('') + (pt.investigators.filter(i => !i.status).length < 4
+      ? `<button class="inv-add">+ ${pt.investigators.some(i => i.status) ? 'Add investigator (replacement)' : 'Add investigator'}</button>` : '');
+  box.querySelectorAll('.inv-card').forEach(card => {
+    const idx = Number(card.dataset.i);
+    card.querySelectorAll('input[data-f], textarea[data-f], select[data-f]').forEach(inp =>
+      inp.onchange = () => save([{ op: 'inv', idx, field: inp.dataset.f, value: inp.value }]));
+    card.querySelectorAll('.stepper button').forEach(b => b.onclick = () => {
+      const d = Number(b.dataset.d);
+      save([{ op: 'inv', idx, field: b.dataset.f, delta: d, spend: b.dataset.f === 'xp' && d < 0 }]);
+    });
+    card.querySelectorAll('.sup button').forEach(b => b.onclick = () => save([{ op: 'supply', idx, item: b.dataset.item, delta: -1 }]));
+    const supAdd = card.querySelector('.sup-add');
+    if (supAdd) supAdd.onchange = () => { if (supAdd.value) save([{ op: 'supply', idx, item: supAdd.value, delta: 1 }]); };
+    card.querySelector('.inv-del').onclick = () => {
+      const inv = pt.investigators[idx];
+      showModal('Remove investigator', `Remove ${inv.name || inv.player || 'this investigator'} from the log?`, () => save([{ op: 'inv_remove', idx }]), false, 'Remove');
+    };
+  });
+  const add = box.querySelector('.inv-add');
+  if (add) add.onclick = () => save([{ op: 'inv_add' }]);
+}
+
+function fillNotes(box, save) {
+  const pt = companion.pt;
+  const known = [...noteCatalogue()];
+  box.innerHTML = `
+    <ul class="note-list">${pt.notes.map((n, i) => `
+      <li class="${n.crossed ? 'crossed' : ''}">
+        <span class="note-text">${escHtml(n.text)}</span>
+        ${n.scenario ? `<span class="note-src">${escHtml(n.scenario)}</span>` : ''}
+        <button class="note-cross" data-i="${i}" title="${n.crossed ? 'Restore this note' : 'Cross out (ignored for the rest of the campaign)'}">${n.crossed ? '&#8634;' : '&#8213;'}</button>
+        <button class="note-del" data-i="${i}" title="Delete (recorded by mistake)">&#10005;</button>
+      </li>`).join('')}</ul>
+    ${pt.notes.length ? '' : '<div class="log-none">No notes yet.</div>'}
+    <form class="note-add"><input list="noteSuggest" placeholder="Record a note…" maxlength="300"><button class="btn btn-secondary">Record</button>
+    <datalist id="noteSuggest">${known.map(k => `<option value="${escAttr(k)}">`).join('')}</datalist></form>`;
+  box.querySelectorAll('.note-cross').forEach(b => b.onclick = () => {
+    const n = pt.notes[Number(b.dataset.i)];
+    save([{ op: 'note', text: n.text, state: n.crossed ? 'on' : 'crossed' }]);
+  });
+  box.querySelectorAll('.note-del').forEach(b => b.onclick = () => {
+    const n = pt.notes[Number(b.dataset.i)];
+    save([{ op: 'note', text: n.text, state: 'off' }]);
+  });
+  box.querySelector('.note-add').onsubmit = (e) => {
+    e.preventDefault();
+    const v = e.target.querySelector('input').value.trim();
+    if (v) save([{ op: 'note', text: v }]);
+  };
+}
+
+function fillChaos(box, save) {
+  const pt = companion.pt;
+  const tokens = companion.tokens.length ? companion.tokens : Object.keys(TOKEN_LABELS);
+  const total = Object.values(pt.chaos).reduce((a, b) => a + b, 0);
+  const preset = companion.def && companion.def.difficulties && companion.def.difficulties[pt.difficulty];
+  box.innerHTML = `
+    <div class="chaos-bag">${tokens.filter(t => pt.chaos[t]).map(t => `
+      <span class="chaos-tok">${tokenPill(t)}<b>×${pt.chaos[t]}</b><button data-t="${escAttr(t)}" data-d="-1" title="Remove one">&minus;</button></span>`).join('') || '<span class="log-none">Empty bag.</span>'}</div>
+    <div class="chaos-add">
+      <span class="chaos-total">${total} tokens</span>
+      <select>${tokens.map(t => `<option value="${escAttr(t)}">${escHtml(tokenLabel(t))}</option>`).join('')}</select>
+      <button class="btn btn-secondary chaos-plus">+ Add</button>
+      ${preset ? `<button class="chaos-reset" title="Replace the bag with the ${escAttr(pt.difficulty)} tokens from the guide">Reset to ${escHtml(pt.difficulty)}</button>` : ''}
+    </div>`;
+  box.querySelectorAll('.chaos-tok button').forEach(b => b.onclick = () => save([{ op: 'chaos', token: b.dataset.t, delta: -1 }]));
+  box.querySelector('.chaos-plus').onclick = () => save([{ op: 'chaos', token: box.querySelector('select').value, delta: 1 }]);
+  const reset = box.querySelector('.chaos-reset');
+  if (reset) reset.onclick = () => showModal('Reset chaos bag',
+    `Replace the bag with the ${pt.difficulty} starting tokens? Tokens added during the campaign are removed.`,
+    () => save([{ op: 'chaos_bag', bag: preset }]), false, 'Reset', 'btn-primary');
+}
+
+// Campaign-specific lists and counters ("Sacrificed to Yog-Sothoth")
+function fillExtra(box, save) {
+  const def = companion.def;
+  if (!def) return;
+  const pt = companion.pt;
+  box.innerHTML = (def.lists || []).map(l => {
+    const vals = listValues(l.key);
+    const opts = (l.options || []).filter(o => !vals.some(v => normText(v) === normText(o)));
+    return `
+      <section class="log-sec"><h3>${escHtml(l.name)}</h3>
+        <div class="log-listvals">${vals.map(v => `<span class="lv">${escHtml(v)}<button data-l="${escAttr(l.key)}" data-v="${escAttr(v)}" title="Remove">&#10005;</button></span>`).join('') || '<span class="log-none">Nobody.</span>'}</div>
+        <form class="list-add" data-l="${escAttr(l.key)}"><input list="opts-${escAttr(l.key)}" placeholder="Add a name…" maxlength="120"><button class="btn btn-secondary">Add</button>
+        <datalist id="opts-${escAttr(l.key)}">${opts.map(o => `<option value="${escAttr(o)}">`).join('')}</datalist></form>
+      </section>`;
+  }).join('') + (def.counters || []).map(c => `
+      <section class="log-sec log-counter"><h3>${escHtml(c.name)}</h3>${stepper(pt.counters[c.key] || 0, `data-c="${escAttr(c.key)}"`, c.name)}</section>`).join('');
+  box.querySelectorAll('.lv button').forEach(b => b.onclick = () => save([{ op: 'list', list: b.dataset.l, value: b.dataset.v, on: false }]));
+  box.querySelectorAll('.list-add').forEach(f => f.onsubmit = (e) => {
+    e.preventDefault();
+    const v = f.querySelector('input').value.trim();
+    if (v) save([{ op: 'list', list: f.dataset.l, value: v }]);
+  });
+  box.querySelectorAll('.log-counter .stepper button').forEach(b => b.onclick = () => save([{ op: 'counter', key: b.dataset.c, delta: Number(b.dataset.d) }]));
+}
+
+// Which scenarios were played, with the resolution reached
+function fillScenarioLog(box) {
+  const pt = companion.pt;
+  const rows = companion.def
+    ? companion.def.scenarios.filter(d => !d.hidden).map(d => ({ key: d.key, title: d.title, si: libraryIndexOf(d.key) }))
+    : currentCampaignData.map((s, si) => ({ key: s.scenario, title: s.scenario, si }));
+  box.innerHTML = `<div class="log-scen">${rows.map(r => {
+    const rec = scenarioRecord(r.key);
+    const next = pt.next === r.key && !rec;
+    return `
+      <div class="ls-row${rec ? ' done' : ''}${next ? ' next' : ''}" data-key="${escAttr(r.key)}">
+        <span class="ls-mark">${rec ? '&#10003;' : next ? '&#9656;' : ''}</span>
+        <span class="ls-title">${escHtml(r.title)}</span>
+        <span class="ls-res">${rec ? escHtml(rec.resolution || 'played') : next ? 'Next' : ''}</span>
+        ${r.si >= 0 ? `<button class="ls-open" data-si="${r.si}" title="Open in Play mode">Open &#8250;</button>` : ''}
+        <button class="ls-toggle" title="${rec ? 'Mark as not played' : 'Mark as played'}">${rec ? 'Unmark' : 'Mark played'}</button>
+      </div>`;
+  }).join('')}</div>`;
+  box.querySelectorAll('.ls-open').forEach(b => b.onclick = () => { playScenario = Number(b.dataset.si); setViewMode('play'); });
+  box.querySelectorAll('.ls-toggle').forEach(b => b.onclick = () => {
+    const key = b.closest('.ls-row').dataset.key;
+    ptOps([{ op: 'scenario', key, done: !scenarioRecord(key) }]).then(p => { if (p) renderScenarios(); });
+  });
+}
+
+// ── Play mode additions ──
+// Badges for a passage: "Read this" / "Skip" with the reason
+function ruleBadge(rule) {
+  if (!rule) return '';
+  if (rule.applies && rule.who) {
+    return `<span class="rule-tag yes" title="${escAttr('Read by: ' + rule.why)}">Read: ${escHtml(rule.who.join(', '))}</span>`;
+  }
+  return rule.applies
+    ? `<span class="rule-tag yes" title="${escAttr(rule.why ? 'Your log: ' + rule.why : 'Applies to your playthrough')}">Read this</span>`
+    : `<span class="rule-tag no" title="${escAttr(rule.why ? 'Not for this playthrough: ' + rule.why.replace(/^if /i, '') : 'Doesn’t apply to your playthrough')}">Skip</span>`;
+}
+
+// Setup changes and reminders from the log, shown above the intro
+function buildSetupBox(scenario) {
+  const d = defScenarioFor(scenario);
+  if (!companion.pt || !d || !(d.setup || []).length) return null;
+  const items = d.setup.filter(s => evalCond(s.if));
+  if (!items.length) return null;
+  const box = document.createElement('div');
+  box.className = 'setup-box';
+  box.innerHTML = `<div class="sb-head">From your Campaign Log</div><ul>${items.map((s, i) => {
+    const ops = s.by_difficulty ? s.by_difficulty[companion.pt.difficulty] : s.ops;
+    const text = (s.text_by_difficulty || {})[companion.pt.difficulty] || s.text;
+    const title = `${d.title}: Setup ${s.id || i}`;
+    const done = companion.pt.history.some(h => h.title === title);
+    return `<li>${ruleHtml(text)}${ops ? ` <button class="sb-apply${done ? ' done' : ''}" data-i="${i}" ${done ? 'disabled' : ''}>${done ? '&#10003; Added to the bag' : 'Add to the chaos bag'}</button>` : ''}</li>`;
+  }).join('')}</ul>`;
+  box.querySelectorAll('.sb-apply').forEach(b => b.onclick = async () => {
+    const s = items[Number(b.dataset.i)];
+    const ops = s.by_difficulty ? s.by_difficulty[companion.pt.difficulty] : s.ops;
+    if (await ptOps(ops, { title: `${d.title}: Setup ${s.id || b.dataset.i}`, scenario: d.title })) renderScenarios();
+  });
+  return box;
+}
+
+// "Record what happened" bar at the bottom of a scenario
+function buildRecordBar(scenario, si) {
+  const d = defScenarioFor(scenario);
+  if (!d || !(d.outcomes || []).length) return null;
+  const bar = document.createElement('div');
+  bar.className = 'record-bar';
+  const rec = scenarioRecord(d.key);
+  const next = companion.pt && companion.pt.next;
+  const nextSi = next && rec ? libraryIndexOf(next) : -1;
+  const outs = d.outcomes.filter(o => evalCond(o.if));
+  const suggested = (o) => !wasRecorded(d, o) && !!o.entry && scenario.entries.some(e => {
+    if (!entryMatches(e, o.entry)) return false;
+    const r = entryRule(scenario, e);
+    return r && r.applies;
+  });
+  bar.innerHTML = `
+    <div class="rb-head">${companion.pt ? `Record in ${escHtml(companion.pt.group)}’s Campaign Log` : 'Campaign Log'}</div>
+    <div class="rb-buttons">${outs.map((o, i) => `<button class="rb-btn${wasRecorded(d, o) ? ' done' : suggested(o) ? ' suggest' : ''}" data-i="${i}">${wasRecorded(d, o) ? '&#10003; ' : ''}${escHtml(o.title)}</button>`).join('')}</div>
+    ${rec ? `<div class="rb-status">Played: ${escHtml(rec.resolution || '')}${nextSi >= 0 && nextSi !== si ? ` <button class="rb-next">Continue: ${escHtml(scenarioTitle(next))} &#8250;</button>` : ''}</div>` : ''}`;
+  bar.querySelectorAll('.rb-btn').forEach(b => b.onclick = () => openRecord(d, outs[Number(b.dataset.i)], si));
+  const nb = bar.querySelector('.rb-next');
+  if (nb) nb.onclick = () => openPlayScenario(nextSi);
+  return bar;
+}
+
+// ── Record dialog: one resolution's instructions with what they change ──
+function openRecord(d, o, si) {
+  const pt = companion.pt;
+  if (!pt) {
+    showDialog('recordDialog', 'Start a playthrough first',
+      `<p>Recording keeps track of a group’s Campaign Log. Start a playthrough for your group:</p>${newPlaythroughForm()}`, null);
+    bindNewPlaythroughForm(document.getElementById('recordDialog'), () => document.getElementById('recordDialog').close());
+    return;
+  }
+  const alive = pt.investigators.map((inv, i) => ({ inv, i })).filter(x => !x.inv.status);
+  const again = wasRecorded(d, o);
+  const steps = (o.steps || []).map((st, i) => {
+    const applies = evalCond(st.if);
+    const text = `<div class="rs-text">${ruleHtml(st.text)}</div>`;
+    const stepOps = st.by_difficulty ? st.by_difficulty[pt.difficulty] : st.ops;
+    if (!applies && !stepOps) {
+      return `<li class="rs-step rs-note na" data-i="${i}" data-skip="1"><b class="rs-na">Doesn’t apply to your log</b>${text}</li>`;
+    }
+    if (st.supply_cross) {
+      const sc = st.supply_cross;
+      const need = sc.per_investigator ? alive.length : (sc.total || 0);
+      let left = need;
+      const rows = alive.map(x => {
+        const have = (x.inv.supplies || {})[sc.item] || 0;
+        const take = Math.min(have, left);
+        left -= take;
+        return `<label class="rs-supply"><span>${escHtml(invName(x.inv, x.i))}</span><small>has ${have}</small>
+          cross off <input type="number" min="0" max="${have}" value="${take}" data-idx="${x.i}" class="rs-cross"></label>`;
+      }).join('');
+      return `<li class="rs-step rs-supplies" data-i="${i}" data-need="${need}">${text}<div class="rs-supply-rows">${rows || '<span class="log-none">No investigators in the log.</span>'}</div>
+        ${need ? '<div class="rs-short"></div>' : ''}</li>`;
+    }
+    if (st.note_input) {
+      return `<li class="rs-step rs-noteinput" data-i="${i}">${text}<label class="rs-input">${escHtml(st.note_input.prefix)} ( <input class="rs-notetext" maxlength="200" placeholder="${escAttr(st.note_input.placeholder || '')}"> )</label></li>`;
+    }
+    if (st.xp) {
+      return `<li class="rs-step rs-xp" data-i="${i}">${text}
+        <label class="rs-input">Victory X in the victory display <input type="number" min="0" max="99" value="0" class="rs-victory"></label>
+        ${st.xp.per ? `<label class="rs-input">${escHtml(st.xp.per)} <input type="number" min="0" max="99" value="0" class="rs-per"></label>` : ''}
+        <span class="rs-result">Each investigator earns <b class="rs-xpv">${st.xp.bonus || 0}</b> XP</span></li>`;
+    }
+    if (st.choose) {
+      return `<li class="rs-step rs-choose" data-i="${i}">${st.ask ? `<b class="rs-ask">${escHtml(st.ask)}</b>` : ''}${text}<div class="rs-choices rs-radios">${st.choose.map((c, ci) =>
+        `<label class="rs-choice"><input type="radio" name="rs-choose-${i}" value="${ci}"> ${ruleHtml(c.label)}</label>`).join('')}</div></li>`;
+    }
+    if (st.pick) {
+      const list = (companion.def.lists || []).find(l => l.key === st.pick) || { options: [] };
+      const have = listValues(st.pick);
+      return `<li class="rs-step rs-pick" data-i="${i}">${text}<div class="rs-choices">${list.options.map(opt => {
+        const already = have.some(v => normText(v) === normText(opt));
+        return `<label class="rs-choice${already ? ' already' : ''}"><input type="checkbox" value="${escAttr(opt)}" ${already ? 'checked disabled' : ''}> ${escHtml(opt)}${already ? ' (already listed)' : ''}</label>`;
+      }).join('')}<input class="rs-other" placeholder="Other name…" maxlength="120"></div></li>`;
+    }
+    if (st.counter_add) {
+      return `<li class="rs-step rs-counter" data-i="${i}">${text}<label class="rs-input">Add <input type="number" min="0" max="99" value="0" class="rs-count"> (now ${counterValue(st.counter_add)})</label></li>`;
+    }
+    if (st.counter_input) {
+      return `<li class="rs-step rs-counter" data-i="${i}">${text}<label class="rs-input">X = <input type="number" min="0" max="99" value="${counterValue(st.counter_input)}" class="rs-count"></label></li>`;
+    }
+    if (st.pick_inv) {
+      const pre = new Set(whoMatches(st.pick_inv.preselect).map(x => x.i));
+      return `<li class="rs-step rs-pickinv" data-i="${i}">${text}<div class="rs-choices">${alive.length ? alive.map(x =>
+        `<label class="rs-choice"><input type="checkbox" value="${x.i}" ${pre.has(x.i) ? 'checked' : ''}> ${escHtml(invName(x.inv, x.i))}</label>`).join('') : '<span class="log-none">No investigators in the log.</span>'}</div></li>`;
+    }
+    if (stepOps) {
+      const checked = applies && !st.ask;
+      return `<li class="rs-step rs-ops${applies ? '' : ' na'}" data-i="${i}"><label class="rs-check">
+        <input type="checkbox" ${checked ? 'checked' : ''}>
+        <span>${st.ask && applies ? `<b class="rs-ask">${escHtml(st.ask)}</b>` : ''}${!applies ? '<b class="rs-na">Doesn’t apply to your log</b>' : ''}${text}</span></label></li>`;
+    }
+    return `<li class="rs-step rs-note" data-i="${i}">${text}</li>`;
+  }).join('');
+  const nextKey = resolveNext(o.next);
+  const html = `
+    ${again ? '<p class="rs-again">Already recorded once for this playthrough. Recording again adds the experience and tokens a second time — use “Undo last record” on the Log page to change an earlier record.</p>' : ''}
+    <ol class="rs-steps">${steps}</ol>
+    <div class="rs-foot-info">${o.completes === false ? '' : `Marks <b>${escHtml(d.title)}</b> as played (${escHtml(o.title)}).`}
+      ${nextKey ? ` Next: <b>${escHtml(scenarioTitle(nextKey))}</b>.` : ''}</div>`;
+  showDialog('recordDialog', `${o.title} — ${d.title}`, html, () => applyRecord(d, o, si), '&#10003; Record');
+  const dlg = document.getElementById('recordDialog');
+  dlg.querySelectorAll('.rs-xp').forEach(li => {
+    const st = o.steps[Number(li.dataset.i)];
+    const inp = li.querySelector('.rs-victory'), per = li.querySelector('.rs-per');
+    const upd = () => { li.querySelector('.rs-xpv').textContent = (Number(inp.value) || 0) + (per ? Number(per.value) || 0 : 0) + (st.xp.bonus || 0); };
+    inp.oninput = upd;
+    if (per) per.oninput = upd;
+  });
+  dlg.querySelectorAll('.rs-supplies').forEach(li => {
+    const st = o.steps[Number(li.dataset.i)];
+    const short = li.querySelector('.rs-short');
+    const upd = () => {
+      if (!short) return;
+      const crossed = [...li.querySelectorAll('.rs-cross')].reduce((t, inp) => t + (Number(inp.value) || 0), 0);
+      const missing = Math.max(0, Number(li.dataset.need) - crossed);
+      short.innerHTML = missing ? `Short by <b>${missing}</b>${st.supply_cross.short ? ' — ' + ruleHtml(st.supply_cross.short.replace('{n}', missing)) : ''}` : 'Enough to go around.';
+      short.classList.toggle('bad', missing > 0);
+    };
+    li.querySelectorAll('.rs-cross').forEach(inp => inp.oninput = upd);
+    upd();
+  });
+  dlg.querySelectorAll('.rs-pickinv').forEach(li => {
+    const max = o.steps[Number(li.dataset.i)].pick_inv.max;
+    if (!max) return;
+    li.querySelectorAll('input').forEach(c => c.onchange = () => {
+      if (li.querySelectorAll('input:checked').length > max) c.checked = false;
+    });
+  });
+}
+
+function collectRecordOps(d, o, dlg) {
+  const ops = [];
+  dlg.querySelectorAll('.rs-step').forEach(li => {
+    const st = o.steps[Number(li.dataset.i)];
+    if (li.dataset.skip) return;
+    const stepOps = st.by_difficulty ? st.by_difficulty[companion.pt.difficulty] : st.ops;
+    if (st.supply_cross) {
+      li.querySelectorAll('.rs-cross').forEach(inp => {
+        const n = Number(inp.value) || 0;
+        if (n > 0) ops.push({ op: 'supply', idx: Number(inp.dataset.idx), item: st.supply_cross.item, delta: -n });
+      });
+    } else if (st.note_input) {
+      const v = li.querySelector('.rs-notetext').value.trim();
+      ops.push({ op: 'note', scenario: d.title, text: v ? `${st.note_input.prefix} (${v})` : st.note_input.prefix });
+    } else if (st.xp) {
+      const per = li.querySelector('.rs-per');
+      const n = (Number(li.querySelector('.rs-victory').value) || 0) + (per ? Number(per.value) || 0 : 0) + (st.xp.bonus || 0);
+      if (n > 0) ops.push({ op: 'inv', all: true, field: 'xp', delta: n });
+    } else if (st.choose) {
+      const picked = li.querySelector('input:checked');
+      if (picked) st.choose[Number(picked.value)].ops.forEach(op => ops.push(op.op === 'note' ? Object.assign({ scenario: d.title }, op) : op));
+    } else if (st.pick) {
+      li.querySelectorAll('input[type=checkbox]:checked:not(:disabled)').forEach(c => ops.push({ op: 'list', list: st.pick, value: c.value }));
+      const other = li.querySelector('.rs-other').value.trim();
+      if (other) ops.push({ op: 'list', list: st.pick, value: other });
+    } else if (st.counter_add) {
+      const n = Number(li.querySelector('.rs-count').value) || 0;
+      if (n) ops.push({ op: 'counter', key: st.counter_add, delta: n });
+    } else if (st.counter_input) {
+      ops.push({ op: 'counter', key: st.counter_input, value: Number(li.querySelector('.rs-count').value) || 0 });
+    } else if (st.pick_inv) {
+      // pick_inv: one change ({field, delta|value|append}) or several ({each: [...]})
+      li.querySelectorAll('input:checked').forEach(c => {
+        const idx = Number(c.value);
+        (st.pick_inv.each || [st.pick_inv]).forEach(p => {
+          if (p.append) ops.push({ op: 'inv', idx, field: 'assets', append: p.append });
+          else if (p.remove) ops.push({ op: 'inv', idx, field: 'assets', remove: p.remove });
+          else if (p.supply) ops.push({ op: 'supply', idx, item: p.supply, delta: p.delta });
+          else if (p.delta !== undefined) ops.push({ op: 'inv', idx, field: p.field, delta: p.delta });
+          else ops.push({ op: 'inv', idx, field: p.field, value: p.value });
+        });
+      });
+    } else if (stepOps && li.querySelector('input').checked) {
+      stepOps.forEach(op => ops.push(op.op === 'note' ? Object.assign({ scenario: d.title }, op) : op));
+    }
+  });
+  return ops;
+}
+
+async function applyRecord(d, o, si) {
+  const dlg = document.getElementById('recordDialog');
+  const ops = collectRecordOps(d, o, dlg);
+  const nextKey = resolveNext(o.next);   // decided on the log before this record
+  if (o.completes !== false) ops.push({ op: 'scenario', key: d.key, resolution: o.title });
+  if (nextKey) ops.push({ op: 'next', to: nextKey });
+  const pt = await ptOps(ops, { title: recordTitle(d, o), scenario: d.title });
+  if (!pt) return;
+  renderScenarios();
+  const nextSi = nextKey ? libraryIndexOf(nextKey) : -1;
+  const summary = ops.filter(op => op.op === 'note').map(op => `<li>${op.state === 'off' ? 'Removed' : 'Recorded'}: <em>${escHtml(op.text)}</em></li>`).join('') +
+    ops.filter(op => op.op === 'chaos').map(op => `<li>Chaos bag: ${op.delta > 0 ? 'added' : 'removed'} ${tokenPill(op.token)}</li>`).join('') +
+    ops.filter(op => op.op === 'list').map(op => `<li>${escHtml(op.value)} → ${escHtml(((companion.def.lists || []).find(l => l.key === op.list) || {}).name || op.list)}</li>`).join('') +
+    ops.filter(op => op.op === 'inv' && op.field === 'xp' && op.all).map(op => `<li>Each investigator earned ${op.delta} XP</li>`).join('');
+  showDialog('recordDialog', 'Recorded', `
+    <p class="rs-done">&#10003; ${escHtml(recordTitle(d, o))} is in ${escHtml(pt.group)}’s Campaign Log.</p>
+    ${summary ? `<ul class="rs-summary">${summary}</ul>` : ''}
+    ${nextKey ? `<p>The story continues in <b>${escHtml(scenarioTitle(nextKey))}</b>.</p>` : ''}`,
+    nextSi >= 0 && nextSi !== si ? () => openPlayScenario(nextSi) : null,
+    nextSi >= 0 ? `Continue to ${escHtml(scenarioTitle(nextKey))} &#8250;` : '');
+}
+
 function renderPlayMode(panel) {
   if (playScenario !== null && !currentCampaignData[playScenario]) playScenario = null;
   if (playScenario === null) (isMapCampaign() ? renderMapList : renderPlayList)(panel);
@@ -2713,10 +3789,14 @@ function renderPlayList(panel) {
     if (parts.agenda.cards.length) chips.push(`${parts.agenda.cards.length} agenda`);
     if (parts.act.cards.length) chips.push(`${parts.act.cards.length} act`);
     parts.other.forEach((idx, sg) => chips.push(`${idx.length} ${sg.toLowerCase()}`));
+    const d = defScenarioFor(scenario);
+    const rec = companion.pt ? scenarioRecord(d ? d.key : scenario.scenario) : null;
+    const isNext = !!(companion.pt && d && companion.pt.next === d.key && !rec);
     const row = document.createElement('button');
-    row.className = 'play-list-item';
+    row.className = 'play-list-item' + (rec ? ' done' : '') + (isNext ? ' next' : '');
     row.innerHTML = `
       <span class="pl-name">${escHtml(scenario.scenario)}</span>
+      ${rec ? `<span class="pl-status done" title="Played">&#10003; ${escHtml(rec.resolution || 'Played')}</span>` : isNext ? '<span class="pl-status next">Next</span>' : ''}
       <span class="pl-chips">${chips.map(c => `<span>${escHtml(c)}</span>`).join('')}</span>
       <span class="pl-arrow">&#8250;</span>`;
     row.onclick = () => openPlayScenario(si);
@@ -2792,16 +3872,24 @@ function renderPlayScenario(panel, si) {
     view.appendChild(card);
   }
 
+  const setupBox = buildSetupBox(scenario);
+  if (setupBox) view.appendChild(setupBox);
+
   if (parts.intros.length) {
     const intros = document.createElement('div');
     intros.className = 'ps-intros';
+    // The log decides which passages to read: the first one that applies leads
+    const rules = parts.intros.map(ei => entryRule(scenario, scenario.entries[ei]));
+    const lead = Math.max(0, rules.findIndex(r => !r || r.applies));
     parts.intros.forEach((ei, i) => {
       const e = scenario.entries[ei];
+      const rule = rules[i];
       const b = document.createElement('div');
-      b.className = 'intro-btn' + (i === 0 ? ' primary' : '') + (e.has_audio ? '' : ' no-audio');
+      b.className = 'intro-btn' + (i === lead ? ' primary' : '') + (e.has_audio ? '' : ' no-audio') +
+        (rule ? (rule.applies ? ' rule-yes' : ' rule-no') : '');
       b.id = `entry-${si}-${ei}`;
       b.title = e.has_audio ? `Play ${e.display_label}` : 'No audio yet — generate it in Edit mode';
-      b.innerHTML = `<button class="play-btn" ${e.has_audio ? '' : 'disabled'} onclick="${playCall(scenario, si, ei)}">&#9654;</button><span>${escHtml(e.display_label)}</span>`;
+      b.innerHTML = `<button class="play-btn" ${e.has_audio ? '' : 'disabled'} onclick="${playCall(scenario, si, ei)}">&#9654;</button><span>${escHtml(e.display_label)}</span>${ruleBadge(rule)}`;
       b.addEventListener('click', (ev) => {
         if (ev.target.closest('button')) return;
         const btn = b.querySelector('.play-btn');
@@ -2831,6 +3919,7 @@ function renderPlayScenario(panel, si) {
     list.className = 'subgroup-entries';
     h.onclick = () => { h.classList.toggle('open'); list.classList.toggle('open'); };
     indices.forEach(ei => list.appendChild(buildEntryWrapper(scenario, si, scenario.entries[ei], ei)));
+    if (list.querySelector('.entry-wrapper.rule-yes')) { h.classList.add('open'); list.classList.add('open'); }
     sec.appendChild(h);
     sec.appendChild(list);
     view.appendChild(sec);
@@ -2839,6 +3928,8 @@ function renderPlayScenario(panel, si) {
   if (!parts.intros.length && !parts.agenda.steps.length && !parts.act.steps.length && !parts.other.size && di < 0) {
     view.insertAdjacentHTML('beforeend', '<div class="ps-empty">Nothing to play in this scenario.</div>');
   }
+  const recordBar = buildRecordBar(scenario, si);
+  if (recordBar) view.appendChild(recordBar);
   panel.appendChild(view);
 }
 
@@ -2863,13 +3954,22 @@ function buildDeckCard(scenario, si, deck, animate = false) {
   el.classList.add(step.side);
   if (animate) el.classList.add('flip-in');
 
-  const playButtons = sides.map(s => {
+  const sideRules = sides.map(s => entryRule(scenario, s.entry));
+  // "Otherwise" applies when none of the conditions beside it does
+  sides.forEach((s, i) => {
+    if (!sideRules[i] && /^otherwise\b/i.test(s.variant || '') && sideRules.some(r => r)) {
+      const any = sideRules.some(r => r && r.applies);
+      sideRules[i] = { applies: !any, why: any ? 'another condition applies' : 'none of the other conditions apply' };
+    }
+  });
+  const playButtons = sides.map((s, i) => {
     const has = s.entry.has_audio;
     const label = s.variant ? s.variant : (step.side === 'front' ? 'Play front' : 'Play back');
+    const rule = sideRules[i];
     return `
-      <div class="dc-play${has ? '' : ' no-audio'}" id="entry-${si}-${s.ei}" title="${has ? '' : 'No audio yet — generate it in Edit mode'}">
+      <div class="dc-play${has ? '' : ' no-audio'}${rule ? (rule.applies ? ' rule-yes' : ' rule-no') : ''}" id="entry-${si}-${s.ei}" title="${has ? '' : 'No audio yet — generate it in Edit mode'}">
         <button class="play-btn" ${has ? '' : 'disabled'} onclick="${playCall(scenario, si, s.ei)}">&#9654;</button>
-        <span>${escHtml(label)}</span>
+        <span>${escHtml(label)}</span>${ruleBadge(rule)}
       </div>`;
   }).join('');
 
@@ -2954,6 +4054,10 @@ function renderScenarios() {
 
   panel.innerHTML = '';
   panel.appendChild(buildLibraryToolbar());
+  if (viewMode === 'log') {
+    renderLogView(panel);
+    return;
+  }
   if (isPlayMode()) {
     renderPlayMode(panel);
     markPlaying(panel);
@@ -3193,18 +4297,22 @@ function buildLibraryToolbar() {
   currentCampaignData.forEach(s => s.entries.forEach(e => { total++; if (e.has_audio) withAudio++; }));
   const name = campaignNames[currentCampaignId] || currentCampaignId;
   const missing = missingAudioEntries(null).length;
-  const genAll = isPlayMode() ? '' : `
+  const genAll = viewMode !== 'edit' ? '' : `
     <button class="gen-all-btn${bulkJobRunning() ? ' busy' : missing ? '' : ' none'}"
       title="${missing ? `Generate audio for every entry without audio (${missing})` : 'Every entry has audio'}">&#9889;<span class="ga-label"> Generate all</span>${missing ? ` (${missing})` : ''}</button>` +
     (campaignHasGuide[currentCampaignId] ? `
     <button class="gen-all-btn update-guide-btn" title="Re-read the campaign guide and merge improvements, keeping your edits, audio and cards">&#10227;<span class="ga-label"> Update from guide</span></button>` : '');
   bar.innerHTML = `
     <div class="toolbar-title" title="${escAttr(name)}">${escHtml(name)}</div>
-    <div class="toolbar-stats">${withAudio}/${total} with audio</div>${genAll}
+    ${viewMode === 'log' ? '' : `<div class="toolbar-stats">${withAudio}/${total} with audio</div>`}${genAll}
+    ${viewMode === 'edit' ? '' : playthroughChip()}
     <div class="mode-switch" role="tablist" aria-label="View mode">
-      <button class="${isPlayMode() ? 'active' : ''}" data-mode="play" title="Titles and play buttons only">&#9654; Play</button>
-      <button class="${isPlayMode() ? '' : 'active'}" data-mode="edit" title="Text, generation and organizing tools">&#9998; Edit</button>
+      <button class="${viewMode === 'play' ? 'active' : ''}" data-mode="play" title="Titles and play buttons only">&#9654; Play</button>
+      <button class="${viewMode === 'log' ? 'active' : ''}" data-mode="log" title="Campaign Log: investigators, notes, chaos bag">&#128220; Log</button>
+      <button class="${viewMode === 'edit' ? 'active' : ''}" data-mode="edit" title="Text, generation and organizing tools">&#9998; Edit</button>
     </div>`;
+  const chip = bar.querySelector('.pt-chip');
+  if (chip) chip.onclick = openPlaythroughs;
   bar.querySelectorAll('.mode-switch button').forEach(b => b.onclick = () => setViewMode(b.dataset.mode));
   const genAllBtn = bar.querySelector('.gen-all-btn');
   if (genAllBtn) genAllBtn.onclick = () => { if (missing) confirmBulkGenerate(null, null); };

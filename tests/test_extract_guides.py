@@ -31,7 +31,7 @@ JUNK = [
     ("dunwich", 12, 3),
     ("carcosa", 12, 0),
     ("forgotten", 17, 6),
-    ("brethren", 5, 7),
+    ("brethren", 5, 0),
     ("scarlet", 29, 3),
 ])
 def test_shape(guide, key, scenarios, max_unlabeled):
@@ -277,6 +277,18 @@ def test_brethren_codex_phi(guide):
     g = guide("brethren")
     assert "Codex Phi: Servant of Flame" in g.labels("Codex: Queen of Ash")
     assert "Codex Phi: Servant of Flame" in g.labels("Codex: Smoke and Mirrors")
+
+
+def test_brethren_harbinger_variants(guide):
+    # "If David Renfield is the harbinger of Elokoss" in bold italic + a bold
+    # ":" labels the passage below it; David's isn't glued to the codex intro
+    g = guide("brethren")
+    labels = g.labels("Codex: Queen of Ash")
+    for name in ["David Renfield", "Cornelia Akely", "Naomi O’Bannion", "Sgt. Earl Monroe",
+                 "Abigail Foreman", "Margaret Liu"]:
+        assert f"Codex Phi: Servant of Flame (if {name} is the harbinger of Elokoss)" in labels
+    _, e = g.find("By defeating the Servant of Flame")
+    assert "David snarls" not in e["text"]
 
 
 def test_brethren_campaign_log_not_in_resolutions(guide):

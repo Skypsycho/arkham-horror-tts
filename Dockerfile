@@ -16,6 +16,7 @@ RUN pip install -r requirements.txt -c constraints.txt waitress==3.0.2
 COPY *.py ./
 COPY templates/ templates/
 COPY static/ static/
+COPY campaign_rules/ campaign_rules/
 COPY Banner5.jpg Background.jpg ./
 
 VOLUME /storage

@@ -1,0 +1,3781 @@
+{
+ "name": "The Forgotten Age",
+ "difficulties": {
+  "Easy": {
+   "+1": 2,
+   "0": 3,
+   "-1": 2,
+   "-2": 1,
+   "-3": 1,
+   "skull": 2,
+   "elder_thing": 1,
+   "autofail": 1,
+   "elder_sign": 1
+  },
+  "Standard": {
+   "+1": 1,
+   "0": 3,
+   "-1": 1,
+   "-2": 2,
+   "-3": 1,
+   "-5": 1,
+   "skull": 2,
+   "elder_thing": 1,
+   "autofail": 1,
+   "elder_sign": 1
+  },
+  "Hard": {
+   "+1": 1,
+   "0": 2,
+   "-1": 1,
+   "-2": 1,
+   "-3": 2,
+   "-4": 1,
+   "-6": 1,
+   "skull": 2,
+   "elder_thing": 1,
+   "autofail": 1,
+   "elder_sign": 1
+  },
+  "Expert": {
+   "0": 1,
+   "-1": 1,
+   "-2": 2,
+   "-3": 2,
+   "-4": 2,
+   "-6": 1,
+   "-8": 1,
+   "skull": 2,
+   "elder_thing": 1,
+   "autofail": 1,
+   "elder_sign": 1
+  }
+ },
+ "supplies": {
+  "points": {
+   "Prologue": [
+    10,
+    7,
+    5,
+    4
+   ],
+   "Resupply Point": [
+    8,
+    5,
+    4,
+    3
+   ]
+  },
+  "items": [
+   {
+    "name": "Provisions",
+    "cost": 1
+   },
+   {
+    "name": "Medicine",
+    "cost": 2
+   },
+   {
+    "name": "Rope",
+    "cost": 3
+   },
+   {
+    "name": "Blanket",
+    "cost": 2
+   },
+   {
+    "name": "Canteen",
+    "cost": 2
+   },
+   {
+    "name": "Torches",
+    "cost": 3
+   },
+   {
+    "name": "Compass",
+    "cost": 2
+   },
+   {
+    "name": "Map",
+    "cost": 3
+   },
+   {
+    "name": "Binoculars",
+    "cost": 2
+   },
+   {
+    "name": "Chalk",
+    "cost": 2
+   },
+   {
+    "name": "Pendant",
+    "cost": 1
+   },
+   {
+    "name": "Gasoline",
+    "cost": 1
+   },
+   {
+    "name": "Pocketknife",
+    "cost": 2
+   },
+   {
+    "name": "Pickaxe",
+    "cost": 2
+   }
+  ]
+ },
+ "counters": [
+  {
+   "key": "fury",
+   "name": "Yig’s Fury"
+  },
+  {
+   "key": "paths",
+   "name": "Paths known to you"
+  },
+  {
+   "key": "harbinger",
+   "name": "Damage on the Harbinger of Valusia"
+  }
+ ],
+ "scenarios": [
+  {
+   "key": "prologue",
+   "match": "Prologue",
+   "title": "Prologue",
+   "outcomes": [
+    {
+     "id": "done",
+     "title": "Supplies chosen",
+     "steps": [
+      {
+       "text": "If Ursula Downs, Leo Anderson, or Monterey Jack was chosen as an investigator: choose one of them to be the expedition leader (lead investigator in Scenarios I and II)."
+      },
+      {
+       "text": "Each investigator chooses supplies with supply points (1 investigator: 10, 2: 7 each, 3: 5 each, 4: 4 each): Provisions 1 (each), Medicine 2 (each), Rope 3, Blanket 2, Canteen 2, Torches 3, Compass 2, Map 3, Binoculars 2, Chalk 2, Pendant 1. Record them on the Log page, under each investigator."
+      }
+     ],
+     "next": "wilds"
+    }
+   ]
+  },
+  {
+   "key": "wilds",
+   "match": "The Untamed Wilds",
+   "title": "I: The Untamed Wilds",
+   "outcomes": [
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators were forced to wait for additional supplies*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators were forced to wait for additional supplies"
+        }
+       ]
+      },
+      {
+       "text": "Depending on how the scenario ended:",
+       "ask": "Which is true?",
+       "choose": [
+        {
+         "label": "It was act 1 or 2: *Ichtaca observed your progress with keen interest*; *Alejandro followed the investigators into the ruins*",
+         "ops": [
+          {
+           "op": "note",
+           "text": "Ichtaca observed your progress with keen interest"
+          },
+          {
+           "op": "note",
+           "text": "Alejandro followed the investigators into the ruins"
+          }
+         ]
+        },
+        {
+         "label": "“You fought with Ichtaca”: *Ichtaca is wary of the investigators*; *Alejandro followed the investigators into the ruins*",
+         "ops": [
+          {
+           "op": "note",
+           "text": "Ichtaca is wary of the investigators"
+          },
+          {
+           "op": "note",
+           "text": "Alejandro followed the investigators into the ruins"
+          }
+         ]
+        },
+        {
+         "label": "“Ichtaca is leading the way”: *the investigators have earned Ichtaca’s trust*; *Alejandro chose to remain at camp*",
+         "ops": [
+          {
+           "op": "note",
+           "text": "the investigators have earned Ichtaca’s trust"
+          },
+          {
+           "op": "note",
+           "text": "Alejandro chose to remain at camp"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "If Alejandro followed the investigators into the ruins, any one investigator may choose to add Alejandro Vela to their deck (does not count toward deck size).",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Alejandro Vela",
+        "max": 1
+       }
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Which investigators have a Poisoned weakness in their deck now? (The interludes ask about it.)",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Poisoned (weakness)",
+        "preselect": {
+         "asset": "Poisoned"
+        }
+       }
+      }
+     ],
+     "next": "restless"
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators cleared a path to the Eztli ruins*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators cleared a path to the Eztli ruins"
+        }
+       ]
+      },
+      {
+       "text": "Record in your Campaign Log that *Alejandro chose to remain at camp*. Do not add Alejandro Vela to any investigator’s deck.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Alejandro chose to remain at camp"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record that *the investigators have earned Ichtaca’s trust*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators have earned Ichtaca’s trust"
+        }
+       ]
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Which investigators have a Poisoned weakness in their deck now? (The interludes ask about it.)",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Poisoned (weakness)",
+        "preselect": {
+         "asset": "Poisoned"
+        }
+       }
+      }
+     ],
+     "next": "restless"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators cleared a path to the Eztli ruins*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators cleared a path to the Eztli ruins"
+        }
+       ]
+      },
+      {
+       "text": "Record in your Campaign Log that *Alejandro followed the investigators into the ruins*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Alejandro followed the investigators into the ruins"
+        }
+       ]
+      },
+      {
+       "text": "Any one investigator may choose to add Alejandro Vela to their deck. This card does not count toward that investigator’s deck size.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Alejandro Vela",
+        "max": 1
+       }
+      },
+      {
+       "text": "In your Campaign Log, record that *Ichtaca is wary of the investigators*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Ichtaca is wary of the investigators"
+        }
+       ]
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Which investigators have a Poisoned weakness in their deck now? (The interludes ask about it.)",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Poisoned (weakness)",
+        "preselect": {
+         "asset": "Poisoned"
+        }
+       }
+      }
+     ],
+     "next": "restless"
+    }
+   ]
+  },
+  {
+   "key": "restless",
+   "match": "Restless Nights",
+   "title": "Interlude I: Restless Nights",
+   "decided_after": "wilds",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Restful Sleep"
+      ],
+      "starts": "Mercifully, I was able to sleep"
+     },
+     "who": {
+      "has": "Blanket"
+     },
+     "why": "they have a blanket"
+    },
+    {
+     "entry": {
+      "label": [
+       "Tossing and Turning"
+      ],
+      "starts": "Those nights in the jungle, I barely slept"
+     },
+     "who": {
+      "lacks": "Blanket"
+     },
+     "why": "no blanket"
+    },
+    {
+     "entry": {
+      "label": [
+       "Shapes in the Trees"
+      ],
+      "starts": "Most of the nights passed without incident"
+     },
+     "who": {
+      "has": "Binoculars"
+     },
+     "why": "choose one of them as the lookout"
+    },
+    {
+     "entry": {
+      "label": [
+       "Eyes in the Dark"
+      ],
+      "starts": "Each night, I was watched"
+     },
+     "if": {
+      "not": {
+       "supply": "Binoculars"
+      }
+     },
+     "why": "nobody has binoculars: the lookout reads this"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Poison Spreads"
+      ],
+      "starts": "As the days went by, the poison"
+     },
+     "who": {
+      "asset": "Poisoned"
+     },
+     "why": "still Poisoned after medicine"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "tossing",
+     "title": "Tossing and Turning",
+     "entry": {
+      "label": [
+       "Tossing and Turning"
+      ],
+      "starts": "Those nights in the jungle, I barely slept"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator without a blanket suffers 1 physical or mental trauma (their choice). Physical:",
+       "pick_inv": {
+        "field": "physical",
+        "delta": 1
+       }
+      },
+      {
+       "text": "Mental:",
+       "pick_inv": {
+        "field": "mental",
+        "delta": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "provisions",
+     "title": "Check provisions",
+     "completes": false,
+     "steps": [
+      {
+       "text": "Check your supplies. The investigators, as a group, must cross off one provisions per investigator from their supplies.",
+       "supply_cross": {
+        "item": "Provisions",
+        "per_investigator": true,
+        "short": "choose {n} investigator(s) to read *Low on Rations* (they begin the next scenario with 3 fewer resources)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "shapes",
+     "title": "Shapes in the Trees",
+     "entry": {
+      "label": [
+       "Shapes in the Trees"
+      ],
+      "starts": "Most of the nights passed without incident"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "The lookout earns 2 additional experience as they gain further insight into the motivations of the Eztli.",
+       "pick_inv": {
+        "field": "xp",
+        "delta": 2,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "eyes",
+     "title": "Eyes in the Dark",
+     "entry": {
+      "label": [
+       "Eyes in the Dark"
+      ],
+      "starts": "Each night, I was watched"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "The lookout suffers 1 mental trauma.",
+       "pick_inv": {
+        "field": "mental",
+        "delta": 1,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "medicine",
+     "title": "Medicine and poison",
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator with medicine may cross it off from their supplies to choose and remove a Poisoned weakness from any investigator’s deck.",
+       "supply_cross": {
+        "item": "Medicine"
+       }
+      },
+      {
+       "text": "Whose Poisoned weakness was removed?",
+       "pick_inv": {
+        "remove": "Poisoned",
+        "field": "assets"
+       }
+      }
+     ]
+    },
+    {
+     "id": "poison",
+     "title": "The Poison Spreads",
+     "entry": {
+      "label": [
+       "The Poison Spreads"
+      ],
+      "starts": "As the days went by, the poison"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator who still has a Poisoned weakness in their deck suffers 1 physical trauma.",
+       "pick_inv": {
+        "field": "physical",
+        "delta": 1,
+        "preselect": {
+         "asset": "Poisoned"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "done",
+     "title": "Interlude done",
+     "steps": [
+      {
+       "text": "Proceed to Scenario II: The Doom of Eztli."
+      }
+     ],
+     "next": "eztli"
+    }
+   ]
+  },
+  {
+   "key": "eztli",
+   "match": "The Doom of Eztli",
+   "title": "II: The Doom of Eztli",
+   "decided_after": "wilds",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1"
+      ],
+      "starts": "Wednesday, July 8th, 1925"
+     },
+     "if": "the investigators were forced to wait for additional supplies",
+     "why": "you were forced to wait for additional supplies"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "Friday, July 3rd, 1925"
+     },
+     "if": "the investigators cleared a path to the Eztli ruins",
+     "why": "you cleared a path to the Eztli ruins"
+    },
+    {
+     "entry": {
+      "label": [
+       "Investigator Defeat (if there are four or more"
+      ],
+      "starts": "The creatures are upon you"
+     },
+     "if": {
+      "count": [
+       "fury",
+       ">=",
+       4
+      ]
+     },
+     "why": "4 or more tally marks under Yig’s Fury"
+    },
+    {
+     "entry": {
+      "label": [
+       "Investigator Defeat (if there are three or fewer"
+      ],
+      "starts": "Suddenly, a distant voice hisses"
+     },
+     "if": {
+      "count": [
+       "fury",
+       "<=",
+       3
+      ]
+     },
+     "why": "3 or fewer tally marks under Yig’s Fury"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "defeat4",
+     "title": "Defeat: 4+ Yig’s Fury",
+     "entry": {
+      "label": [
+       "Investigator Defeat (if there are four or more"
+      ],
+      "starts": "The creatures are upon you"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator who was defeated is *killed*. If another resolution was reached, the others proceed to it. If none was reached, go to Resolution 2.",
+       "pick_inv": {
+        "field": "status",
+        "value": "killed"
+       }
+      }
+     ]
+    },
+    {
+     "id": "defeat3",
+     "title": "Defeat: 3 or fewer Yig’s Fury",
+     "entry": {
+      "label": [
+       "Investigator Defeat (if there are three or fewer"
+      ],
+      "starts": "Suddenly, a distant voice hisses"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Record three tally marks under “Yig’s Fury.” If another resolution was reached, the others proceed to it. If none was reached, go to Resolution 3.",
+       "ops": [
+        {
+         "op": "counter",
+         "key": "fury",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators recovered the Relic of Ages*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators recovered the Relic of Ages"
+        }
+       ]
+      },
+      {
+       "text": "One investigator must add the Relic of Ages to their deck. This card does not count toward that investigator’s deck size.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Relic of Ages",
+        "max": 1
+       }
+      },
+      {
+       "text": "If the Harbinger of Valusia is still in play or set aside, record in your Campaign Log that *the Harbinger is still alive*.",
+       "ask": "Is the Harbinger of Valusia still in play or set aside?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive"
+        }
+       ]
+      },
+      {
+       "text": "Next to this, in parentheses, record how much damage is on the Harbinger of Valusia.",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Which investigators have a Poisoned weakness in their deck now? (The interludes ask about it.)",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Poisoned (weakness)",
+        "preselect": {
+         "asset": "Poisoned"
+        }
+       }
+      }
+     ],
+     "next": "exp_end"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *Alejandro recovered the Relic of Ages*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Alejandro recovered the Relic of Ages"
+        }
+       ]
+      },
+      {
+       "text": "If the Harbinger of Valusia is still in play or set aside, record in your Campaign Log that *the Harbinger is still alive*.",
+       "ask": "Is the Harbinger of Valusia still in play or set aside?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive"
+        }
+       ]
+      },
+      {
+       "text": "Next to this, in parentheses, record how much damage is on the Harbinger of Valusia.",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Which investigators have a Poisoned weakness in their deck now? (The interludes ask about it.)",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Poisoned (weakness)",
+        "preselect": {
+         "asset": "Poisoned"
+        }
+       }
+      }
+     ],
+     "next": "exp_end"
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Also read if each investigator resigned before act 3. The investigators must decide: “We can’t stop now—we have to go back inside!” (Resolution 4) or “It’s too dangerous. This place must be destroyed.” (Resolution 5)."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "The investigators must replay Scenario II: The Doom of Eztli. Record nothing except trauma from this game; no experience is earned. During setup, place 1 doom on the Entryway for each time this resolution has been reached."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r5",
+     "title": "Resolution 5",
+     "entry": {
+      "label": [
+       "Resolution 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators recovered the Relic of Ages*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators recovered the Relic of Ages"
+        }
+       ]
+      },
+      {
+       "text": "One investigator must add the Relic of Ages to their deck. This card does not count toward that investigator’s deck size.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Relic of Ages",
+        "max": 1
+       }
+      },
+      {
+       "text": "If the Harbinger of Valusia is still in play or set aside, record in your Campaign Log that *the Harbinger is still alive*.",
+       "ask": "Is the Harbinger of Valusia still in play or set aside?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive"
+        }
+       ]
+      },
+      {
+       "text": "Next to this, in parentheses, record how much damage is on the Harbinger of Valusia.",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Record an additional ten tally marks under “Yig’s Fury,” as you have angered Yig with your foolish actions.",
+       "ops": [
+        {
+         "op": "counter",
+         "key": "fury",
+         "delta": 10
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Which investigators have a Poisoned weakness in their deck now? (The interludes ask about it.)",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Poisoned (weakness)",
+        "preselect": {
+         "asset": "Poisoned"
+        }
+       }
+      }
+     ],
+     "next": "exp_end"
+    }
+   ]
+  },
+  {
+   "key": "exp_end",
+   "match": "Expedition’s End",
+   "title": "Interlude II: Expedition’s End",
+   "decided_after": "eztli",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Expedition’s End 1"
+      ],
+      "starts": "Friday, July 17th, 1925"
+     },
+     "if": "the investigators recovered the Relic of Ages",
+     "why": "the investigators recovered the Relic of Ages"
+    },
+    {
+     "entry": {
+      "label": [
+       "Expedition’s End 5"
+      ],
+      "starts": "Harlan Earnstone paces across your living room"
+     },
+     "if": "Alejandro recovered the Relic of Ages",
+     "why": "Alejandro recovered the Relic of Ages"
+    },
+    {
+     "entry": {
+      "label": [
+       "Expedition’s End 2"
+      ],
+      "starts": "Sunday, July 19th, 1925 I’ve decided to give custody of the relic to Alejan"
+     },
+     "if": "the investigators recovered the Relic of Ages",
+     "why": "if you chose “It belongs in a museum”"
+    },
+    {
+     "entry": {
+      "label": [
+       "Expedition’s End 3"
+      ],
+      "starts": "Sunday, July 19th, 1925 I’ve decided to keep the relic hidden"
+     },
+     "if": "the investigators recovered the Relic of Ages",
+     "why": "if you chose “It is too dangerous to be on display”"
+    },
+    {
+     "entry": {
+      "label": [
+       "Expedition’s End 4"
+      ],
+      "starts": "You drop your pen as a loud knocking"
+     },
+     "if": "the investigators recovered the Relic of Ages",
+     "why": "after Expedition’s End 2 or 3"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "ee2",
+     "title": "Expedition’s End 2 (museum)",
+     "entry": {
+      "label": [
+       "Expedition’s End 2"
+      ],
+      "starts": "Sunday, July 19th, 1925 I’ve decided to give custody of the relic to Alejan"
+     },
+     "steps": [
+      {
+       "text": "Record in your Campaign Log that *the investigators gave custody of the relic to Alejandro*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators gave custody of the relic to Alejandro"
+        }
+       ]
+      },
+      {
+       "text": "Record in your Campaign Log that *the investigators have earned Alejandro’s trust*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators have earned Alejandro’s trust"
+        }
+       ]
+      },
+      {
+       "text": "If it is not already in an investigator’s deck, any one investigator may choose to add Alejandro Vela to their deck (does not count toward deck size).",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Alejandro Vela",
+        "max": 1
+       }
+      },
+      {
+       "text": "Add 1 [tablet] token to the chaos bag for the remainder of the campaign.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Skip to Expedition’s End 4, then proceed to Scenario III: Threads of Fate."
+      }
+     ],
+     "next": "threads"
+    },
+    {
+     "id": "ee3",
+     "title": "Expedition’s End 3 (keep it hidden)",
+     "entry": {
+      "label": [
+       "Expedition’s End 3"
+      ],
+      "starts": "Sunday, July 19th, 1925 I’ve decided to keep the relic hidden"
+     },
+     "steps": [
+      {
+       "text": "Record in your Campaign Log that *the investigators gave custody of the relic to Harlan Earnstone*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators gave custody of the relic to Harlan Earnstone"
+        }
+       ]
+      },
+      {
+       "text": "Record in your Campaign Log that *Alejandro is continuing his research on his own*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Alejandro is continuing his research on his own"
+        }
+       ]
+      },
+      {
+       "text": "If Alejandro Vela is currently in an investigator’s deck, remove him from that investigator’s deck.",
+       "pick_inv": {
+        "remove": "Alejandro Vela",
+        "field": "assets",
+        "preselect": {
+         "asset": "Alejandro Vela"
+        }
+       }
+      },
+      {
+       "text": "Proceed to Expedition’s End 4, then Scenario III: Threads of Fate."
+      }
+     ],
+     "next": "threads"
+    },
+    {
+     "id": "ee5",
+     "title": "Expedition’s End 5",
+     "entry": {
+      "label": [
+       "Expedition’s End 5"
+      ],
+      "starts": "Harlan Earnstone paces across your living room"
+     },
+     "steps": [
+      {
+       "text": "Proceed to Scenario III: Threads of Fate."
+      }
+     ],
+     "next": "threads"
+    }
+   ]
+  },
+  {
+   "key": "threads",
+   "match": "Threads of Fate",
+   "title": "III: Threads of Fate",
+   "decided_after": "exp_end",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "Setting aside your many questions for the time being, you call your contact"
+     },
+     "if": {
+      "any": [
+       "the investigators gave custody of the relic to Alejandro",
+       "Alejandro recovered the Relic of Ages"
+      ]
+     },
+     "why": "Alejandro has the relic"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 3"
+      ],
+      "starts": "Setting aside your many questions for the time being, you call Harlan"
+     },
+     "if": "the investigators gave custody of the relic to Harlan Earnstone",
+     "why": "Harlan Earnstone has the relic"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 6"
+      ],
+      "starts": "Once Ichtaca has left, you consider her words"
+     },
+     "if": "the investigators gave custody of the relic to Harlan Earnstone",
+     "why": "only if you answered “Have it your way” (Intro 5)"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "any": [
+       "Alejandro recovered the Relic of Ages",
+       "the investigators gave custody of the relic to Alejandro"
+      ]
+     },
+     "text": "“a/b” act deck: remove Harlan Is in Danger!, both copies of Harlan’s Curse, and one of the two copies of At the Exhibit, at random."
+    },
+    {
+     "if": "the investigators gave custody of the relic to Harlan Earnstone",
+     "text": "“a/b” act deck: remove The Relic Is Missing!, both copies of At the Exhibit, and one of the two copies of Harlan’s Curse, at random."
+    },
+    {
+     "text": "“c/d” act deck: going to the police? Remove Search for Alejandro, both Friends in High Places and one At the Station. Looking on your own? Remove Missing Persons, both At the Station and one Friends in High Places."
+    },
+    {
+     "text": "“e/f” act deck: “you listened to Ichtaca’s tale” (Intro 4)? Remove Trial of the Huntress, both The Cave of Darkness and one Strange Relics. “Ichtaca left without you” (Intro 5)? Remove The Guardian’s Inquiry, both Strange Relics and one The Cave of Darkness."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "intro4",
+     "title": "Intro 4: Ichtaca’s tale",
+     "entry": {
+      "label": [
+       "Intro 4"
+      ],
+      "starts": "Ichtaca grits her teeth and pauses"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Remember that “you listened to Ichtaca’s tale.”"
+      },
+      {
+       "text": "Add 1 [cultist] token to the chaos bag for the remainder of the campaign.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "intro6",
+     "title": "Intro 6: whom to trust",
+     "entry": {
+      "label": [
+       "Intro 6"
+      ],
+      "starts": "Once Ichtaca has left, you consider her words"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "The investigators must decide (choose one):",
+       "ask": "What did you decide?",
+       "choose": [
+        {
+         "label": "“We should be wary of them.” Remove all [cultist] and [tablet] tokens and replace them with 1 [elder thing] token. Record *you are forging your own path*. Each investigator cannot include Alejandro Vela or Ichtaca in their deck; whenever they would be offered, each investigator earns 2 experience instead.",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "cultist",
+           "value": 0
+          },
+          {
+           "op": "chaos",
+           "token": "tablet",
+           "value": 0
+          },
+          {
+           "op": "chaos",
+           "token": "elder_thing",
+           "delta": 1
+          },
+          {
+           "op": "note",
+           "text": "you are forging your own path"
+          }
+         ]
+        },
+        {
+         "label": "“Maybe I should listen to them after all…” (nothing to record)",
+         "ops": [
+          {
+           "op": "note",
+           "text": "you are forging your own path",
+           "state": "off"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Also read if no resolution was reached. Check which acts were completed during this scenario."
+      },
+      {
+       "text": "The “a/b” act deck:",
+       "ask": "Was act 3b completed?",
+       "choose": [
+        {
+         "label": "Act 3b was completed: record *the investigators found the missing relic*. If the Relic of Ages is not already in an investigator’s deck, one investigator must include it.",
+         "ops": [
+          {
+           "op": "note",
+           "text": "the investigators found the missing relic"
+          }
+         ]
+        },
+        {
+         "label": "The “a/b” deck is still in play: record *the relic is missing*. Remove the Relic of Ages from any deck for the rest of the campaign.",
+         "ops": [
+          {
+           "op": "note",
+           "text": "the relic is missing"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Who holds the Relic of Ages (if the investigators found it)?",
+       "if": {
+        "not": "the relic is missing"
+       },
+       "pick_inv": {
+        "field": "assets",
+        "append": "Relic of Ages",
+        "max": 1,
+        "preselect": {
+         "asset": "Relic of Ages"
+        }
+       }
+      },
+      {
+       "text": "The “c/d” act deck:",
+       "ask": "Was act 3d completed?",
+       "choose": [
+        {
+         "label": "Act 3d was completed: record *the investigators rescued Alejandro*. Any one investigator may include Alejandro Vela in their deck.",
+         "ops": [
+          {
+           "op": "note",
+           "text": "the investigators rescued Alejandro"
+          }
+         ]
+        },
+        {
+         "label": "The “c/d” deck is still in play: record *Alejandro is missing*. Remove Alejandro Vela from any deck.",
+         "ops": [
+          {
+           "op": "note",
+           "text": "Alejandro is missing"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The “e/f” act deck:",
+       "ask": "Was act 3f completed?",
+       "choose": [
+        {
+         "label": "Act 3f was completed: record *the investigators forged a bond with Ichtaca*. Any one investigator may include Ichtaca (The Forgotten Guardian) in their deck.",
+         "ops": [
+          {
+           "op": "note",
+           "text": "the investigators forged a bond with Ichtaca"
+          }
+         ]
+        },
+        {
+         "label": "The “e/f” deck is still in play: record *Ichtaca is in the dark*.",
+         "ops": [
+          {
+           "op": "note",
+           "text": "Ichtaca is in the dark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Add Alejandro Vela or Ichtaca (The Forgotten Guardian) to a deck, as earned above:",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Alejandro Vela / Ichtaca (story ally)"
+       }
+      },
+      {
+       "text": "The lead investigator earns the Expedition Journal card and may include it in their deck (does not count toward deck size).",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Expedition Journal",
+        "max": 1
+       }
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 additional experience for each act 1 card that was completed during this scenario.",
+       "xp": {
+        "bonus": 0,
+        "per": "Act 1 cards completed"
+       }
+      },
+      {
+       "text": "Resupply Point: each investigator may buy more supplies on the Log page (1 investigator: 8 points, 2: 5 each, 3: 4 each, 4: 3 each): Provisions 1 (each), Medicine 2 (each), Gasoline 1 (each), Blanket 2, Canteen 2, Compass 2, Binoculars 2, Chalk 2, Pocketknife 2, Pickaxe 2. At St. Mary’s Hospital, an investigator may spend 3 experience to remove a Poisoned weakness, or 5 experience to remove 1 physical or mental trauma."
+      }
+     ],
+     "next": "boundary"
+    }
+   ]
+  },
+  {
+   "key": "boundary",
+   "match": "The Boundary Beyond",
+   "title": "IV: The Boundary Beyond",
+   "decided_after": "threads",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Ichtaca’s Quest"
+      ],
+      "starts": "“How close are we?” Ichtaca asks"
+     },
+     "if": "the investigators forged a bond with Ichtaca",
+     "why": "you forged a bond with Ichtaca"
+    },
+    {
+     "entry": {
+      "label": [
+       "Silent Journey"
+      ],
+      "starts": "Ichtaca is quiet and pensive"
+     },
+     "if": "Ichtaca is in the dark",
+     "why": "Ichtaca is in the dark"
+    },
+    {
+     "entry": {
+      "label": [
+       "Arcane Thrumming"
+      ],
+      "starts": "Throughout the journey south, the device"
+     },
+     "if": "the investigators found the missing relic",
+     "why": "you found the missing relic"
+    },
+    {
+     "entry": {
+      "label": [
+       "Growing Concern"
+      ],
+      "starts": "The loss of the Eztli relic"
+     },
+     "if": "the relic is missing",
+     "why": "the relic is missing"
+    },
+    {
+     "entry": {
+      "label": [
+       "Alejandro’s Thoughts"
+      ],
+      "starts": "Throughout your journey, Alejandro scribbles"
+     },
+     "if": "the investigators rescued Alejandro",
+     "why": "you rescued Alejandro"
+    },
+    {
+     "entry": {
+      "label": [
+       "An Empty Seat"
+      ],
+      "starts": "Somewhere just north of the border"
+     },
+     "if": "Alejandro is missing",
+     "why": "Alejandro is missing"
+    },
+    {
+     "entry": {
+      "label": [
+       "Out of Gas"
+      ],
+      "starts": "Fuel is a constant concern"
+     },
+     "if": {
+      "not": {
+       "supply": "Gasoline"
+      }
+     },
+     "why": "nobody has gasoline"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "chaos": [
+       "cultist",
+       ">=",
+       2
+      ]
+     },
+     "text": "2 or more [cultist] tokens in the chaos bag: also gather the *Pnakotic Brotherhood* and *Dark Cult* encounter sets."
+    },
+    {
+     "if": {
+      "chaos": [
+       "tablet",
+       ">=",
+       2
+      ]
+     },
+     "text": "2 or more [tablet] tokens in the chaos bag: also gather the *Yig’s Venom* and *Guardians of Time* encounter sets."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "chaos": [
+         "cultist",
+         "<",
+         2
+        ]
+       },
+       {
+        "chaos": [
+         "tablet",
+         "<",
+         2
+        ]
+       }
+      ]
+     },
+     "text": "Neither: also gather the *Pnakotic Brotherhood* and *Guardians of Time* encounter sets."
+    },
+    {
+     "if": "Ichtaca is in the dark",
+     "text": "Silent Journey: each investigator begins this scenario with 2 fewer cards in their opening hand."
+    },
+    {
+     "if": "the investigators rescued Alejandro",
+     "text": "Alejandro’s Thoughts: each investigator begins this scenario with 2 additional resources."
+    },
+    {
+     "if": "the investigators found the missing relic",
+     "text": "Arcane Thrumming: the investigator with Relic of Ages (…A Device, of Some Sort) swaps it with Relic of Ages (Forestalling the Future)."
+    },
+    {
+     "if": "the relic is missing",
+     "text": "Growing Concern: remove Relic of Ages (Forestalling the Future) from the game."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "gasoline",
+     "title": "Check gasoline",
+     "completes": false,
+     "steps": [
+      {
+       "text": "Check your supplies. Any one investigator must cross off one gasoline from their supplies. If no gasoline was crossed off, read *Out of Gas*.",
+       "supply_cross": {
+        "item": "Gasoline",
+        "total": 1,
+        "short": "read *Out of Gas*: investigators cannot take a mulligan in the next scenario"
+       }
+      }
+     ]
+    },
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "If it was act 2 when the game ended, add each *Tenochtitlán* location in play that has no clues on it to the victory display."
+      },
+      {
+       "text": "In your Campaign Log, record that *X paths are known to you*. X is the number of *Tenochtitlán* locations in the victory display.",
+       "counter_input": "paths"
+      },
+      {
+       "text": "If the Harbinger of Valusia entered play during this scenario and is in the victory display, cross out *“the Harbinger is still alive”* in your Campaign Log.",
+       "if": "the Harbinger is still alive",
+       "ask": "Is the Harbinger of Valusia in the victory display?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "If it is still in play or set aside, record how much damage is on it (replacing the number recorded before).",
+       "if": "the Harbinger is still alive",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 additional experience for each Tenochtitlán location in the victory display.",
+       "xp": {
+        "bonus": 0,
+        "per": "Tenochtitlán locations in the victory display"
+       }
+      }
+     ],
+     "next": "jungle"
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *X paths are known to you*. X is the number of *Tenochtitlán* locations in the victory display.",
+       "counter_input": "paths"
+      },
+      {
+       "text": "If X is 3 or more, also record that *Ichtaca has confidence in you*.",
+       "ask": "Are 3 or more Tenochtitlán locations in the victory display?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Ichtaca has confidence in you"
+        }
+       ]
+      },
+      {
+       "text": "If the Harbinger of Valusia entered play during this scenario and is in the victory display, cross out *“the Harbinger is still alive”* in your Campaign Log.",
+       "if": "the Harbinger is still alive",
+       "ask": "Is the Harbinger of Valusia in the victory display?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "If it is still in play or set aside, record how much damage is on it (replacing the number recorded before).",
+       "if": "the Harbinger is still alive",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 additional experience for each Tenochtitlán location in the victory display.",
+       "xp": {
+        "bonus": 0,
+        "per": "Tenochtitlán locations in the victory display"
+       }
+      }
+     ],
+     "next": "jungle"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "If it was act 2 when the game ended, add each *Tenochtitlán* location in play that has no clues on it to the victory display."
+      },
+      {
+       "text": "In your Campaign Log, record that *X paths are known to you*. X is the number of *Tenochtitlán* locations in the victory display.",
+       "counter_input": "paths"
+      },
+      {
+       "text": "If the Harbinger of Valusia entered play during this scenario and is in the victory display, cross out *“the Harbinger is still alive”* in your Campaign Log.",
+       "if": "the Harbinger is still alive",
+       "ask": "Is the Harbinger of Valusia in the victory display?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "If it is still in play or set aside, record how much damage is on it (replacing the number recorded before).",
+       "if": "the Harbinger is still alive",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 additional experience for each Tenochtitlán location in the victory display.",
+       "xp": {
+        "bonus": 0,
+        "per": "Tenochtitlán locations in the victory display"
+       }
+      }
+     ],
+     "next": "jungle"
+    }
+   ]
+  },
+  {
+   "key": "jungle",
+   "match": "The Jungle Beckons",
+   "title": "Interlude III: The Jungle Beckons",
+   "decided_after": "boundary",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Out of Gas"
+      ],
+      "starts": "Unfortunately, a dozen or so miles north"
+     },
+     "if": {
+      "not": {
+       "supply": "Gasoline"
+      }
+     },
+     "why": "nobody has gasoline"
+    },
+    {
+     "entry": {
+      "label": [
+       "A Path Discovered"
+      ],
+      "starts": "Thanks to your map"
+     },
+     "who": {
+      "has": "Map"
+     },
+     "why": "they have a map"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Poison Spreads"
+      ],
+      "starts": "The poison continues to work its way"
+     },
+     "who": {
+      "asset": "Poisoned"
+     },
+     "why": "still Poisoned after medicine"
+    },
+    {
+     "entry": {
+      "label": [
+       "Patterns in the Stone"
+      ],
+      "starts": "You take out your canteen"
+     },
+     "who": {
+      "has": "Canteen"
+     },
+     "why": "they have a canteen"
+    },
+    {
+     "entry": {
+      "label": [
+       "Secrets in the Stone"
+      ],
+      "starts": "Try as you might, you are unable to clear"
+     },
+     "if": {
+      "not": {
+       "supply": "Canteen"
+      }
+     },
+     "why": "nobody has a canteen"
+    },
+    {
+     "entry": {
+      "label": [
+       "Faith Restored"
+      ],
+      "starts": "On the eve of your second night"
+     },
+     "if": {
+      "all": [
+       {
+        "chaos": [
+         "cultist",
+         ">=",
+         2
+        ]
+       },
+       "the investigators forged a bond with Ichtaca",
+       "Ichtaca has confidence in you"
+      ]
+     },
+     "why": "2+ [cultist] tokens, you forged a bond with Ichtaca and she has confidence in you"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "gasoline",
+     "title": "Check gasoline",
+     "completes": false,
+     "steps": [
+      {
+       "text": "Check your supplies. Any one investigator must cross off one gasoline from their supplies. If no gasoline was crossed off, read *Out of Gas*.",
+       "supply_cross": {
+        "item": "Gasoline",
+        "total": 1,
+        "short": "read *Out of Gas*: investigators cannot take a mulligan in the next scenario"
+       }
+      }
+     ]
+    },
+    {
+     "id": "map",
+     "title": "A Path Discovered",
+     "entry": {
+      "label": [
+       "A Path Discovered"
+      ],
+      "starts": "Thanks to your map"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators mapped out the way forward*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators mapped out the way forward"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "provisions",
+     "title": "Check provisions",
+     "completes": false,
+     "steps": [
+      {
+       "text": "Check your supplies. The investigators, as a group, must cross off one provisions per investigator from their supplies.",
+       "supply_cross": {
+        "item": "Provisions",
+        "per_investigator": true,
+        "short": "choose {n} investigator(s) to read *Low on Rations* (they begin the next scenario with 3 fewer resources)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "medicine",
+     "title": "Medicine and poison",
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator with medicine may cross it off from their supplies to choose and remove a Poisoned weakness from any investigator’s deck.",
+       "supply_cross": {
+        "item": "Medicine"
+       }
+      },
+      {
+       "text": "Whose Poisoned weakness was removed?",
+       "pick_inv": {
+        "remove": "Poisoned",
+        "field": "assets"
+       }
+      }
+     ]
+    },
+    {
+     "id": "poison",
+     "title": "The Poison Spreads",
+     "entry": {
+      "label": [
+       "The Poison Spreads"
+      ],
+      "starts": "The poison continues to work its way"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator who still has a Poisoned weakness in their deck suffers 1 physical trauma.",
+       "pick_inv": {
+        "field": "physical",
+        "delta": 1,
+        "preselect": {
+         "asset": "Poisoned"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "faith",
+     "title": "Faith Restored",
+     "entry": {
+      "label": [
+       "Faith Restored"
+      ],
+      "starts": "On the eve of your second night"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *Ichtaca’s faith is restored*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Ichtaca’s faith is restored"
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [cultist] token to the chaos bag for the remainder of the campaign.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "done",
+     "title": "Interlude done",
+     "steps": [
+      {
+       "text": "Each investigator who has a canteen begins the next scenario with 1 clue (Patterns in the Stone). Proceed to Scenario V–A: Heart of the Elders, Part 1."
+      }
+     ],
+     "next": "hote1"
+    }
+   ]
+  },
+  {
+   "key": "hote1",
+   "match": "Heart of the Elders, Part 1",
+   "title": "V–A: Heart of the Elders, Part 1",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "“The entrance is warded against intruders,”"
+     },
+     "who": {
+      "asset": "Ichtaca"
+     },
+     "why": "choose one consultation: Ichtaca is in their deck"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 3"
+      ],
+      "starts": "Alejandro examines each of the pillars"
+     },
+     "who": {
+      "asset": "Alejandro"
+     },
+     "why": "choose one consultation: Alejandro Vela is in their deck"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 4"
+      ],
+      "starts": "The previous expedition’s journal"
+     },
+     "who": {
+      "asset": "Expedition Journal"
+     },
+     "why": "choose one consultation: the Expedition Journal is in their deck"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "count": [
+       "paths",
+       ">=",
+       6
+      ]
+     },
+     "text": "6 paths are known to you: skip this scenario and proceed immediately to Resolution 1."
+    },
+    {
+     "if": {
+      "count": [
+       "paths",
+       ">=",
+       1
+      ]
+     },
+     "text": "{counter:paths} path(s) known to you: place 1 resource on the Mouth of K’n-yan per path, as pillar tokens."
+    },
+    {
+     "if": "the investigators mapped out the way forward",
+     "text": "*The investigators mapped out the way forward*: put the randomly chosen Ruins location into play instead of shuffling it into the exploration deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "If there are more pillar tokens on the Mouth of K’n-yan than when the scenario began, cross out how many paths are known to you and record that *X paths are known to you*, X being the number of pillar tokens.",
+       "counter_input": "paths"
+      },
+      {
+       "text": "The investigators must replay Scenario V–A. Record nothing else except trauma; no experience is earned."
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the jungle watches*. Next to this, in parentheses, record the names of each card with Vengeance X in the victory display. Do not record any tally marks under “Yig’s Fury.”",
+       "note_input": {
+        "prefix": "the jungle watches",
+        "placeholder": "cards with Vengeance X"
+       }
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Investigators may not spend experience or alter their decks between Scenarios V–A and V–B."
+      }
+     ],
+     "next": "hote2"
+    }
+   ]
+  },
+  {
+   "key": "hote2",
+   "match": "Heart of the Elders, Part 2",
+   "title": "V–B: Heart of the Elders, Part 2",
+   "outcomes": [
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "If no resolution was reached: read Resolution 1 if you rescued Alejandro, Resolution 2 if Alejandro is missing."
+      },
+      {
+       "text": "If the Harbinger of Valusia entered play during this scenario and is in the victory display, cross out *“the Harbinger is still alive”* in your Campaign Log.",
+       "if": "the Harbinger is still alive",
+       "ask": "Is the Harbinger of Valusia in the victory display?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "If it is still in play or set aside, record how much damage is on it (replacing the number recorded before).",
+       "if": "the Harbinger is still alive",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      }
+     ],
+     "next": "archives"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "If the Harbinger of Valusia entered play during this scenario and is in the victory display, cross out *“the Harbinger is still alive”* in your Campaign Log.",
+       "if": "the Harbinger is still alive",
+       "ask": "Is the Harbinger of Valusia in the victory display?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "If it is still in play or set aside, record how much damage is on it (replacing the number recorded before).",
+       "if": "the Harbinger is still alive",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      }
+     ],
+     "next": "archives"
+    }
+   ]
+  },
+  {
+   "key": "archives",
+   "match": "The City of Archives",
+   "title": "VI: The City of Archives",
+   "setup": [
+    {
+     "if": "the investigators cooperated with the Yithians",
+     "text": "*You cooperated with the Yithians*: start in Interview Room (Arrival Chamber); spawn a Yithian Observer unengaged at the lead investigator’s location; each investigator gains 1 clue."
+    },
+    {
+     "if": "the investigators resisted captivity",
+     "text": "*You resisted captivity*: start in Interview Room (Restraining Chamber); place a Yithian Observer in the victory display."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "intro2",
+     "title": "Intro 2: cooperate",
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "You cooperate with the creatures"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators cooperated with the Yithians*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators cooperated with the Yithians"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "intro3",
+     "title": "Intro 3: resist",
+     "entry": {
+      "label": [
+       "Intro 3"
+      ],
+      "starts": "These creatures abducted you"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators resisted captivity*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators resisted captivity"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators had their memories expunged*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators had their memories expunged"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator is driven *insane*.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "status",
+         "value": "insane"
+        }
+       ]
+      },
+      {
+       "text": "The investigators lose the campaign."
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Check the number of tasks on act 2b that were completed during this scenario.",
+       "ask": "How many tasks were completed?",
+       "choose": [
+        {
+         "label": "All 6: record *the process was perfected*; each investigator earns 4 bonus experience",
+         "ops": [
+          {
+           "op": "note",
+           "text": "the process was perfected"
+          },
+          {
+           "op": "inv",
+           "all": true,
+           "field": "xp",
+           "delta": 4
+          }
+         ]
+        },
+        {
+         "label": "5: record *the process was successful*; each investigator earns 2 bonus experience",
+         "ops": [
+          {
+           "op": "note",
+           "text": "the process was successful"
+          },
+          {
+           "op": "inv",
+           "all": true,
+           "field": "xp",
+           "delta": 2
+          }
+         ]
+        },
+        {
+         "label": "4: record *the process backfired*; each investigator earns 1 bonus experience",
+         "ops": [
+          {
+           "op": "note",
+           "text": "the process backfired"
+          },
+          {
+           "op": "inv",
+           "all": true,
+           "field": "xp",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "3: record *the process backfired spectacularly*",
+         "ops": [
+          {
+           "op": "note",
+           "text": "the process backfired spectacularly"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Was The Custodian under an investigator’s control when the scenario ended? (The app keeps this as a note for Interlude IV.)",
+       "ask": "Was The Custodian under your control?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "The Custodian was under an investigator’s control"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      }
+     ],
+     "next": "captive"
+    }
+   ]
+  },
+  {
+   "key": "captive",
+   "match": "Those Held Captive",
+   "title": "Interlude IV: Those Held Captive",
+   "decided_after": "archives",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "A Mind Recovered"
+      ],
+      "starts": "You turn your attention to your surroundings. Though"
+     },
+     "if": {
+      "all": [
+       {
+        "chaos": [
+         "tablet",
+         ">=",
+         2
+        ]
+       },
+       "the investigators rescued Alejandro",
+       "The Custodian was under an investigator’s control"
+      ]
+     },
+     "why": "2+ [tablet] tokens, you rescued Alejandro and controlled The Custodian"
+    },
+    {
+     "entry": {
+      "label": [
+       "Forever Lost"
+      ],
+      "starts": "You turn your attention to your surroundings. Both"
+     },
+     "if": {
+      "not": {
+       "all": [
+        {
+         "chaos": [
+          "tablet",
+          ">=",
+          2
+         ]
+        },
+        "the investigators rescued Alejandro",
+        "The Custodian was under an investigator’s control"
+       ]
+      }
+     },
+     "why": "one of the conditions for A Mind Recovered isn’t met"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Way Is Open"
+      ],
+      "starts": "The situation sparks your memory"
+     },
+     "who": {
+      "has": "Chalk"
+     },
+     "why": "they have chalk"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Way Is Shut"
+      ],
+      "starts": "You are unsure how to proceed"
+     },
+     "if": {
+      "not": {
+       "supply": "Chalk"
+      }
+     },
+     "why": "nobody has chalk"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Poison Spreads"
+      ],
+      "starts": "The poison has spread to nearly every part"
+     },
+     "who": {
+      "asset": "Poisoned"
+     },
+     "why": "still Poisoned after medicine"
+    },
+    {
+     "entry": {
+      "label": [
+       "Restful Sleep"
+      ],
+      "starts": "Though you long for a proper bed"
+     },
+     "who": {
+      "has": "Blanket"
+     },
+     "why": "they have a blanket"
+    },
+    {
+     "entry": {
+      "label": [
+       "Tossing and Turning"
+      ],
+      "starts": "Sleep does not come easily for you"
+     },
+     "who": {
+      "lacks": "Blanket"
+     },
+     "why": "no blanket"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "backfire",
+     "title": "The process backfired",
+     "if": {
+      "any": [
+       "the process backfired",
+       "the process backfired spectacularly"
+      ]
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator reveals a random chaos token (two if *the process backfired spectacularly*, resolving the lower one). [elder sign] or +1: no ill effects. [skull] or any other number: gains the Out of Body Experience weakness.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Out of Body Experience (weakness)"
+       }
+      },
+      {
+       "text": "[cultist], [tablet], [elder thing] or [auto-fail]: uses the Body of a Yithian investigator card for the rest of the campaign (and gains Out of Body Experience).",
+       "pick_inv": {
+        "each": [
+         {
+          "field": "assets",
+          "append": "Body of a Yithian (investigator card)"
+         },
+         {
+          "field": "assets",
+          "append": "Out of Body Experience (weakness)"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "mind",
+     "title": "A Mind Recovered",
+     "entry": {
+      "label": [
+       "A Mind Recovered"
+      ],
+      "starts": "You turn your attention to your surroundings. Though"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *Alejandro remembers everything*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Alejandro remembers everything"
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token to the chaos bag for the remainder of the campaign.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lost",
+     "title": "Forever Lost",
+     "entry": {
+      "label": [
+       "Forever Lost"
+      ],
+      "starts": "You turn your attention to your surroundings. Both"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *Alejandro is set against you*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Alejandro is set against you"
+        }
+       ]
+      },
+      {
+       "text": "If Alejandro Vela is part of an investigator’s deck, remove him for the remainder of the campaign.",
+       "pick_inv": {
+        "remove": "Alejandro Vela",
+        "field": "assets",
+        "preselect": {
+         "asset": "Alejandro Vela"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "provisions",
+     "title": "Check provisions",
+     "completes": false,
+     "steps": [
+      {
+       "text": "Check your supplies. The investigators, as a group, must cross off one provisions per investigator from their supplies.",
+       "supply_cross": {
+        "item": "Provisions",
+        "per_investigator": true,
+        "short": "choose {n} investigator(s) to read *Low on Rations* (they begin the next scenario with 3 fewer resources)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "medicine",
+     "title": "Medicine and poison",
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator with medicine may cross it off from their supplies to choose and remove a Poisoned weakness from any investigator’s deck.",
+       "supply_cross": {
+        "item": "Medicine"
+       }
+      },
+      {
+       "text": "Whose Poisoned weakness was removed?",
+       "pick_inv": {
+        "remove": "Poisoned",
+        "field": "assets"
+       }
+      }
+     ]
+    },
+    {
+     "id": "poison",
+     "title": "The Poison Spreads",
+     "entry": {
+      "label": [
+       "The Poison Spreads"
+      ],
+      "starts": "The poison has spread to nearly every part"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator who still has a Poisoned weakness in their deck suffers 1 physical trauma.",
+       "pick_inv": {
+        "field": "physical",
+        "delta": 1,
+        "preselect": {
+         "asset": "Poisoned"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "tossing",
+     "title": "Tossing and Turning",
+     "entry": {
+      "label": [
+       "Tossing and Turning"
+      ],
+      "starts": "Sleep does not come easily for you"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator without a blanket suffers 1 physical or mental trauma (their choice). Physical:",
+       "pick_inv": {
+        "field": "physical",
+        "delta": 1
+       }
+      },
+      {
+       "text": "Mental:",
+       "pick_inv": {
+        "field": "mental",
+        "delta": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "done",
+     "title": "Interlude done",
+     "steps": [
+      {
+       "text": "If nobody had chalk (The Way Is Shut), investigators cannot take a mulligan in the next scenario. Proceed to Scenario VII: The Depths of Yoth."
+      }
+     ],
+     "next": "yoth"
+    }
+   ]
+  },
+  {
+   "key": "yoth",
+   "match": "The Depths of Yoth",
+   "title": "VII: The Depths of Yoth",
+   "decided_after": "captive",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "You realize now that Ichtaca has her own agenda"
+     },
+     "if": "you are forging your own path",
+     "why": "you are forging your own path"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 3"
+      ],
+      "starts": "You approach Ichtaca and rest a hand"
+     },
+     "if": {
+      "all": [
+       {
+        "not": "you are forging your own path"
+       },
+       "Ichtaca’s faith is restored"
+      ]
+     },
+     "why": "Ichtaca’s faith is restored"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 4"
+      ],
+      "starts": "You hesitate, unsure what to do next"
+     },
+     "if": {
+      "all": [
+       {
+        "not": "you are forging your own path"
+       },
+       {
+        "not": "Ichtaca’s faith is restored"
+       }
+      ]
+     },
+     "why": "Ichtaca’s faith is not restored"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 5"
+      ],
+      "starts": "“You must leave this place at once"
+     },
+     "if": {
+      "all": [
+       {
+        "not": "Ichtaca’s faith is restored"
+       },
+       "the relic is missing"
+      ]
+     },
+     "why": "after Intro 4: the relic is missing"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 6"
+      ],
+      "starts": "“Now drop your weapons.”"
+     },
+     "if": {
+      "all": [
+       {
+        "not": "Ichtaca’s faith is restored"
+       },
+       "the investigators found the missing relic"
+      ]
+     },
+     "why": "after Intro 4: you found the missing relic"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 7"
+      ],
+      "starts": "As Ichtaca reaches out to grab the relic"
+     },
+     "who": {
+      "has": "Pocketknife"
+     },
+     "if": {
+      "all": [
+       {
+        "not": "Ichtaca’s faith is restored"
+       },
+       "the investigators found the missing relic"
+      ]
+     },
+     "why": "they have a pocketknife"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 8"
+      ],
+      "starts": "Ichtaca grabs the relic"
+     },
+     "if": {
+      "all": [
+       {
+        "not": "Ichtaca’s faith is restored"
+       },
+       "the investigators found the missing relic",
+       {
+        "not": {
+         "supply": "Pocketknife"
+        }
+       }
+      ]
+     },
+     "why": "nobody has a pocketknife"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "count": [
+       "fury",
+       "==",
+       0
+      ]
+     },
+     "text": "0 tally marks under “Yig’s Fury”: remove Yig and each copy of Pit Warden from the game."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "count": [
+         "fury",
+         ">=",
+         1
+        ]
+       },
+       {
+        "count": [
+         "fury",
+         "<=",
+         5
+        ]
+       }
+      ]
+     },
+     "text": "{counter:fury} tally marks under “Yig’s Fury”: no changes."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "count": [
+         "fury",
+         ">=",
+         6
+        ]
+       },
+       {
+        "count": [
+         "fury",
+         "<=",
+         10
+        ]
+       }
+      ]
+     },
+     "text": "{counter:fury} tally marks under “Yig’s Fury”: remove agenda 1a; the game begins at agenda 2a."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "count": [
+         "fury",
+         ">=",
+         11
+        ]
+       },
+       {
+        "count": [
+         "fury",
+         "<=",
+         14
+        ]
+       }
+      ]
+     },
+     "text": "{counter:fury} tally marks under “Yig’s Fury”: remove agendas 1a and 2a; the game begins at agenda 3a."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "count": [
+         "fury",
+         ">=",
+         15
+        ]
+       },
+       {
+        "count": [
+         "fury",
+         "<=",
+         17
+        ]
+       }
+      ]
+     },
+     "text": "{counter:fury} tally marks under “Yig’s Fury”: remove agendas 1a–3a; the game begins at agenda 4a."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "count": [
+         "fury",
+         ">=",
+         18
+        ]
+       },
+       {
+        "count": [
+         "fury",
+         "<=",
+         20
+        ]
+       }
+      ]
+     },
+     "text": "{counter:fury} tally marks under “Yig’s Fury”: remove agendas 1a–4a; the game begins at agenda 5a."
+    },
+    {
+     "if": {
+      "count": [
+       "fury",
+       ">=",
+       21
+      ]
+     },
+     "text": "{counter:fury} tally marks under “Yig’s Fury”: remove agendas 1a–5a; the game begins at agenda 6a."
+    },
+    {
+     "if": "the Harbinger is still alive",
+     "text": "*The Harbinger is still alive*: set the Harbinger of Valusia aside with {counter:harbinger} damage on it (in the pursuit area at agenda 5a or 6a)."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "intro2",
+     "title": "Intro 2: Ichtaca set against you",
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "You realize now that Ichtaca has her own agenda"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *Ichtaca is set against you*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Ichtaca is set against you"
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token to the chaos bag for the remainder of the campaign.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "intro4",
+     "title": "Intro 4: Ichtaca set against you",
+     "entry": {
+      "label": [
+       "Intro 4"
+      ],
+      "starts": "You hesitate, unsure what to do next"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *Ichtaca is set against you*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Ichtaca is set against you"
+        }
+       ]
+      },
+      {
+       "text": "If Ichtaca is part of an investigator’s deck, remove her for the remainder of the campaign.",
+       "pick_inv": {
+        "remove": "Ichtaca",
+        "field": "assets",
+        "preselect": {
+         "asset": "Ichtaca"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "intro8",
+     "title": "Intro 8: the relic is taken",
+     "entry": {
+      "label": [
+       "Intro 8"
+      ],
+      "starts": "Ichtaca grabs the relic"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "If Relic of Ages is part of an investigator’s deck, remove it for the remainder of the campaign.",
+       "pick_inv": {
+        "remove": "Relic of Ages",
+        "field": "assets",
+        "preselect": {
+         "asset": "Relic of Ages"
+        }
+       }
+      },
+      {
+       "text": "In your Campaign Log, cross off *the investigators found the missing relic* and record *the relic is missing*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators found the missing relic",
+         "state": "crossed"
+        },
+        {
+         "op": "note",
+         "text": "the relic is missing"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Also read if no resolution was reached."
+      },
+      {
+       "text": "In your Campaign Log, record that *the investigators fell into the depths*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators fell into the depths"
+        }
+       ]
+      },
+      {
+       "text": "Check the current depth level when the scenario ended.",
+       "ask": "What was the current depth level?",
+       "choose": [
+        {
+         "label": "1: the fall is fatal. Each investigator is *killed*; the investigators lose the campaign.",
+         "ops": [
+          {
+           "op": "inv",
+           "all": true,
+           "field": "status",
+           "value": "killed"
+          }
+         ]
+        },
+        {
+         "label": "2: each investigator suffers 2 physical trauma and adds a random basic *Injury* weakness to their deck.",
+         "ops": [
+          {
+           "op": "inv",
+           "all": true,
+           "field": "physical",
+           "delta": 2
+          },
+          {
+           "op": "inv",
+           "all": true,
+           "field": "assets",
+           "append": "Random basic Injury weakness"
+          }
+         ]
+        },
+        {
+         "label": "3: each investigator suffers 1 physical trauma.",
+         "ops": [
+          {
+           "op": "inv",
+           "all": true,
+           "field": "physical",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "4: you suffer no ill effects.",
+         "ops": []
+        }
+       ]
+      },
+      {
+       "text": "If the Harbinger of Valusia entered play during this scenario and is in the victory display, cross out *“the Harbinger is still alive”* in your Campaign Log.",
+       "if": "the Harbinger is still alive",
+       "ask": "Is the Harbinger of Valusia in the victory display?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "If it is still in play or set aside, record how much damage is on it (replacing the number recorded before).",
+       "if": "the Harbinger is still alive",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns additional experience equal to the current depth level.",
+       "xp": {
+        "bonus": 0,
+        "per": "Current depth level"
+       }
+      }
+     ],
+     "next": "darkness"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the Nexus is near*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Nexus is near"
+        }
+       ]
+      },
+      {
+       "text": "If the Harbinger of Valusia entered play during this scenario and is in the victory display, cross out *“the Harbinger is still alive”* in your Campaign Log.",
+       "if": "the Harbinger is still alive",
+       "ask": "Is the Harbinger of Valusia in the victory display?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Harbinger is still alive",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "If it is still in play or set aside, record how much damage is on it (replacing the number recorded before).",
+       "if": "the Harbinger is still alive",
+       "counter_input": "harbinger"
+      },
+      {
+       "text": "For each vengeance point in the victory display, record one tally mark under “Yig’s Fury” in your Campaign Log.",
+       "counter_add": "fury"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns additional experience equal to the current depth level.",
+       "xp": {
+        "bonus": 0,
+        "per": "Current depth level"
+       }
+      }
+     ],
+     "next": "darkness"
+    }
+   ]
+  },
+  {
+   "key": "darkness",
+   "match": "The Darkness",
+   "title": "Interlude V: The Darkness",
+   "decided_after": "yoth",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "The Darkness 1"
+      ],
+      "starts": "You stir awake, lying facedown"
+     },
+     "if": "the investigators fell into the depths",
+     "why": "the investigators fell into the depths"
+    },
+    {
+     "entry": {
+      "label": [
+       "Arcane Thrumming"
+      ],
+      "starts": "Worried that your fall may have damaged"
+     },
+     "if": "the investigators found the missing relic",
+     "why": "you found the missing relic"
+    },
+    {
+     "entry": {
+      "label": [
+       "Growing Concern"
+      ],
+      "starts": "As you rise to your feet, the ground rumbles"
+     },
+     "if": "the relic is missing",
+     "why": "the relic is missing"
+    },
+    {
+     "entry": {
+      "label": [
+       "Final Dawning"
+      ],
+      "starts": "Without Alejandro or Ichtaca to distract you"
+     },
+     "if": {
+      "all": [
+       "the investigators found the missing relic",
+       "the investigators recovered the Relic of Ages",
+       "you are forging your own path"
+      ]
+     },
+     "why": "you recovered the relic and are forging your own path"
+    },
+    {
+     "entry": {
+      "label": [
+       "Torchlight"
+      ],
+      "starts": "Though the light from your torches"
+     },
+     "who": {
+      "has": "Torches"
+     },
+     "why": "they have torches"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Abyss"
+      ],
+      "starts": "The odd material inside does not seem"
+     },
+     "if": {
+      "not": {
+       "supply": "Torches"
+      }
+     },
+     "why": "nobody has torches"
+    },
+    {
+     "entry": {
+      "label": [
+       "Reading Signs"
+      ],
+      "starts": "As you traverse the caverns"
+     },
+     "who": {
+      "has": "Map"
+     },
+     "if": {
+      "supply": "Torches"
+     },
+     "why": "the braziers are lit and they have a map"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "concern",
+     "title": "Growing Concern",
+     "entry": {
+      "label": [
+       "Growing Concern"
+      ],
+      "starts": "As you rise to your feet, the ground rumbles"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Depending on your difficulty, add a chaos token for the remainder of the campaign: Easy –3, Standard –4, Hard –5, Expert –7.",
+       "by_difficulty": {
+        "Easy": [
+         {
+          "op": "chaos",
+          "token": "-3",
+          "delta": 1
+         }
+        ],
+        "Standard": [
+         {
+          "op": "chaos",
+          "token": "-4",
+          "delta": 1
+         }
+        ],
+        "Hard": [
+         {
+          "op": "chaos",
+          "token": "-5",
+          "delta": 1
+         }
+        ],
+        "Expert": [
+         {
+          "op": "chaos",
+          "token": "-7",
+          "delta": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "dawning",
+     "title": "Final Dawning",
+     "entry": {
+      "label": [
+       "Final Dawning"
+      ],
+      "starts": "Without Alejandro or Ichtaca to distract you"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "The investigator with Relic of Ages in their deck swaps it with Relic of Ages (Repossess the Past).",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Relic of Ages (Repossess the Past)",
+        "max": 1,
+        "preselect": {
+         "asset": "Relic of Ages"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "torch",
+     "title": "Torchlight",
+     "entry": {
+      "label": [
+       "Torchlight"
+      ],
+      "starts": "Though the light from your torches"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the braziers are lit*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the braziers are lit"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "abyss",
+     "title": "The Abyss",
+     "entry": {
+      "label": [
+       "The Abyss"
+      ],
+      "starts": "The odd material inside does not seem"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the braziers remain unlit*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the braziers remain unlit"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "signs",
+     "title": "Reading Signs",
+     "entry": {
+      "label": [
+       "Reading Signs"
+      ],
+      "starts": "As you traverse the caverns"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator with a map earns 2 additional experience.",
+       "pick_inv": {
+        "field": "xp",
+        "delta": 2,
+        "preselect": {
+         "has": "Map"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "done",
+     "title": "Interlude done",
+     "steps": [
+      {
+       "text": "Cross off all provisions and medicine the investigators have remaining in their supplies.",
+       "ops": [
+        {
+         "op": "supply",
+         "all": true,
+         "item": "Provisions",
+         "value": 0
+        },
+        {
+         "op": "supply",
+         "all": true,
+         "item": "Medicine",
+         "value": 0
+        }
+       ]
+      }
+     ],
+     "next": "aeons"
+    }
+   ]
+  },
+  {
+   "key": "aeons",
+   "match": "Shattered Aeons",
+   "title": "VIII: Shattered Aeons",
+   "decided_after": "darkness",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1"
+      ],
+      "starts": "The silver-blue flames"
+     },
+     "if": "the braziers are lit",
+     "why": "the braziers are lit"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "Since you possess no light"
+     },
+     "if": "the braziers remain unlit",
+     "why": "the braziers remain unlit"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 4"
+      ],
+      "starts": "The stone doorway is sealed shut"
+     },
+     "if": "the investigators found the missing relic",
+     "why": "you found the missing relic"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 5"
+      ],
+      "starts": "The stone doorway is already open"
+     },
+     "if": "the relic is missing",
+     "why": "the relic is missing"
+    }
+   ],
+   "setup": [
+    {
+     "if": "the braziers remain unlit",
+     "text": "*The braziers remain unlit*: each investigator begins this scenario with 2 fewer cards in their opening hand."
+    },
+    {
+     "if": {
+      "compare": [
+       "chaos:cultist",
+       ">",
+       "chaos:tablet"
+      ]
+     },
+     "text": "More [cultist] than [tablet] tokens in the chaos bag: also gather the *Dark Cult* encounter set."
+    },
+    {
+     "if": {
+      "compare": [
+       "chaos:tablet",
+       ">",
+       "chaos:cultist"
+      ]
+     },
+     "text": "More [tablet] than [cultist] tokens in the chaos bag: also gather the *Agents of Yig* encounter set."
+    },
+    {
+     "if": {
+      "compare": [
+       "chaos:tablet",
+       "==",
+       "chaos:cultist"
+      ]
+     },
+     "text": "Equal [cultist] and [tablet] tokens: also gather both the *Dark Cult* and *Agents of Yig* encounter sets."
+    },
+    {
+     "if": {
+      "count": [
+       "fury",
+       ">=",
+       10
+      ]
+     },
+     "text": "{counter:fury} tally marks under “Yig’s Fury”: for every 10, place the top card of the lead investigator’s deck in the victory display, facedown (Vengeance 1)."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators mended the tear in the fabric of time*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators mended the tear in the fabric of time"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator suffers 2 physical trauma and 2 mental trauma, as they never fully recover from the expedition into N’kai.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "physical",
+         "delta": 2
+        },
+        {
+         "op": "inv",
+         "all": true,
+         "field": "mental",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Each location attached to the Relic of Ages with Victory X is added to the victory display."
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 5 bonus experience, as they have mended the shattered timeline and saved the Earth from catastrophe.",
+       "xp": {
+        "bonus": 5
+       }
+      },
+      {
+       "text": "The investigators win the campaign! Do not read the Epilogue."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators saved the civilization of the Serpents*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators saved the civilization of the Serpents"
+        }
+       ]
+      },
+      {
+       "text": "The Earth is saved, and the investigators win the campaign… but they have reshaped the world and cannot be transferred to a different campaign. Do not read the Epilogue."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators saved the civilization of the Yithians*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators saved the civilization of the Yithians"
+        }
+       ]
+      },
+      {
+       "text": "The Earth is saved, and the investigators win the campaign… but they have reshaped the world and cannot be transferred to a different campaign. Do not read the Epilogue."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Also read if no resolution was reached."
+      },
+      {
+       "text": "In your Campaign Log, record that *the fabric of time is unwoven*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the fabric of time is unwoven"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator is driven *insane*.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "status",
+         "value": "insane"
+        }
+       ]
+      },
+      {
+       "text": "The investigators lose the campaign."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "title": "Resolution 5",
+     "entry": {
+      "label": [
+       "Resolution 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators turned back time*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators turned back time"
+        }
+       ]
+      },
+      {
+       "text": "Each location attached to the Relic of Ages with Victory X is added to the victory display."
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Proceed to the Epilogue."
+      }
+     ],
+     "next": "epilogue"
+    }
+   ]
+  },
+  {
+   "key": "epilogue",
+   "match": "Epilogue",
+   "title": "Epilogue",
+   "decided_after": "aeons",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Epilogue"
+      ],
+      "starts": "There is only one way to stop all of this"
+     },
+     "if": "the investigators turned back time",
+     "why": "the investigators turned back time"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "done",
+     "title": "Epilogue read",
+     "steps": [
+      {
+       "text": "Proceed to Scenario IX: Turn Back Time."
+      }
+     ],
+     "next": "tbt"
+    }
+   ]
+  },
+  {
+   "key": "tbt",
+   "match": "Turn Back Time",
+   "title": "IX: Turn Back Time",
+   "decided_after": "epilogue",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1"
+      ],
+      "starts": "You stand in front of the main temple"
+     },
+     "if": "the investigators were forced to wait for additional supplies",
+     "why": "you were forced to wait for additional supplies"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "You stand near the main temple"
+     },
+     "if": "the investigators cleared a path to the Eztli ruins",
+     "why": "you cleared a path to the Eztli ruins"
+    }
+   ],
+   "setup": [
+    {
+     "text": "In your Campaign Log, cross off all entries after the first three entries: they have been undone by your actions (do this on the Log page)."
+    },
+    {
+     "id": "elder-thing",
+     "text": "Add 1 [elder thing] token to the chaos bag, for the remainder of the campaign.",
+     "ops": [
+      {
+       "op": "chaos",
+       "token": "elder_thing",
+       "delta": 1
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the fabric of time is unwoven*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the fabric of time is unwoven"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator is driven *insane*.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "status",
+         "value": "insane"
+        }
+       ]
+      },
+      {
+       "text": "The investigators lose the campaign."
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators sealed the Relic of Ages forever*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators sealed the Relic of Ages forever"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "The investigators win the campaign!"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

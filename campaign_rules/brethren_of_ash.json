@@ -1,0 +1,165 @@
+{
+  "name": "Brethren of Ash",
+  "difficulties": {
+    "Easy": {"+1": 2, "0": 3, "-1": 3, "-2": 2, "skull": 2, "tablet": 1, "elder_thing": 1, "autofail": 1, "elder_sign": 1},
+    "Standard": {"+1": 1, "0": 2, "-1": 3, "-2": 2, "-3": 1, "-4": 1, "skull": 2, "tablet": 1, "elder_thing": 1, "autofail": 1, "elder_sign": 1},
+    "Hard": {"0": 3, "-1": 2, "-2": 2, "-3": 2, "-4": 1, "-5": 1, "skull": 2, "tablet": 1, "elder_thing": 1, "autofail": 1, "elder_sign": 1},
+    "Expert": {"0": 1, "-1": 2, "-2": 2, "-3": 2, "-4": 2, "-5": 1, "-6": 1, "-8": 1, "skull": 2, "tablet": 1, "elder_thing": 1, "autofail": 1, "elder_sign": 1}
+  },
+  "scenarios": [
+    {
+      "key": "spreading", "match": "Spreading Flames", "title": "I: Spreading Flames",
+      "outcomes": [
+        {"id": "r0", "title": "No resolution", "entry": {"label": ["If no resolution was reached"]},
+         "steps": [
+           {"text": "In your campaign log, record *Miskatonic University burned*.", "ops": [{"op": "note", "text": "Miskatonic University burned"}]},
+           {"text": "Each investigator suffers 1 mental trauma, as they are wracked with guilt for letting the university burn.", "ops": [{"op": "inv", "all": true, "field": "mental", "delta": 1}]},
+           {"text": "Each investigator earns experience equal to the victory X value of each card in the victory display. Each investigator earns 2 bonus experience, as they reflect on the events of the night.", "xp": {"bonus": 2}}
+         ],
+         "next": "smoke"},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]}, "completes": false,
+         "steps": [
+           {"text": "In your campaign log, record *the investigators defeated their masked pursuer*.", "ops": [{"op": "note", "text": "the investigators defeated their masked pursuer"}]},
+           {"text": "Choose an investigator to become the bearer of the Dr. Henry Armitage story asset. (Add that card to that investigator’s deck, ignoring deckbuilding restrictions. It does not count toward that investigator’s deck size.)", "pick_inv": {"field": "assets", "append": "Dr. Henry Armitage (story asset)", "max": 1}},
+           {"text": "Each investigator earns experience equal to the victory X value of each card in the victory display. Each investigator earns 3 bonus experience, as they reflect on the events of the night.", "xp": {"bonus": 3}},
+           {"text": "The investigators must decide (choose one): *Stay and fight the fire!* Proceed to Resolution 2. *“There’s no time. We have to go.”* Skip to Resolution 3."}
+         ]},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your campaign log, record *the investigators saved Miskatonic University*.", "ops": [{"op": "note", "text": "the investigators saved Miskatonic University"}]},
+           {"text": "Each investigator earns 1 bonus experience and suffers 1 physical trauma from the burns they sustained while fighting the fires.",
+            "ops": [{"op": "inv", "all": true, "field": "xp", "delta": 1}, {"op": "inv", "all": true, "field": "physical", "delta": 1}]}
+         ],
+         "next": "smoke"},
+        {"id": "r3", "title": "Resolution 3", "entry": {"label": ["Resolution 3"]},
+         "steps": [
+           {"text": "In your campaign log, record *Miskatonic University burned*.", "ops": [{"op": "note", "text": "Miskatonic University burned"}]},
+           {"text": "Each investigator suffers 1 mental trauma, as they are wracked with guilt for letting the university burn.", "ops": [{"op": "inv", "all": true, "field": "mental", "delta": 1}]}
+         ],
+         "next": "smoke"}
+      ]
+    },
+    {
+      "key": "smoke", "match": "II: Smoke and Mirrors", "title": "II: Smoke and Mirrors",
+      "setup": [
+        {"id": "cultists", "text": "Add 2 [cultist] tokens to the chaos bag for the remainder of the campaign.", "ops": [{"op": "chaos", "token": "cultist", "delta": 2}]},
+        {"if": "Miskatonic University burned", "text": "*Miskatonic University burned*: put Miskatonic University (In Flames) into play and remove the other copy from the game. Each investigator begins play there."},
+        {"if": "the investigators saved Miskatonic University", "text": "*The investigators saved Miskatonic University*: put Miskatonic University (Quiet Campus) into play and remove the other copy from the game. Place 1 doom on the agenda. Each investigator begins play there."},
+        {"if": "the investigators defeated their masked pursuer", "text": "The bearer of the Dr. Henry Armitage story asset searches their deck for him and puts him into play under their control. He does not take up an ally slot during this scenario."}
+      ],
+      "outcomes": [
+        {"id": "r0", "title": "No resolution", "entry": {"label": ["If no resolution was reached"]},
+         "steps": [
+           {"text": "Reveal the enemy from the *People of Arkham* encounter set that was set aside at the beginning of the game. This is the true identity of the Servant of Flame enemy, a harbinger of Elokoss. In your campaign log, record *[character name] is the harbinger of Elokoss*.", "ask": "Who is the harbinger?",
+            "choose": [
+              {"label": "*David Renfield* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "David Renfield is the harbinger of Elokoss"}]},
+              {"label": "*Cornelia Akely* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Cornelia Akely is the harbinger of Elokoss"}]},
+              {"label": "*Naomi O’Bannion* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Naomi O’Bannion is the harbinger of Elokoss"}]},
+              {"label": "*Sgt. Earl Monroe* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Sgt. Earl Monroe is the harbinger of Elokoss"}]},
+              {"label": "*Abigail Foreman* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Abigail Foreman is the harbinger of Elokoss"}]},
+              {"label": "*Margaret Liu* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Margaret Liu is the harbinger of Elokoss"}]}
+            ]},
+           {"text": "Gather each *Elite* enemy in play and/or beneath a location when the scenario ended and shuffle them together facedown along with the harbinger of Elokoss, then draw one of them at random.", "ask": "Which enemy did you draw?",
+            "choose": [
+              {"label": "The harbinger of Elokoss: record *the investigators discovered the cult’s whereabouts*", "ops": [{"op": "note", "text": "the investigators discovered the cult’s whereabouts"}]},
+              {"label": "Any other enemy: record *the investigators failed in their search*", "ops": [{"op": "note", "text": "the investigators failed in their search"}]}
+            ]},
+           {"text": "If the Servant of Flame enemy is in the victory display, record *the investigators killed the Servant of Flame* in your campaign log.", "ask": "Is the Servant of Flame in the victory display?",
+            "ops": [{"op": "note", "text": "the investigators killed the Servant of Flame"}]},
+           {"text": "Each investigator earns experience equal to the victory X value of each card in the victory display, along with 1 bonus experience for each enemy beneath the act when the scenario ended.", "xp": {"bonus": 0, "per": "Enemies beneath the act"}},
+           {"text": "If the Servant of Flame enemy was beneath the act when the scenario ended, skip to Resolution 2. Otherwise, proceed to Scenario III: Queen of Ash."}
+         ],
+         "next": "queen"},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your campaign log, record *the investigators discovered the cult’s whereabouts*.", "ops": [{"op": "note", "text": "the investigators discovered the cult’s whereabouts"}]},
+           {"text": "Reveal the enemy from the *People of Arkham* encounter set that was set aside at the beginning of the game. This is the harbinger of Elokoss. In your campaign log, record *[character name] is the harbinger of Elokoss*.", "ask": "Who is the harbinger?",
+            "choose": [
+              {"label": "*David Renfield* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "David Renfield is the harbinger of Elokoss"}]},
+              {"label": "*Cornelia Akely* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Cornelia Akely is the harbinger of Elokoss"}]},
+              {"label": "*Naomi O’Bannion* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Naomi O’Bannion is the harbinger of Elokoss"}]},
+              {"label": "*Sgt. Earl Monroe* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Sgt. Earl Monroe is the harbinger of Elokoss"}]},
+              {"label": "*Abigail Foreman* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Abigail Foreman is the harbinger of Elokoss"}]},
+              {"label": "*Margaret Liu* is the harbinger of Elokoss", "ops": [{"op": "note", "text": "Margaret Liu is the harbinger of Elokoss"}]}
+            ]},
+           {"text": "If the Servant of Flame enemy is in the victory display, record *the investigators killed the Servant of Flame*.", "ask": "Is the Servant of Flame in the victory display?",
+            "ops": [{"op": "note", "text": "the investigators killed the Servant of Flame"}]},
+           {"text": "If there are 6 *Elite* enemies under the act, record *the investigators scoured Arkham for answers*.", "ask": "Are there 6 Elite enemies under the act?",
+            "ops": [{"op": "note", "text": "the investigators scoured Arkham for answers"}]},
+           {"text": "If there are 6 *Elite* enemies in the victory display, record *the investigators stirred up trouble*.", "ask": "Are there 6 Elite enemies in the victory display?",
+            "ops": [{"op": "note", "text": "the investigators stirred up trouble"}]},
+           {"text": "Each investigator earns experience equal to the victory X value of each card in the victory display, along with 1 bonus experience for each enemy beneath the act when the scenario ended.", "xp": {"bonus": 0, "per": "Enemies beneath the act"}},
+           {"text": "If the Servant of Flame enemy was beneath the act when the scenario ended, proceed to Resolution 2. Otherwise, proceed to Scenario III: Queen of Ash."}
+         ],
+         "next": "queen"},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]}, "completes": false,
+         "steps": [
+           {"text": "In your campaign log, record *the Servant of Flame escaped*.", "ops": [{"op": "note", "text": "the Servant of Flame escaped"}]},
+           {"text": "Each investigator earns 1 bonus experience.", "ops": [{"op": "inv", "all": true, "field": "xp", "delta": 1}]}
+         ],
+         "next": "queen"}
+      ]
+    },
+    {
+      "key": "queen", "match": "III: Queen of Ash", "title": "III: Queen of Ash",
+      "decided_after": "smoke",
+      "play": [
+        {"entry": {"label": ["Intro 2"], "starts": "The thought of your friend being sacrificed chills you to your core. Rather"}, "if": "the investigators discovered the cult’s whereabouts", "why": "the investigators discovered the cult’s whereabouts"},
+        {"entry": {"label": ["Intro 3"], "starts": "The thought of your friend being sacrificed chills you to your core. Together"}, "if": {"not": "the investigators discovered the cult’s whereabouts"}, "why": "the investigators did not discover the cult’s whereabouts"}
+      ],
+      "setup": [
+        {"id": "tokens", "text_by_difficulty": {"Easy": "Easy difficulty: add an [elder thing] token to the chaos bag for the remainder of the campaign.", "Standard": "Standard difficulty: add an [elder thing] and a [tablet] token to the chaos bag for the remainder of the campaign.", "Hard": "Hard difficulty: add an [elder thing], [tablet] and a [skull] token to the chaos bag for the remainder of the campaign.", "Expert": "Expert difficulty: add an [elder thing], [tablet], [cultist] and a [skull] token to the chaos bag for the remainder of the campaign."},
+         "text": "Based on your difficulty: Easy, add an [elder thing] token; Standard, an [elder thing] and a [tablet]; Hard, an [elder thing], [tablet] and [skull]; Expert, an [elder thing], [tablet], [cultist] and [skull] — for the remainder of the campaign.",
+         "by_difficulty": {
+           "Easy": [{"op": "chaos", "token": "elder_thing", "delta": 1}],
+           "Standard": [{"op": "chaos", "token": "elder_thing", "delta": 1}, {"op": "chaos", "token": "tablet", "delta": 1}],
+           "Hard": [{"op": "chaos", "token": "elder_thing", "delta": 1}, {"op": "chaos", "token": "tablet", "delta": 1}, {"op": "chaos", "token": "skull", "delta": 1}],
+           "Expert": [{"op": "chaos", "token": "elder_thing", "delta": 1}, {"op": "chaos", "token": "tablet", "delta": 1}, {"op": "chaos", "token": "cultist", "delta": 1}, {"op": "chaos", "token": "skull", "delta": 1}]}},
+        {"if": {"not": "the investigators discovered the cult’s whereabouts"}, "text": "You read Intro 3: during setup, place 1 doom on the agenda."},
+        {"if": "the investigators scoured Arkham for answers", "text": "*The investigators scoured Arkham for answers*: each investigator begins the game with 1 clue (from the token pool)."},
+        {"if": "the investigators stirred up trouble", "text": "*The investigators stirred up trouble*: find each *Cultist* enemy in the Ashen Pilgrims and Cultists encounter sets, shuffle them together and put 1 enemy per investigator from that set into play, each at a different Sewer Tunnels location."},
+        {"if": "the investigators killed the Servant of Flame", "text": "*The investigators killed the Servant of Flame*: remove the Servant of Flame enemy from the game."},
+        {"if": {"not": "the investigators killed the Servant of Flame"}, "text": "The Servant of Flame was not killed: set it aside, out of play."}
+      ],
+      "outcomes": [
+        {"id": "r0", "title": "No resolution", "entry": {"label": ["If no resolution was reached"]},
+         "steps": [
+           {"text": "In your campaign log, record *Elokoss was reborn*.", "ops": [{"op": "note", "text": "Elokoss was reborn"}]},
+           {"text": "Each investigator is killed.", "ops": [{"op": "inv", "all": true, "field": "status", "value": "killed"}]},
+           {"text": "The investigators lose the campaign."}
+         ]},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your campaign log, record *the investigators defeated Elokoss and the Brethren of Ash*.", "ops": [{"op": "note", "text": "the investigators defeated Elokoss and the Brethren of Ash"}]},
+           {"text": "Each investigator earns experience equal to the victory X value of each card in the victory display. Each investigator earns 5 bonus experience for defeating Elokoss and for saving their friend.", "xp": {"bonus": 5}},
+           {"text": "The investigators have earned the Collector campaign reward card. Add both copies of this card to the player card pool."},
+           {"text": "Each investigator suffers 2 mental trauma and 2 physical trauma from their horrific experiences.",
+            "ops": [{"op": "inv", "all": true, "field": "mental", "delta": 2}, {"op": "inv", "all": true, "field": "physical", "delta": 2}]},
+           {"text": "The investigators win the campaign!"}
+         ]},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your campaign log, record *the investigators stopped Elokoss’s glorious rebirth*.", "ops": [{"op": "note", "text": "the investigators stopped Elokoss’s glorious rebirth"}]},
+           {"text": "Each investigator earns experience equal to the victory X value of each card in the victory display. Each investigator earns 5 bonus experience for stopping a blasphemous ritual.", "xp": {"bonus": 5}},
+           {"text": "The investigators have earned the Collector campaign reward card. Add both copies of this card to the player card pool."},
+           {"text": "Each investigator suffers 2 mental trauma and 2 physical trauma from the events of the evening.",
+            "ops": [{"op": "inv", "all": true, "field": "mental", "delta": 2}, {"op": "inv", "all": true, "field": "physical", "delta": 2}]},
+           {"text": "The investigators win the campaign!"}
+         ]},
+        {"id": "r3", "title": "Resolution 3", "entry": {"label": ["Resolution 3"]},
+         "steps": [
+           {"text": "In your campaign log, record *the investigators flooded the Brethren of Ash’s summoning ritual*.", "ops": [{"op": "note", "text": "the investigators flooded the Brethren of Ash’s summoning ritual"}]},
+           {"text": "Each investigator who did not resign is killed.", "pick_inv": {"field": "status", "value": "killed"}},
+           {"text": "Each investigator who did resign earns experience equal to the victory X value of each card in the victory display. Each investigator earns 3 bonus experience for escaping the deluge.", "xp": {"bonus": 3}},
+           {"text": "The investigators have earned the Collector campaign reward card. Add both copies of this card to the player card pool."},
+           {"text": "Each surviving investigator suffers 3 mental trauma, as they are wracked with guilt for leaving their friends behind.", "ops": [{"op": "inv", "all": true, "field": "mental", "delta": 3}]},
+           {"text": "The investigators win the campaign, but it is only a matter of time until the followers of Elokoss rise again…"}
+         ]}
+      ]
+    },
+    {
+      "key": "queen-codex", "match": "Codex: Queen of Ash", "title": "Codex: Queen of Ash", "hidden": true,
+      "decided_after": "smoke"
+    }
+  ]
+}

@@ -1,0 +1,3397 @@
+{
+ "name": "The Path to Carcosa",
+ "difficulties": {
+  "Easy": {
+   "+1": 2,
+   "0": 3,
+   "-1": 3,
+   "-2": 2,
+   "skull": 3,
+   "autofail": 1,
+   "elder_sign": 1
+  },
+  "Standard": {
+   "+1": 1,
+   "0": 2,
+   "-1": 3,
+   "-2": 2,
+   "-3": 1,
+   "-4": 1,
+   "skull": 3,
+   "autofail": 1,
+   "elder_sign": 1
+  },
+  "Hard": {
+   "0": 3,
+   "-1": 2,
+   "-2": 2,
+   "-3": 2,
+   "-4": 1,
+   "-5": 1,
+   "skull": 3,
+   "autofail": 1,
+   "elder_sign": 1
+  },
+  "Expert": {
+   "0": 1,
+   "-1": 2,
+   "-2": 2,
+   "-3": 2,
+   "-4": 2,
+   "-5": 1,
+   "-6": 1,
+   "-8": 1,
+   "skull": 3,
+   "autofail": 1,
+   "elder_sign": 1
+  }
+ },
+ "lists": [
+  {
+   "key": "interviewed",
+   "name": "VIPs Interviewed",
+   "options": [
+    "Constance Dumaine",
+    "Jordan Perry",
+    "Ishimaru Haruko",
+    "Sebastien Moreau",
+    "Ashleigh Clarke"
+   ]
+  },
+  {
+   "key": "slain",
+   "name": "VIPs Slain",
+   "options": [
+    "Constance Dumaine",
+    "Jordan Perry",
+    "Ishimaru Haruko",
+    "Sebastien Moreau",
+    "Ashleigh Clarke"
+   ]
+  }
+ ],
+ "counters": [
+  {
+   "key": "stranger",
+   "name": "Chasing the Stranger"
+  },
+  {
+   "key": "doubt",
+   "name": "Doubt"
+  },
+  {
+   "key": "conviction",
+   "name": "Conviction"
+  }
+ ],
+ "scenarios": [
+  {
+   "key": "prologue",
+   "match": "Prologue",
+   "title": "Prologue",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Lola’s Prologue"
+      ],
+      "starts": "Act I came and went without a hitch"
+     },
+     "if": {
+      "investigator": "Lola Hayes"
+     },
+     "why": "Lola Hayes is one of your investigators (only she reads it, out loud)"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "done",
+     "title": "Prologue read",
+     "steps": [
+      {
+       "text": "Proceed to Scenario I: Curtain Call."
+      }
+     ],
+     "next": "curtain"
+    }
+   ]
+  },
+  {
+   "key": "curtain",
+   "match": "Curtain Call",
+   "title": "I: Curtain Call",
+   "setup": [
+    {
+     "if": {
+      "investigator": "Lola Hayes"
+     },
+     "text": "Lola Hayes begins play at Backstage instead of the Theatre."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the Stranger is on to you*. Add The Man in the Pallid Mask weakness to the lead investigator’s deck (does not count towards deck size). Any time its bearer leaves the campaign, choose a new investigator to become the bearer.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Stranger is on to you"
+        }
+       ]
+      },
+      {
+       "text": "Choose the lead investigator: they become the bearer of The Man in the Pallid Mask weakness.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "The Man in the Pallid Mask (weakness)",
+        "max": 1
+       }
+      },
+      {
+       "text": "In your Campaign Log, under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this scenario.",
+       "counter_add": "stranger"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      }
+     ],
+     "next": "last_king"
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Did you really think the police would help you?"
+      },
+      {
+       "text": "In your Campaign Log, record that *you tried to warn the police*. Mark one *Conviction* in your Campaign Log.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you tried to warn the police"
+        },
+        {
+         "op": "counter",
+         "key": "conviction",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "If you “stole from the box office,” record in your Campaign Log that *the police are suspicious of you*.",
+       "ask": "Did you steal from the box office?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the police are suspicious of you"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record that *the Stranger is on to you*. Add The Man in the Pallid Mask weakness to the lead investigator’s deck (does not count towards deck size). Any time its bearer leaves the campaign, choose a new investigator to become the bearer.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Stranger is on to you"
+        }
+       ]
+      },
+      {
+       "text": "Choose the lead investigator: they become the bearer of The Man in the Pallid Mask weakness.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "The Man in the Pallid Mask (weakness)",
+        "max": 1
+       }
+      },
+      {
+       "text": "In your Campaign Log, under “Chasing the Stranger,” place two tally marks.",
+       "ops": [
+        {
+         "op": "counter",
+         "key": "stranger",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      }
+     ],
+     "next": "last_king"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Do you think it was wise not to warn anyone?"
+      },
+      {
+       "text": "In your Campaign Log, record that *you chose not to go to the police*. Mark one *Doubt* in your Campaign Log.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you chose not to go to the police"
+        },
+        {
+         "op": "counter",
+         "key": "doubt",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record that *the Stranger is on to you*. Add The Man in the Pallid Mask weakness to the lead investigator’s deck (does not count towards deck size). Any time its bearer leaves the campaign, choose a new investigator to become the bearer.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Stranger is on to you"
+        }
+       ]
+      },
+      {
+       "text": "Choose the lead investigator: they become the bearer of The Man in the Pallid Mask weakness.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "The Man in the Pallid Mask (weakness)",
+        "max": 1
+       }
+      },
+      {
+       "text": "In your Campaign Log, under “Chasing the Stranger,” place two tally marks.",
+       "ops": [
+        {
+         "op": "counter",
+         "key": "stranger",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      }
+     ],
+     "next": "last_king"
+    }
+   ]
+  },
+  {
+   "key": "last_king",
+   "match": "The Last King",
+   "title": "II: The Last King",
+   "outcomes": [
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Also read if no resolution was reached and at least one investigator resigned. (If each investigator was defeated, read Resolution 2.)"
+      },
+      {
+       "text": "In your Campaign Log, under “VIPs Interviewed,” record the name of each character you “interviewed.”",
+       "pick": "interviewed"
+      },
+      {
+       "text": "In your Campaign Log, under “VIPs Slain,” record the name of each unique *Possessed* enemy in the victory display.",
+       "pick": "slain"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "For every 2 clues that were on the act deck when the game ended, choose an investigator to earn 1 additional experience (divided as evenly among the investigators as possible). Tick each investigator who earns 1:",
+       "pick_inv": {
+        "field": "xp",
+        "delta": 1
+       }
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      },
+      {
+       "text": "Proceed to Interlude I: Reality’s Shadow."
+      }
+     ],
+     "next": "shadow"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, under “VIPs Interviewed,” record the name of each character you “interviewed.”",
+       "pick": "interviewed"
+      },
+      {
+       "text": "In your Campaign Log, under “VIPs Slain,” record the name of each unique *Possessed* enemy in the victory display.",
+       "pick": "slain"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "For every 2 clues that were on the act deck when the game ended, choose an investigator to earn 1 additional experience (divided as evenly among the investigators as possible). Tick each investigator who earns 1:",
+       "pick_inv": {
+        "field": "xp",
+        "delta": 1
+       }
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 1 [cultist] token and 1 [tablet] token and 1 [elder thing] token to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 1
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      },
+      {
+       "text": "Skip Interlude I: Reality’s Shadow, and proceed directly to Scenario III: Echoes of the Past."
+      }
+     ],
+     "next": "echoes"
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, under “VIPs Interviewed,” record the name of each character you “interviewed.” Then, cross off each of those names, since you forgot everything that happened that night. (Nothing to record.)"
+      },
+      {
+       "text": "In your Campaign Log, under “VIPs Slain,” record the name of each unique *Possessed* enemy in the victory display.",
+       "pick": "slain"
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "For every 2 clues that were on the act deck when the game ended, choose an investigator to earn 1 additional experience (divided as evenly among the investigators as possible). Tick each investigator who earns 1:",
+       "pick_inv": {
+        "field": "xp",
+        "delta": 1
+       }
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 1 [cultist] token and 1 [tablet] token and 1 [elder thing] token to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 1
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      },
+      {
+       "text": "Skip Interlude I: Reality’s Shadow, and proceed directly to Scenario III: Echoes of the Past."
+      }
+     ],
+     "next": "echoes"
+    }
+   ]
+  },
+  {
+   "key": "shadow",
+   "match": "Reality’s Shadow",
+   "title": "Interlude I: Reality’s Shadow",
+   "outcomes": [
+    {
+     "id": "rs1",
+     "title": "Reality’s Shadow 1",
+     "entry": {
+      "label": [
+       "Reality’s Shadow 1"
+      ],
+      "starts": "The change in the atmosphere has you curious"
+     },
+     "steps": [
+      {
+       "text": "Why would you go back inside?"
+      },
+      {
+       "text": "In your Campaign Log, record that *you intruded on a secret meeting*. Mark one *Doubt* in your Campaign Log.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you intruded on a secret meeting"
+        },
+        {
+         "op": "counter",
+         "key": "doubt",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [elder thing] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "next": "echoes"
+    },
+    {
+     "id": "rs2",
+     "title": "Reality’s Shadow 2",
+     "entry": {
+      "label": [
+       "Reality’s Shadow 2"
+      ],
+      "starts": "You can’t trust your senses"
+     },
+     "steps": [
+      {
+       "text": "That door isn’t going to stop them."
+      },
+      {
+       "text": "In your Campaign Log, record that *you fled the dinner party*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you fled the dinner party"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [tablet] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "next": "echoes"
+    },
+    {
+     "id": "rs3",
+     "title": "Reality’s Shadow 3",
+     "entry": {
+      "label": [
+       "Reality’s Shadow 3"
+      ],
+      "starts": "You dare not risk stepping back"
+     },
+     "steps": [
+      {
+       "text": "You did what had to be done… Right?"
+      },
+      {
+       "text": "In your Campaign Log, record that *you slayed the monsters at the dinner party*. Mark one *Conviction* in your Campaign Log.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you slayed the monsters at the dinner party"
+        },
+        {
+         "op": "counter",
+         "key": "conviction",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, under “VIPs Slain,” record the names of all five “VIPs,” if not already recorded there: Constance Dumaine, Jordan Perry, Ishimaru Haruko, Sebastien Moreau, and Ashleigh Clarke.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Constance Dumaine"
+        },
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Jordan Perry"
+        },
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Ishimaru Haruko"
+        },
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Sebastien Moreau"
+        },
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Ashleigh Clarke"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [cultist] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "next": "echoes"
+    }
+   ]
+  },
+  {
+   "key": "echoes",
+   "match": "Echoes of the Past",
+   "title": "III: Echoes of the Past",
+   "decided_after": "last_king",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Sebastien’s Information"
+      ],
+      "starts": "You recall what Sebastien told you"
+     },
+     "if": {
+      "listed": [
+       "interviewed",
+       "Sebastien Moreau"
+      ]
+     },
+     "why": "Sebastien Moreau is listed under VIPs Interviewed"
+    }
+   ],
+   "setup": [
+    {
+     "if": "you fled the dinner party",
+     "text": "*You fled the dinner party*: you arrive at the Historical Society with time to spare; each investigator can take 1 additional action during their first turn of this game."
+    },
+    {
+     "if": {
+      "listed": [
+       "interviewed",
+       "Sebastien Moreau"
+      ]
+     },
+     "text": "Sebastien’s Information: after you put Entry Hall into play during setup, place 1 clue per investigator on it."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you took the onyx clasp*. Mark one *Conviction* in your Campaign Log. For the remainder of the campaign, one investigator must include the Clasp of Black Onyx weakness in their deck (does not count toward deck size).",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you took the onyx clasp"
+        },
+        {
+         "op": "counter",
+         "key": "conviction",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Choose the investigator who takes the Clasp of Black Onyx:",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Clasp of Black Onyx (weakness)",
+        "max": 1
+       }
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "If Sebastien Moreau *(Savage Hysteria)* is in the victory display, record his name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Sebastien Moreau in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Sebastien Moreau"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Sebastien Moreau"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [cultist] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "oath"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you left the onyx clasp behind*. Mark one *Doubt* in your Campaign Log.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you left the onyx clasp behind"
+        },
+        {
+         "op": "counter",
+         "key": "doubt",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "If Sebastien Moreau *(Savage Hysteria)* is in the victory display, record his name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Sebastien Moreau in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Sebastien Moreau"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Sebastien Moreau"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [elder thing] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "oath"
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you destroyed the oathspeaker*. Any one investigator may choose to add The Tattered Cloak to their deck. This card does not count toward that investigator’s deck size.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you destroyed the oathspeaker"
+        }
+       ]
+      },
+      {
+       "text": "Who takes The Tattered Cloak?",
+       "pick_inv": {
+        "field": "assets",
+        "append": "The Tattered Cloak",
+        "max": 1
+       }
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "If Sebastien Moreau *(Savage Hysteria)* is in the victory display, record his name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Sebastien Moreau in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Sebastien Moreau"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Sebastien Moreau"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [tablet] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "oath"
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Also read if no resolution was reached (each investigator resigned or was defeated)."
+      },
+      {
+       "text": "In your Campaign Log, record that *the followers of the sign have found the way forward*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the followers of the sign have found the way forward"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 bonus experience as they gain insight into the machinations of The King in Yellow.",
+       "xp": {
+        "bonus": 1
+       }
+      },
+      {
+       "text": "If Sebastien Moreau *(Savage Hysteria)* is in the victory display, record his name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Sebastien Moreau in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Sebastien Moreau"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Sebastien Moreau"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 1 [cultist] token and 1 [tablet] token and 1 [elder thing] token to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 1
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "oath"
+    }
+   ]
+  },
+  {
+   "key": "oath",
+   "match": "The Unspeakable Oath",
+   "title": "IV: The Unspeakable Oath",
+   "decided_after": "echoes",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1"
+      ],
+      "starts": "The words echo in your thoughts"
+     },
+     "if": "the followers of the sign have found the way forward",
+     "why": "the followers of the sign have found the way forward"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "Over the course of the next few days"
+     },
+     "if": {
+      "not": "the followers of the sign have found the way forward"
+     },
+     "why": "the followers of the sign have not found the way forward"
+    },
+    {
+     "entry": {
+      "label": [
+       "Constance’s Information"
+      ],
+      "starts": "You recall what Constance had told you"
+     },
+     "if": {
+      "listed": [
+       "interviewed",
+       "Constance Dumaine"
+      ]
+     },
+     "why": "Constance Dumaine is listed under VIPs Interviewed"
+    }
+   ],
+   "cards": [
+    {
+     "name": "\"The Really Bad Ones\" (v. I)",
+     "if": "you took the onyx clasp",
+     "why": "you took the onyx clasp"
+    },
+    {
+     "name": "\"The Really Bad Ones\" (v. II)",
+     "if": {
+      "not": "you took the onyx clasp"
+     },
+     "why": "you did not take the onyx clasp"
+    }
+   ],
+   "setup": [
+    {
+     "id": "difficulty-token",
+     "text": "Based on your difficulty level, add the following chaos token to the chaos bag for the remainder of the campaign: Easy –2, Standard –3, Hard –4, Expert –5.",
+     "text_by_difficulty": {
+      "Easy": "Easy difficulty: add a –2 chaos token to the chaos bag for the remainder of the campaign.",
+      "Standard": "Standard difficulty: add a –3 chaos token to the chaos bag for the remainder of the campaign.",
+      "Hard": "Hard difficulty: add a –4 chaos token to the chaos bag for the remainder of the campaign.",
+      "Expert": "Expert difficulty: add a –5 chaos token to the chaos bag for the remainder of the campaign."
+     },
+     "by_difficulty": {
+      "Easy": [
+       {
+        "op": "chaos",
+        "token": "-2",
+        "delta": 1
+       }
+      ],
+      "Standard": [
+       {
+        "op": "chaos",
+        "token": "-3",
+        "delta": 1
+       }
+      ],
+      "Hard": [
+       {
+        "op": "chaos",
+        "token": "-4",
+        "delta": 1
+       }
+      ],
+      "Expert": [
+       {
+        "op": "chaos",
+        "token": "-5",
+        "delta": 1
+       }
+      ]
+     }
+    },
+    {
+     "if": "you took the onyx clasp",
+     "text": "*You took the onyx clasp*: use Act 2 — “The Really Bad Ones” (v. I)."
+    },
+    {
+     "if": {
+      "not": "you took the onyx clasp"
+     },
+     "text": "Use Act 2 — “The Really Bad Ones” (v. II)."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "defeat",
+     "title": "Investigator Defeat",
+     "entry": {
+      "label": [
+       "Investigator Defeat"
+      ]
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator who was defeated is driven *insane*. If there are not enough investigators to continue the campaign, the campaign is over and the players lose.",
+       "pick_inv": {
+        "field": "status",
+        "value": "insane"
+       }
+      },
+      {
+       "text": "If another resolution was reached, the remaining investigators proceed to that resolution. If no resolution was reached (each investigator was defeated): go to Resolution 1."
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the King claimed its victims*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the King claimed its victims"
+        }
+       ]
+      },
+      {
+       "text": "If there are not enough investigators to continue the campaign, the campaign is over and the players lose. Otherwise, each player whose investigator has been driven insane chooses a new investigator."
+      },
+      {
+       "text": "Check Campaign Log. *If you took the onyx clasp,* choose a new investigator to take the clasp. That investigator must include the Clasp of Black Onyx weakness in their deck.",
+       "if": "you took the onyx clasp",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Clasp of Black Onyx (weakness)",
+        "max": 1
+       }
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "If Constance Dumaine *(A Little Too Sociable)* is in the victory display, record her name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Constance Dumaine in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Constance Dumaine"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Constance Dumaine"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [cultist] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      },
+      {
+       "text": "Skip Interlude II: Lost Soul and proceed directly to Scenario V: A Phantom of Truth."
+      }
+     ],
+     "next": "phantom"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators were attacked as they escaped the Asylum*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators were attacked as they escaped the Asylum"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator suffers 1 physical trauma as they are assaulted by the Asylum’s guards.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "physical",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "If Constance Dumaine *(A Little Too Sociable)* is in the victory display, record her name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Constance Dumaine in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Constance Dumaine"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Constance Dumaine"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [tablet] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "lost_soul"
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators escaped the Asylum*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators escaped the Asylum"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "If Constance Dumaine *(A Little Too Sociable)* is in the victory display, record her name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Constance Dumaine in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Constance Dumaine"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Constance Dumaine"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [elder thing] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "lost_soul"
+    }
+   ]
+  },
+  {
+   "key": "lost_soul",
+   "match": "Lost Soul",
+   "title": "Interlude II: Lost Soul",
+   "outcomes": [
+    {
+     "id": "survived",
+     "title": "Daniel Survived",
+     "entry": {
+      "label": [
+       "Daniel Survived"
+      ]
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Read this if an investigator resigned with the asset version of Daniel Chesterfield under their control."
+      },
+      {
+       "text": "Each investigator earns 2 additional experience as they gain insight into the machinations of the Tattered King.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "The investigators must decide (choose one): Ignore the Warning or Heed the Warning."
+      }
+     ]
+    },
+    {
+     "id": "ignore",
+     "title": "Ignore the Warning",
+     "entry": {
+      "label": [
+       "Ignore the Warning"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you ignored Daniel’s warning*. Mark two *Doubt* in your Campaign Log.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you ignored Daniel’s warning"
+        },
+        {
+         "op": "counter",
+         "key": "doubt",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "next": "phantom"
+    },
+    {
+     "id": "heed",
+     "title": "Heed the Warning",
+     "entry": {
+      "label": [
+       "Heed the Warning"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you heeded Daniel’s warning*. Mark two *Conviction* in your Campaign Log.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you heeded Daniel’s warning"
+        },
+        {
+         "op": "counter",
+         "key": "conviction",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 additional experience as they gain insight into the machinations of the Tattered King.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "For the remainder of the campaign, any time an investigator speaks the name of HASTUR aloud during a scenario (or during its setup), that investigator must immediately take 1 horror."
+      }
+     ],
+     "next": "phantom"
+    }
+   ]
+  },
+  {
+   "key": "phantom",
+   "match": "A Phantom of Truth",
+   "title": "V: A Phantom of Truth",
+   "decided_after": "oath",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1"
+      ],
+      "starts": "Several months have passed since"
+     },
+     "if": "the King claimed its victims",
+     "why": "the King claimed its victims"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "It has been several weeks since the events in the asylum"
+     },
+     "if": {
+      "not": "the King claimed its victims"
+     },
+     "why": "the King did not claim its victims"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dream 3"
+      ],
+      "starts": "“Ah, if it isn’t our esteemed guest,”"
+     },
+     "if": {
+      "all": [
+       {
+        "not": "the King claimed its victims"
+       },
+       "you intruded on a secret meeting"
+      ]
+     },
+     "why": "you intruded on a secret meeting"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dream 4"
+      ],
+      "starts": "Smoke and embers float upwards"
+     },
+     "if": {
+      "all": [
+       {
+        "not": "the King claimed its victims"
+       },
+       {
+        "not": "you intruded on a secret meeting"
+       },
+       "you slayed the monsters at the dinner party"
+      ]
+     },
+     "why": "you slayed the monsters at the dinner party"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dream 5"
+      ],
+      "starts": "You peer in the mirror, and your reflection gives you a curious"
+     },
+     "if": {
+      "any": []
+     },
+     "why": "no dream leads here"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dream 6"
+      ],
+      "starts": "The lights of the theatre dim"
+     },
+     "if": {
+      "not": "the King claimed its victims"
+     },
+     "why": "the King did not claim its victims"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dream 7"
+      ],
+      "starts": "You find yourself inside the Arkham Police Department"
+     },
+     "if": {
+      "all": [
+       {
+        "not": "the King claimed its victims"
+       },
+       "the police are suspicious of you"
+      ]
+     },
+     "why": "the police are suspicious of you"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dream 9"
+      ],
+      "starts": "You chase the Stranger through dark, chilly passageways"
+     },
+     "if": {
+      "count": [
+       "stranger",
+       "<=",
+       3
+      ]
+     },
+     "why": "3 or fewer tally marks under Chasing the Stranger"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dream 10"
+      ],
+      "starts": "You chase the Stranger up a steep staircase"
+     },
+     "if": {
+      "count": [
+       "stranger",
+       ">=",
+       4
+      ]
+     },
+     "why": "4 or more tally marks under Chasing the Stranger"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dream 11"
+      ],
+      "starts": "You avoid looking at the stained glass"
+     },
+     "if": {
+      "count": [
+       "stranger",
+       ">=",
+       4
+      ]
+     },
+     "why": "after Dream 10, choose Dream 11 or 12"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dream 12"
+      ],
+      "starts": "You peer up at the stained glass, curious"
+     },
+     "if": {
+      "count": [
+       "stranger",
+       ">=",
+       4
+      ]
+     },
+     "why": "after Dream 10, choose Dream 11 or 12"
+    },
+    {
+     "entry": {
+      "label": [
+       "Jordan’s Information"
+      ],
+      "starts": "According to Mr. Jordan Perry"
+     },
+     "if": {
+      "listed": [
+       "interviewed",
+       "Jordan Perry"
+      ]
+     },
+     "why": "Jordan Perry is listed under VIPs Interviewed"
+    }
+   ],
+   "cards": [
+    {
+     "name": "The Parisian Conspiracy (v. I)",
+     "if": {
+      "compare": [
+       "doubt",
+       ">=",
+       "conviction"
+      ]
+     },
+     "why": "you have more (or equal) Doubt than Conviction"
+    },
+    {
+     "name": "The Parisian Conspiracy (v. II)",
+     "if": {
+      "compare": [
+       "conviction",
+       ">",
+       "doubt"
+      ]
+     },
+     "why": "you have more Conviction than Doubt"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "compare": [
+       "doubt",
+       ">=",
+       "conviction"
+      ]
+     },
+     "text": "More (or equal) *Doubt* than *Conviction*: remove both copies of Twin Suns and all 3 copies of Hunting Shadow from the game. Use Act 1 — The Parisian Conspiracy (v. I)."
+    },
+    {
+     "if": {
+      "compare": [
+       "conviction",
+       ">",
+       "doubt"
+      ]
+     },
+     "text": "More *Conviction* than *Doubt*: remove both copies of Black Stars Rise and both copies of False Lead from the game. Use Act 1 — The Parisian Conspiracy (v. II)."
+    },
+    {
+     "if": {
+      "listed": [
+       "interviewed",
+       "Jordan Perry"
+      ]
+     },
+     "text": "Jordan’s Information: each investigator begins the game with 3 additional resources, at Montparnasse instead of Gare d’Orsay."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "dream1",
+     "title": "Dream 1: Lost Soul weakness",
+     "entry": {
+      "label": [
+       "Dream 1"
+      ],
+      "starts": "You fall through the empty abyss of Hali"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator has earned the Lost Soul weakness (does not count toward deck size). Shuffle one copy into each investigator’s deck.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "assets",
+         "append": "Lost Soul (weakness)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dream4",
+     "title": "Dream 4: mental trauma",
+     "entry": {
+      "label": [
+       "Dream 4"
+      ],
+      "starts": "Smoke and embers float upwards"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Each investigator suffers 1 mental trauma.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "mental",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dream7",
+     "title": "Dream 7: Paranoia",
+     "entry": {
+      "label": [
+       "Dream 7"
+      ],
+      "starts": "You find yourself inside the Arkham Police Department"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Choose an investigator. The chosen investigator has earned the Paranoia weakness (does not count toward deck size).",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Paranoia (weakness)",
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "dream11",
+     "title": "Dream 11: Conviction",
+     "entry": {
+      "label": [
+       "Dream 11"
+      ],
+      "starts": "You avoid looking at the stained glass"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Mark one *Conviction* in your Campaign Log.",
+       "ops": [
+        {
+         "op": "counter",
+         "key": "conviction",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dream12",
+     "title": "Dream 12: Doubt",
+     "entry": {
+      "label": [
+       "Dream 12"
+      ],
+      "starts": "You peer up at the stained glass, curious"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Mark one *Doubt* in your Campaign Log.",
+       "ops": [
+        {
+         "op": "counter",
+         "key": "doubt",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Record in your Campaign Log that *you did not escape the gaze of the phantom*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you did not escape the gaze of the phantom"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [elder thing] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "If Jordan Perry *(An Imposing Presence)* is in the victory display, record his name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Jordan Perry in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Jordan Perry"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Jordan Perry"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "pallid"
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Record in your Campaign Log that *you found Nigel’s home*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you found Nigel’s home"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [cultist] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "If Jordan Perry *(An Imposing Presence)* is in the victory display, record his name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Jordan Perry in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Jordan Perry"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Jordan Perry"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "pallid"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Record in your Campaign Log that *you found Nigel Engram*. Each investigator suffers 1 mental trauma from the shock of their discovery. Each investigator earns 2 additional experience as they gain insight into the machinations of the Tattered King.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you found Nigel Engram"
+        },
+        {
+         "op": "inv",
+         "all": true,
+         "field": "mental",
+         "delta": 1
+        },
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [tablet] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "If Jordan Perry *(An Imposing Presence)* is in the victory display, record his name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Jordan Perry in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Jordan Perry"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Jordan Perry"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "pallid"
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Record in your Campaign Log that *you were unable to find Nigel*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you were unable to find Nigel"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [elder thing] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "If Jordan Perry *(An Imposing Presence)* is in the victory display, record his name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Jordan Perry in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Jordan Perry"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Jordan Perry"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "pallid"
+    }
+   ]
+  },
+  {
+   "key": "pallid",
+   "match": "The Pallid Mask",
+   "title": "VI: The Pallid Mask",
+   "decided_after": "phantom",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1"
+      ],
+      "starts": "You are stirred awake by dirty, stale air"
+     },
+     "if": {
+      "any": [
+       "you did not escape the gaze of the phantom",
+       "you were unable to find Nigel"
+      ]
+     },
+     "why": "you did not find Nigel"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "The contents of Nigel Engram’s home"
+     },
+     "if": {
+      "any": [
+       "you found Nigel’s home",
+       "you found Nigel Engram"
+      ]
+     },
+     "why": "you found Nigel’s home"
+    },
+    {
+     "entry": {
+      "label": [
+       "Haruko’s Information"
+      ],
+      "starts": "Just past the archway closest to you"
+     },
+     "if": {
+      "listed": [
+       "interviewed",
+       "Ishimaru Haruko"
+      ]
+     },
+     "why": "Ishimaru Haruko is listed under VIPs Interviewed"
+    }
+   ],
+   "setup": [
+    {
+     "if": "you awoke inside the catacombs",
+     "text": "*You awoke inside the catacombs*: put a random Catacombs location (other than Tomb of Shadows or Blocked Passage) into play as the starting location."
+    },
+    {
+     "if": "you entered the catacombs on your own",
+     "text": "*You entered the catacombs on your own*: put The Gate to Hell into play, Catacombs side faceup, as the starting location."
+    },
+    {
+     "if": {
+      "listed": [
+       "interviewed",
+       "Ishimaru Haruko"
+      ]
+     },
+     "text": "Haruko’s Information: you opened a secret passageway — choose a Catacombs location adjacent to the starting location and reveal it."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "intro1",
+     "title": "Intro 1: awoke inside the catacombs",
+     "entry": {
+      "label": [
+       "Intro 1"
+      ],
+      "starts": "You are stirred awake by dirty, stale air"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Record in your Campaign Log that *you awoke inside the catacombs*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you awoke inside the catacombs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "intro2",
+     "title": "Intro 2: entered on your own",
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "The contents of Nigel Engram’s home"
+     },
+     "completes": false,
+     "steps": [
+      {
+       "text": "Record in your Campaign Log that *you entered the catacombs on your own*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you entered the catacombs on your own"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you know the site of the gate*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you know the site of the gate"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator must choose whether or not to read Act II of *The King in Yellow* (at least one must). Record their names. Each investigator who read Act II adds a random basic *Madness* or *Pact* weakness to their deck and earns 2 additional experience. Tick each investigator who read Act II:",
+       "pick_inv": {
+        "each": [
+         {
+          "field": "assets",
+          "append": "Read Act II of The King in Yellow"
+         },
+         {
+          "field": "assets",
+          "append": "Random basic Madness or Pact weakness"
+         },
+         {
+          "field": "xp",
+          "delta": 2
+         }
+        ]
+       }
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [elder thing] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "If Ishimaru Haruko *(Just Skin and Bones)* is in the victory display, record her name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Ishimaru Haruko in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Ishimaru Haruko"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Ishimaru Haruko"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      }
+     ],
+     "next": "bsr"
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you know the site of the gate*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you know the site of the gate"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [cultist] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "If Ishimaru Haruko *(Just Skin and Bones)* is in the victory display, record her name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Ishimaru Haruko in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Ishimaru Haruko"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Ishimaru Haruko"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      }
+     ],
+     "next": "bsr"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you know the site of the gate*. Add two tally marks under “Chasing the Stranger.”",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you know the site of the gate"
+        },
+        {
+         "op": "counter",
+         "key": "stranger",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [tablet] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "If Ishimaru Haruko *(Just Skin and Bones)* is in the victory display, record her name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Ishimaru Haruko in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Ishimaru Haruko"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Ishimaru Haruko"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      }
+     ],
+     "next": "bsr"
+    }
+   ]
+  },
+  {
+   "key": "bsr",
+   "match": "Black Stars Rise",
+   "title": "VII: Black Stars Rise",
+   "decided_after": "last_king",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Ashleigh’s Information"
+      ],
+      "starts": "You recall the night where this all began"
+     },
+     "if": {
+      "listed": [
+       "interviewed",
+       "Ashleigh Clarke"
+      ]
+     },
+     "why": "Ashleigh Clarke is listed under VIPs Interviewed"
+    }
+   ],
+   "setup": [
+    {
+     "id": "difficulty-token",
+     "text": "Based on your difficulty level, add the following chaos token to the chaos bag for the remainder of the campaign: Easy –3, Standard –5, Hard –6, Expert –7.",
+     "text_by_difficulty": {
+      "Easy": "Easy difficulty: add a –3 chaos token to the chaos bag for the remainder of the campaign.",
+      "Standard": "Standard difficulty: add a –5 chaos token to the chaos bag for the remainder of the campaign.",
+      "Hard": "Hard difficulty: add a –6 chaos token to the chaos bag for the remainder of the campaign.",
+      "Expert": "Expert difficulty: add a –7 chaos token to the chaos bag for the remainder of the campaign."
+     },
+     "by_difficulty": {
+      "Easy": [
+       {
+        "op": "chaos",
+        "token": "-3",
+        "delta": 1
+       }
+      ],
+      "Standard": [
+       {
+        "op": "chaos",
+        "token": "-5",
+        "delta": 1
+       }
+      ],
+      "Hard": [
+       {
+        "op": "chaos",
+        "token": "-6",
+        "delta": 1
+       }
+      ],
+      "Expert": [
+       {
+        "op": "chaos",
+        "token": "-7",
+        "delta": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "weakness",
+     "text": "Each investigator searches the collection for a random basic *Madness*, *Pact*, *Cultist*, or *Detective* weakness, and adds it to their deck.",
+     "ops": [
+      {
+       "op": "inv",
+       "all": true,
+       "field": "assets",
+       "append": "Random basic Madness, Pact, Cultist or Detective weakness"
+      }
+     ]
+    },
+    {
+     "if": {
+      "listed": [
+       "interviewed",
+       "Ashleigh Clarke"
+      ]
+     },
+     "text": "Ashleigh’s Information: once per game, as a triggered ability, an investigator may remove 1 doom from an agenda in play."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you opened the path below*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you opened the path below"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [cultist] tokens and 2 [tablet] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 2
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "If Ashleigh Clarke *(Songs Die Unheard)* is in the victory display, record her name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Ashleigh Clarke in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Ashleigh Clarke"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Ashleigh Clarke"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "dim"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *you opened the path above*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you opened the path above"
+        }
+       ]
+      },
+      {
+       "text": "Remove all [cultist], [tablet], and [elder thing] tokens from the chaos bag. Then, add 2 [cultist] tokens and 2 [elder thing] tokens to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "value": 0
+        },
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 2
+        },
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "If Ashleigh Clarke *(Songs Die Unheard)* is in the victory display, record her name in your Campaign Log, under “VIPs Slain.”",
+       "ask": "Is Ashleigh Clarke in the victory display?",
+       "if": {
+        "not": {
+         "listed": [
+          "slain",
+          "Ashleigh Clarke"
+         ]
+        }
+       },
+       "ops": [
+        {
+         "op": "list",
+         "list": "slain",
+         "value": "Ashleigh Clarke"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Under “Chasing the Stranger,” place one tally mark for each time The Man in the Pallid Mask was defeated during this game.",
+       "counter_add": "stranger"
+      }
+     ],
+     "next": "dim"
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Also read if no resolution was reached (each investigator was defeated). You’ve met with a terrible fate, haven’t you?"
+      },
+      {
+       "text": "In your Campaign Log, record that *the realm of Carcosa merged with our own, and Hastur rules over them both*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the realm of Carcosa merged with our own, and Hastur rules over them both"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator is driven *insane*.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "status",
+         "value": "insane"
+        }
+       ]
+      },
+      {
+       "text": "The investigators lose the campaign."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "dim",
+   "match": "Dim Carcosa",
+   "title": "VIII: Dim Carcosa",
+   "decided_after": "bsr",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1"
+      ],
+      "starts": "You swim to the edge of the water"
+     },
+     "if": "you opened the path below",
+     "why": "you opened the path below"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ],
+      "starts": "You land on a piece of black obsidian stone"
+     },
+     "if": "you opened the path above",
+     "why": "you opened the path above"
+    }
+   ],
+   "cards": [
+    {
+     "name": "Search For the Stranger (v. I)",
+     "if": {
+      "sum": [
+       [
+        "doubt",
+        "conviction"
+       ],
+       "<=",
+       5
+      ]
+     },
+     "why": "5 or less total Doubt and Conviction"
+    },
+    {
+     "name": "Search For the Stranger (v. II)",
+     "if": {
+      "all": [
+       {
+        "sum": [
+         [
+          "doubt",
+          "conviction"
+         ],
+         ">=",
+         6
+        ]
+       },
+       {
+        "compare": [
+         "doubt",
+         ">=",
+         "conviction"
+        ]
+       }
+      ]
+     },
+     "why": "6 or more total, more (or equal) Doubt"
+    },
+    {
+     "name": "Search For the Stranger (v. III)",
+     "if": {
+      "all": [
+       {
+        "sum": [
+         [
+          "doubt",
+          "conviction"
+         ],
+         ">=",
+         6
+        ]
+       },
+       {
+        "compare": [
+         "conviction",
+         ">=",
+         "doubt"
+        ]
+       }
+      ]
+     },
+     "why": "6 or more total, more (or equal) Conviction"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "sum": [
+       [
+        "doubt",
+        "conviction"
+       ],
+       "<=",
+       5
+      ]
+     },
+     "text": "{counter:doubt} Doubt and {counter:conviction} Conviction (5 or less in total): use Act 2 — Search For the Stranger (v. I)."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "sum": [
+         [
+          "doubt",
+          "conviction"
+         ],
+         ">=",
+         6
+        ]
+       },
+       {
+        "compare": [
+         "doubt",
+         ">",
+         "conviction"
+        ]
+       }
+      ]
+     },
+     "text": "{counter:doubt} Doubt and {counter:conviction} Conviction: use Act 2 — Search For the Stranger (v. II)."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "sum": [
+         [
+          "doubt",
+          "conviction"
+         ],
+         ">=",
+         6
+        ]
+       },
+       {
+        "compare": [
+         "conviction",
+         ">",
+         "doubt"
+        ]
+       }
+      ]
+     },
+     "text": "{counter:doubt} Doubt and {counter:conviction} Conviction: use Act 2 — Search For the Stranger (v. III)."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "sum": [
+         [
+          "doubt",
+          "conviction"
+         ],
+         ">=",
+         6
+        ]
+       },
+       {
+        "compare": [
+         "conviction",
+         "==",
+         "doubt"
+        ]
+       }
+      ]
+     },
+     "text": "{counter:doubt} Doubt and {counter:conviction} Conviction (equal): choose Act 2 — Search For the Stranger (v. II) or (v. III)."
+    },
+    {
+     "if": "you opened the path below",
+     "text": "*You opened the path below*: each investigator begins play at Shores of Hali."
+    },
+    {
+     "if": "you opened the path above",
+     "text": "*You opened the path above*: each investigator begins play at Dark Spires."
+    },
+    {
+     "if": {
+      "count": [
+       "stranger",
+       "<=",
+       2
+      ]
+     },
+     "text": "{counter:stranger} tally mark(s) under “Chasing the Stranger”: add 3 doom to agenda 1a."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "count": [
+         "stranger",
+         ">=",
+         3
+        ]
+       },
+       {
+        "count": [
+         "stranger",
+         "<=",
+         5
+        ]
+       }
+      ]
+     },
+     "text": "{counter:stranger} tally marks under “Chasing the Stranger”: add 2 doom to agenda 1a."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "count": [
+         "stranger",
+         ">=",
+         6
+        ]
+       },
+       {
+        "count": [
+         "stranger",
+         "<=",
+         8
+        ]
+       }
+      ]
+     },
+     "text": "{counter:stranger} tally marks under “Chasing the Stranger”: add 1 doom to agenda 1a."
+    },
+    {
+     "if": {
+      "count": [
+       "stranger",
+       ">=",
+       9
+      ]
+     },
+     "text": "{counter:stranger} tally marks under “Chasing the Stranger”: no change."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators prevented Hastur from escaping his prison*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators prevented Hastur from escaping his prison"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record the names of each investigator who ended the game with at least 1 copy of the Possession treachery in their hand:",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Possessed (Possession in hand at the end of Dim Carcosa)"
+       }
+      },
+      {
+       "text": "Each investigator suffers 2 physical trauma and 2 mental trauma, as they never fully recover from their time spent in Carcosa, the realm of madness.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "physical",
+         "delta": 2
+        },
+        {
+         "op": "inv",
+         "all": true,
+         "field": "mental",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 5 bonus experience, as they have triumphed over their own self—the most dangerous of foes.",
+       "xp": {
+        "bonus": 5
+       }
+      },
+      {
+       "text": "The investigators win the campaign!"
+      }
+     ],
+     "next": "epilogue"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators prevented Hastur from escaping his prison*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators prevented Hastur from escaping his prison"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record the names of each investigator who ended the game with at least 1 copy of the Possession treachery in their hand:",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Possessed (Possession in hand at the end of Dim Carcosa)"
+       }
+      },
+      {
+       "text": "Each investigator suffers 2 mental trauma, as they never fully recover from their time spent in Carcosa, the realm of madness.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "mental",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 5 bonus experience, as they have learned the truth behind The King in Yellow.",
+       "xp": {
+        "bonus": 5
+       }
+      },
+      {
+       "text": "The investigators win the campaign!"
+      }
+     ],
+     "next": "epilogue"
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record that *the investigators prevented Hastur from escaping his prison*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the investigators prevented Hastur from escaping his prison"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record the names of each investigator who ended the game with at least 1 copy of the Possession treachery in their hand:",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Possessed (Possession in hand at the end of Dim Carcosa)"
+       }
+      },
+      {
+       "text": "Each investigator suffers 2 physical trauma, as they never fully recover from their time spent in Carcosa, the realm of madness.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "physical",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 5 bonus experience, as they have learned the truth behind The King in Yellow.",
+       "xp": {
+        "bonus": 5
+       }
+      },
+      {
+       "text": "The investigators win the campaign!"
+      }
+     ],
+     "next": "epilogue"
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Also read if no resolution was reached and you have more (or equal) Conviction than Doubt. You’ve met with a terrible fate, haven’t you?"
+      },
+      {
+       "text": "In your Campaign Log, record that *the realm of Carcosa merged with our own, and Hastur rules over them both*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the realm of Carcosa merged with our own, and Hastur rules over them both"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator is driven *insane*.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "status",
+         "value": "insane"
+        }
+       ]
+      },
+      {
+       "text": "The investigators lose the campaign."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "title": "Resolution 5",
+     "entry": {
+      "label": [
+       "Resolution 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Also read if no resolution was reached and you have more Doubt than Conviction. You didn’t really think you could escape, did you?"
+      },
+      {
+       "text": "In your Campaign Log, record that *Hastur has you in his grasp*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Hastur has you in his grasp"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator is driven *insane*.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "status",
+         "value": "insane"
+        }
+       ]
+      },
+      {
+       "text": "The investigators lose the campaign."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "epilogue",
+   "match": "Epilogue",
+   "title": "Epilogue",
+   "decided_after": "dim",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Epilogue"
+      ],
+      "starts": "It has taken months of preparation"
+     },
+     "if": {
+      "resolution": [
+       "dim",
+       [
+        "Resolution 1",
+        "Resolution 2",
+        "Resolution 3"
+       ]
+      ]
+     },
+     "why": "the investigators won the campaign (if anyone was possessed, only they read it)"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "end",
+     "title": "Campaign complete",
+     "steps": [
+      {
+       "text": "Read the epilogue only if the investigators won. If at least one investigator was possessed, only those investigators read it, not out loud unless all of them were possessed."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -19,6 +19,7 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
 import auth
+import companion
 import covers
 from extract import extract_sections
 from generate import audio_ext, generate_audio_entry
@@ -148,9 +149,10 @@ def _save_campaign_meta(meta):
         json.dump(meta, f, indent=2)
 
 
-# Campaign progress (companion state shared by every device): files visited
-# on the map and time passed (Scarlet Keys). {campaign_id: {"visited": [key],
-# "time": n}}; a key is the file code ("11–B") or the scenario name.
+# Campaign companion (state shared by every device): each group's playthrough
+# of a campaign — Campaign Log, chaos bag, investigators, Scarlet Keys map —
+# in data/_progress.json as {campaign_id: {"playthroughs": [...]}}. Logic in
+# companion.py; campaign rules in campaign_rules/<campaign_id>.json.
 progress_lock = threading.Lock()
 
 
@@ -161,58 +163,161 @@ def _progress_file():
 def _load_progress_all():
     try:
         with open(_progress_file(), encoding="utf-8") as f:
-            return json.load(f)
+            raw = json.load(f)
     except (OSError, ValueError):
         return {}
+    return {cid: companion.normalize_campaign(v) for cid, v in raw.items()} if isinstance(raw, dict) else {}
 
 
-def _campaign_progress(all_progress, campaign_id):
-    p = all_progress.get(campaign_id) or {}
-    return {"visited": list(p.get("visited") or []), "time": int(p.get("time") or 0)}
+def _save_progress_all(all_progress):
+    tmp = _progress_file().with_suffix(".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(all_progress, f, indent=2, ensure_ascii=False)
+    os.replace(tmp, _progress_file())
+
+
+def _campaign_exists(campaign_id):
+    return (DATA_DIR / f"{campaign_id}.json").exists()
+
+
+@app.route("/api/campaign/<campaign_id>/companion")
+def api_companion(campaign_id):
+    campaign = _load_progress_all().get(campaign_id) or {"playthroughs": []}
+    return jsonify({
+        "definition": companion.load_definition(campaign_id),
+        "tokens": companion.TOKENS,
+        "playthroughs": [companion.public(p) for p in campaign["playthroughs"]],
+    })
+
+
+@app.route("/api/campaign/<campaign_id>/playthroughs", methods=["POST"])
+def api_create_playthrough(campaign_id):
+    """{"group", "difficulty", "investigators": [{"player", "name"}]}; the chaos
+    bag starts from the campaign's difficulty preset."""
+    if not _campaign_exists(campaign_id):
+        return jsonify({"error": "Campaign not found"}), 404
+    body = request.get_json(silent=True) or {}
+    definition = companion.load_definition(campaign_id) or {}
+    difficulty = str(body.get("difficulty") or "")
+    bag = body.get("chaos") or (definition.get("difficulties") or {}).get(difficulty) or {}
+    pt = companion.new_playthrough(body.get("group"), difficulty, bag, body.get("investigators"))
+    with progress_lock:
+        all_progress = _load_progress_all()
+        campaign = all_progress.setdefault(campaign_id, {"playthroughs": []})
+        campaign["playthroughs"].append(pt)
+        _save_progress_all(all_progress)
+    return jsonify(companion.public(pt))
+
+
+@app.route("/api/campaign/<campaign_id>/playthroughs/<pid>", methods=["PATCH"])
+def api_update_playthrough(campaign_id, pid):
+    """{"ops": [...], "record": {"title", "scenario"}?} — see companion.apply_op"""
+    body = request.get_json(silent=True) or {}
+    with progress_lock:
+        all_progress = _load_progress_all()
+        pt = companion.find(all_progress.get(campaign_id) or {"playthroughs": []}, pid)
+        if not pt:
+            return jsonify({"error": "Playthrough not found"}), 404
+        try:
+            companion.apply_ops(pt, body.get("ops") or [], body.get("record"))
+        except ValueError as e:
+            return jsonify({"error": str(e)}), 400
+        _save_progress_all(all_progress)
+    return jsonify(companion.public(pt))
+
+
+@app.route("/api/campaign/<campaign_id>/playthroughs/<pid>/undo", methods=["POST"])
+def api_undo_playthrough(campaign_id, pid):
+    with progress_lock:
+        all_progress = _load_progress_all()
+        pt = companion.find(all_progress.get(campaign_id) or {"playthroughs": []}, pid)
+        if not pt:
+            return jsonify({"error": "Playthrough not found"}), 404
+        try:
+            companion.undo(pt)
+        except ValueError as e:
+            return jsonify({"error": str(e)}), 400
+        _save_progress_all(all_progress)
+    return jsonify(companion.public(pt))
+
+
+@app.route("/api/campaign/<campaign_id>/playthroughs/<pid>", methods=["DELETE"])
+def api_delete_playthrough(campaign_id, pid):
+    with progress_lock:
+        all_progress = _load_progress_all()
+        campaign = all_progress.get(campaign_id) or {"playthroughs": []}
+        pt = companion.find(campaign, pid)
+        if not pt:
+            return jsonify({"error": "Playthrough not found"}), 404
+        _backup_playthroughs(campaign_id, [pt])
+        campaign["playthroughs"].remove(pt)
+        _save_progress_all(all_progress)
+    return jsonify({"ok": True})
+
+
+def _progress_target(campaign, pid):
+    return companion.find(campaign, pid) if pid else companion.latest(campaign)
 
 
 @app.route("/api/campaign/<campaign_id>/progress", methods=["GET"])
 def api_get_progress(campaign_id):
-    return jsonify(_campaign_progress(_load_progress_all(), campaign_id))
+    """Scarlet Keys map state of a playthrough (?pt=<id>, default: latest)."""
+    campaign = _load_progress_all().get(campaign_id) or {"playthroughs": []}
+    pt = _progress_target(campaign, request.args.get("pt"))
+    return jsonify({"visited": list(pt["visited"]), "time": pt["time"]} if pt else {"visited": [], "time": 0})
 
 
 @app.route("/api/campaign/<campaign_id>/progress", methods=["POST"])
 def api_update_progress(campaign_id):
-    """{"visit": key, "visited": bool} | {"time": n} | {"reset": true}"""
-    if not (DATA_DIR / f"{campaign_id}.json").exists():
+    """{"pt"?, "visit": key, "visited": bool} | {"time": n} | {"reset": true}.
+    Without a playthrough yet, the first one is created."""
+    if not _campaign_exists(campaign_id):
         return jsonify({"error": "Campaign not found"}), 404
     body = request.get_json(silent=True) or {}
+    ops = []
+    if body.get("reset"):
+        ops += [{"op": "time", "value": 0}]
+    if body.get("visit"):
+        ops.append({"op": "visit", "key": body["visit"], "on": bool(body.get("visited", True))})
+    if "time" in body:
+        try:
+            ops.append({"op": "time", "value": max(0, min(999, int(body["time"])))})
+        except (TypeError, ValueError):
+            return jsonify({"error": "time must be a number"}), 400
     with progress_lock:
         all_progress = _load_progress_all()
-        p = _campaign_progress(all_progress, campaign_id)
+        campaign = all_progress.setdefault(campaign_id, {"playthroughs": []})
+        pt = _progress_target(campaign, body.get("pt"))
+        if not pt:
+            if body.get("pt"):
+                return jsonify({"error": "Playthrough not found"}), 404
+            pt = companion.new_playthrough("Group 1")
+            campaign["playthroughs"].append(pt)
         if body.get("reset"):
-            p = {"visited": [], "time": 0}
-        if body.get("visit"):
-            key = str(body["visit"])[:200]
-            if body.get("visited", True):
-                if key not in p["visited"]:
-                    p["visited"].append(key)
-            else:
-                p["visited"] = [k for k in p["visited"] if k != key]
-        if "time" in body:
-            try:
-                p["time"] = max(0, min(999, int(body["time"])))
-            except (TypeError, ValueError):
-                return jsonify({"error": "time must be a number"}), 400
-        all_progress[campaign_id] = p
-        tmp = _progress_file().with_suffix(".tmp")
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(all_progress, f, indent=2, ensure_ascii=False)
-        os.replace(tmp, _progress_file())
-    return jsonify(p)
+            pt["visited"] = []
+        companion.apply_ops(pt, ops)
+        _save_progress_all(all_progress)
+    return jsonify({"visited": list(pt["visited"]), "time": pt["time"]})
+
+
+def _backup_playthroughs(campaign_id, playthroughs):
+    """Playthroughs are a group's game record: keep a copy before removing one."""
+    if not playthroughs:
+        return
+    backups = DATA_DIR / "_backups"
+    backups.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    with open(backups / f"playthroughs-{campaign_id}-{stamp}.json", "w", encoding="utf-8") as f:
+        json.dump(playthroughs, f, indent=2, ensure_ascii=False)
 
 
 def _remove_progress(campaign_id):
     with progress_lock:
         all_progress = _load_progress_all()
-        if all_progress.pop(campaign_id, None) is not None:
-            with open(_progress_file(), "w", encoding="utf-8") as f:
-                json.dump(all_progress, f, indent=2, ensure_ascii=False)
+        campaign = all_progress.pop(campaign_id, None)
+        if campaign is not None:
+            _backup_playthroughs(campaign_id, campaign["playthroughs"])
+            _save_progress_all(all_progress)
 
 
 COVERS_DIR = DATA_DIR / "_covers"

@@ -1,0 +1,135 @@
+{
+  "name": "Night of the Zealot",
+  "difficulties": {
+    "Easy": {"+1": 2, "0": 3, "-1": 3, "-2": 2, "skull": 2, "cultist": 1, "tablet": 1, "autofail": 1, "elder_sign": 1},
+    "Standard": {"+1": 1, "0": 2, "-1": 3, "-2": 2, "-3": 1, "-4": 1, "skull": 2, "cultist": 1, "tablet": 1, "autofail": 1, "elder_sign": 1},
+    "Hard": {"0": 3, "-1": 2, "-2": 2, "-3": 2, "-4": 1, "-5": 1, "skull": 2, "cultist": 1, "tablet": 1, "autofail": 1, "elder_sign": 1},
+    "Expert": {"0": 1, "-1": 2, "-2": 2, "-3": 2, "-4": 2, "-5": 1, "-6": 1, "-8": 1, "skull": 2, "cultist": 1, "tablet": 1, "autofail": 1, "elder_sign": 1}
+  },
+  "lists": [
+    {"key": "interrogated", "name": "Cultists We Interrogated",
+     "options": ["“Wolf-Man” Drew", "Herman Collins", "Peter Warren", "Victoria Devereux", "Ruth Turner", "The Masked Hunter"]},
+    {"key": "got_away", "name": "Cultists Who Got Away",
+     "options": ["“Wolf-Man” Drew", "Herman Collins", "Peter Warren", "Victoria Devereux", "Ruth Turner", "The Masked Hunter"]}
+  ],
+  "scenarios": [
+    {
+      "key": "gathering", "match": "The Gathering", "title": "Part I: The Gathering",
+      "outcomes": [
+        {"id": "r0", "title": "No resolution", "entry": {"label": ["If no resolution was reached"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *your house is still standing*.", "ops": [{"op": "note", "text": "your house is still standing"}]},
+           {"text": "In your Campaign Log, record that *the Ghoul Priest is still alive*.", "ops": [{"op": "note", "text": "the Ghoul Priest is still alive"}]},
+           {"text": "The lead investigator earns the Lita Chantler card and may include it in their deck. This card does not count toward that investigator’s deck size.", "pick_inv": {"field": "assets", "append": "Lita Chantler", "max": 1}},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display (remember to add eligible locations to the victory display). Each investigator earns 2 bonus experience as they gain insight into the hidden world of the Mythos.", "xp": {"bonus": 2}}
+         ],
+         "next": "masks"},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *your house has burned to the ground*.", "ops": [{"op": "note", "text": "your house has burned to the ground"}]},
+           {"text": "The lead investigator earns the Lita Chantler card and may include it in their deck. This card does not count toward that investigator’s deck size.", "pick_inv": {"field": "assets", "append": "Lita Chantler", "max": 1}},
+           {"text": "The lead investigator suffers 1 mental trauma from watching their home become a smoldering ruin.", "pick_inv": {"field": "mental", "delta": 1, "max": 1}},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display (remember to add eligible locations to the victory display). Each investigator earns 2 bonus experience as they gain insight into the hidden world of the Mythos.", "xp": {"bonus": 2}}
+         ],
+         "next": "masks"},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *your house is still standing*.", "ops": [{"op": "note", "text": "your house is still standing"}]},
+           {"text": "The lead investigator earns 1 experience, as they refuse to let the night’s events destroy their life.", "pick_inv": {"field": "xp", "delta": 1, "max": 1}},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display (remember to add eligible locations to the victory display). Each investigator earns 2 bonus experience as they gain insight into the hidden world of the Mythos.", "xp": {"bonus": 2}}
+         ],
+         "next": "masks"},
+        {"id": "r3", "title": "Resolution 3", "entry": {"label": ["Resolution 3"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Lita was forced to find others to help her cause*.", "ops": [{"op": "note", "text": "Lita was forced to find others to help her cause"}]},
+           {"text": "In your Campaign Log, record that *your house is still standing*.", "ops": [{"op": "note", "text": "your house is still standing"}]},
+           {"text": "In your Campaign Log, record that *the Ghoul Priest is still alive*.", "ops": [{"op": "note", "text": "the Ghoul Priest is still alive"}]},
+           {"text": "Each investigator who has not resigned is killed. If there are not enough investigators to continue the campaign, the campaign is over and the players lose. Otherwise, each player whose investigator was killed chooses a new investigator.", "pick_inv": {"field": "status", "value": "killed"}},
+           {"text": "If the lead investigator was killed, choose an investigator to earn the Lita Chantler card. That investigator may include this card in their deck. It does not count toward that investigator’s deck size.", "pick_inv": {"field": "assets", "append": "Lita Chantler", "max": 1}}
+         ],
+         "next": "masks"}
+      ]
+    },
+    {
+      "key": "masks", "match": "The Midnight Masks", "title": "Part II: The Midnight Masks",
+      "decided_after": "gathering",
+      "play": [
+        {"entry": {"label": ["Intro 1"], "starts": "The woman came to you in a panic"}, "if": "Lita was forced to find others to help her cause", "why": "Lita was forced to find others to help her cause"},
+        {"entry": {"label": ["Intro 2"], "starts": "In the wake of the disaster at your home"}, "if": {"not": "Lita was forced to find others to help her cause"}, "why": "Lita was not forced to find others"}
+      ],
+      "setup": [
+        {"if": "your house has burned to the ground", "text": "*Your house has burned to the ground*: remove Your House from the game. Each investigator begins play at Rivertown."},
+        {"if": "your house is still standing", "text": "*Your house is still standing*: each investigator begins play at Your House."},
+        {"if": "the Ghoul Priest is still alive", "text": "*The Ghoul Priest is still alive*: shuffle it into the encounter deck."}
+      ],
+      "outcomes": [
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "If no resolution was reached (each investigator resigned or was defeated), this is the resolution to read."},
+           {"text": "In your Campaign Log, under “Cultists We Interrogated,” record the names of each unique *Cultist* enemy in the victory display.", "pick": "interrogated"},
+           {"text": "In your Campaign Log, under “Cultists Who Got Away,” record the name of each unique enemy still remaining in the Cultist deck or in play. If it is Agenda 1, record “The Masked Hunter” here as well.", "pick": "got_away"},
+           {"text": "If the Ghoul Priest is in the victory display, cross out *“the Ghoul Priest is still alive”* in your Campaign Log.",
+            "if": "the Ghoul Priest is still alive", "ask": "Is the Ghoul Priest in the victory display?",
+            "ops": [{"op": "note", "text": "the Ghoul Priest is still alive", "state": "crossed"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "devourer"},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, under “Cultists We Interrogated,” record the names of each unique *Cultist* enemy in the victory display.", "pick": "interrogated"},
+           {"text": "In your Campaign Log, under “Cultists Who Got Away,” record the name of each unique enemy still remaining in the Cultist deck or in play.", "pick": "got_away"},
+           {"text": "In your Campaign Log, record that *it is past midnight*.", "ops": [{"op": "note", "text": "it is past midnight"}]},
+           {"text": "If the Ghoul Priest is in the victory display, cross out *“the Ghoul Priest is still alive”* in your Campaign Log.",
+            "if": "the Ghoul Priest is still alive", "ask": "Is the Ghoul Priest in the victory display?",
+            "ops": [{"op": "note", "text": "the Ghoul Priest is still alive", "state": "crossed"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "devourer"}
+      ]
+    },
+    {
+      "key": "devourer", "match": "The Devourer Below", "title": "Part III: The Devourer Below",
+      "setup": [
+        {"if": {"all": [{"count": ["got_away", ">=", 1]}, {"count": ["got_away", "<=", 2]}]}, "text": "{list:got_away} name(s) under “Cultists Who Got Away”: place 1 doom on Agenda 1a."},
+        {"if": {"all": [{"count": ["got_away", ">=", 3]}, {"count": ["got_away", "<=", 4]}]}, "text": "{list:got_away} names under “Cultists Who Got Away”: place 2 doom on Agenda 1a."},
+        {"if": {"count": ["got_away", ">=", 5]}, "text": "{list:got_away} names under “Cultists Who Got Away”: place 3 doom on Agenda 1a."},
+        {"id": "elder-thing", "text": "Add 1 [elder thing] chaos token to the chaos bag for the remainder of the campaign.", "ops": [{"op": "chaos", "token": "elder_thing", "delta": 1}]},
+        {"if": "it is past midnight", "text": "*It is past midnight*: each player discards 2 random cards from their starting hand."},
+        {"if": "the Ghoul Priest is still alive", "text": "*The Ghoul Priest is still alive*: shuffle it into the encounter deck."}
+      ],
+      "outcomes": [
+        {"id": "r0", "title": "No resolution", "entry": {"label": ["If no resolution was reached"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Arkham succumbed to Umôrdhoth’s terrible vengeance*.", "ops": [{"op": "note", "text": "Arkham succumbed to Umôrdhoth’s terrible vengeance"}]},
+           {"text": "Each surviving investigator is killed.", "ops": [{"op": "inv", "all": true, "field": "status", "value": "killed"}]},
+           {"text": "The investigators lose."}
+         ]},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the ritual to summon Umôrdhoth was broken*.", "ops": [{"op": "note", "text": "the ritual to summon Umôrdhoth was broken"}]},
+           {"text": "Each investigator suffers 2 mental trauma, as they never fully recover from their ordeal.", "ops": [{"op": "inv", "all": true, "field": "mental", "delta": 2}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 5 bonus experience, as they have saved Arkham from a terrible fate.", "xp": {"bonus": 5}},
+           {"text": "The investigators win!"}
+         ]},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators repelled Umôrdhoth*.", "ops": [{"op": "note", "text": "the investigators repelled Umôrdhoth"}]},
+           {"text": "Each investigator suffers 2 physical trauma and 2 mental trauma, as the fight against Umôrdhoth has taken its toll on their body and mind.",
+            "ops": [{"op": "inv", "all": true, "field": "physical", "delta": 2}, {"op": "inv", "all": true, "field": "mental", "delta": 2}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 10 bonus experience, as they have triumphed in battle against a truly terrible foe.", "xp": {"bonus": 10}},
+           {"text": "The investigators win!"}
+         ]},
+        {"id": "r3", "title": "Resolution 3", "entry": {"label": ["Resolution 3"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators sacrificed Lita Chantler to Umôrdhoth*.", "ops": [{"op": "note", "text": "the investigators sacrificed Lita Chantler to Umôrdhoth"}]},
+           {"text": "Each investigator suffers 2 physical trauma and 2 mental trauma, as the mere sight of Umôrdhoth has taken its toll on their body and mind.",
+            "ops": [{"op": "inv", "all": true, "field": "physical", "delta": 2}, {"op": "inv", "all": true, "field": "mental", "delta": 2}]},
+           {"text": "The guilt over sacrificing Lita forever haunts your memory. Each investigator must search the collection for a random *Madness* weakness and add it to their deck.",
+            "ops": [{"op": "inv", "all": true, "field": "assets", "append": "Random Madness weakness"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}},
+           {"text": "The investigators have survived, but their actions weigh heavily on their consciences."}
+         ]}
+      ]
+    }
+  ]
+}

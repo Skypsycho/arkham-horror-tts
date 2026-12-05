@@ -392,6 +392,16 @@ def _extract_page_blocks(page):
 
     flush_run()
     raw_runs = _join_label_runs(raw_runs)
+    # A condition set in italic with a bold colon labels the passage below it:
+    # "If David Renfield is the harbinger of Elokoss" + ":" (Brethren of Ash,
+    # Queen of Ash codex)
+    for k in range(len(raw_runs) - 1):
+        r, nxt = raw_runs[k], raw_runs[k + 1]
+        if (r["style"] in ("italic", "bold_italic") and r["text"].strip().startswith("If ")
+                and len(r["text"].strip()) < 120
+                and nxt["style"] == "bold" and nxt["text"].strip() == ":"):
+            r.update(text=r["text"].strip() + ":", style="bold", is_narrative=False)
+            nxt["text"] = ""
 
     # Merge runs into blocks, absorbing short non-narrative gaps between narrative runs
     blocks = []

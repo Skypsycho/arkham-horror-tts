@@ -1,0 +1,415 @@
+{
+  "name": "The Dunwich Legacy",
+  "difficulties": {
+    "Easy": {"+1": 2, "0": 3, "-1": 3, "-2": 2, "skull": 2, "cultist": 1, "autofail": 1, "elder_sign": 1},
+    "Standard": {"+1": 1, "0": 2, "-1": 3, "-2": 2, "-3": 1, "-4": 1, "skull": 2, "cultist": 1, "autofail": 1, "elder_sign": 1},
+    "Hard": {"0": 3, "-1": 2, "-2": 2, "-3": 2, "-4": 1, "-5": 1, "skull": 2, "cultist": 1, "autofail": 1, "elder_sign": 1},
+    "Expert": {"0": 1, "-1": 2, "-2": 2, "-3": 2, "-4": 2, "-5": 1, "-6": 1, "-8": 1, "skull": 2, "cultist": 1, "autofail": 1, "elder_sign": 1}
+  },
+  "lists": [
+    {"key": "sacrificed", "name": "Sacrificed to Yog-Sothoth",
+     "options": ["Dr. Henry Armitage", "Professor Warren Rice", "Dr. Francis Morgan", "Zebulon Whateley", "Earl Sawyer"]}
+  ],
+  "counters": [
+    {"key": "brood", "name": "Brood of Yog-Sothoth escaped into the wild"}
+  ],
+  "scenarios": [
+    {
+      "key": "prologue", "match": "Prologue", "title": "Prologue",
+      "outcomes": [
+        {"id": "rice", "title": "Find Professor Rice first",
+         "entry": {"label": ["Option 1"], "starts": "Professor Warren Rice was last seen"},
+         "steps": [{"text": "Proceed with “Scenario I–A: Extracurricular Activity” if you wish to find Professor Warren Rice first."}],
+         "next": "ia"},
+        {"id": "morgan", "title": "Find Dr. Morgan first",
+         "entry": {"label": ["Option 2"], "starts": "Dr. Francis Morgan was last seen"},
+         "steps": [{"text": "Proceed with “Scenario I–B: The House Always Wins” if you wish to find Dr. Francis Morgan first."}],
+         "next": "ib"}
+      ]
+    },
+    {
+      "key": "ia", "match": "Extracurricular Activity", "title": "I–A: Extracurricular Activity",
+      "outcomes": [
+        {"id": "r0", "title": "No resolution", "entry": {"label": ["If no resolution was reached"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Professor Warren Rice was kidnapped*.", "ops": [{"op": "note", "text": "Professor Warren Rice was kidnapped"}]},
+           {"text": "In your Campaign Log, record that *the investigators failed to save the students*. You are haunted by guilt. Add 1 [tablet] token to the chaos bag for the remainder of the campaign.",
+            "ops": [{"op": "note", "text": "the investigators failed to save the students"}, {"op": "chaos", "token": "tablet", "delta": 1}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 experience as they reflect on the night’s events.", "xp": {"bonus": 1}}
+         ],
+         "next": [{"if": {"done": "ib"}, "to": "interlude1"}, {"to": "ib"}]},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators rescued Professor Warren Rice*. Any one investigator may choose to add Professor Warren Rice to their deck. This card does not count toward that investigator’s deck size.", "ops": [{"op": "note", "text": "the investigators rescued Professor Warren Rice"}]},
+           {"text": "In your Campaign Log, record that *the investigators failed to save the students*. You are haunted by guilt. Add 1 [tablet] token to the chaos bag for the remainder of the campaign.",
+            "ops": [{"op": "note", "text": "the investigators failed to save the students"}, {"op": "chaos", "token": "tablet", "delta": 1}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": [{"if": {"done": "ib"}, "to": "interlude1"}, {"to": "ib"}]},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Professor Warren Rice was kidnapped*.", "ops": [{"op": "note", "text": "Professor Warren Rice was kidnapped"}]},
+           {"text": "In your Campaign Log, record that *the students were rescued*.", "ops": [{"op": "note", "text": "the students were rescued"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": [{"if": {"done": "ib"}, "to": "interlude1"}, {"to": "ib"}]},
+        {"id": "r3", "title": "Resolution 3", "entry": {"label": ["Resolution 3"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Professor Warren Rice was kidnapped*.", "ops": [{"op": "note", "text": "Professor Warren Rice was kidnapped"}]},
+           {"text": "In your Campaign Log, record that *the Experiment was defeated*.", "ops": [{"op": "note", "text": "the Experiment was defeated"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": [{"if": {"done": "ib"}, "to": "interlude1"}, {"to": "ib"}]},
+        {"id": "r4", "title": "Resolution 4", "entry": {"label": ["Resolution 4"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators were unconscious for several hours*.", "ops": [{"op": "note", "text": "the investigators were unconscious for several hours"}]},
+           {"text": "In your Campaign Log, record that *Professor Warren Rice was kidnapped*.", "ops": [{"op": "note", "text": "Professor Warren Rice was kidnapped"}]},
+           {"text": "In your Campaign Log, record that *the investigators failed to save the students*. You are haunted by guilt. Add 1 [tablet] token to the chaos bag for the remainder of the campaign.",
+            "ops": [{"op": "note", "text": "the investigators failed to save the students"}, {"op": "chaos", "token": "tablet", "delta": 1}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 experience as they reflect on the night’s events.", "xp": {"bonus": 1}}
+         ],
+         "next": [{"if": {"done": "ib"}, "to": "interlude1"}, {"to": "ib"}]}
+      ]
+    },
+    {
+      "key": "ib", "match": "The House Always Wins", "title": "I–B: The House Always Wins",
+      "outcomes": [
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the O’Bannion gang has a bone to pick with the investigators*.", "ops": [{"op": "note", "text": "the O’Bannion gang has a bone to pick with the investigators"}]},
+           {"text": "In your Campaign Log, record that *Dr. Francis Morgan was kidnapped*.", "ops": [{"op": "note", "text": "Dr. Francis Morgan was kidnapped"}]},
+           {"text": "If any player “cheated,” add 1 [elder thing] chaos token to the chaos bag for the remainder of the campaign.", "ask": "Did any player cheat?", "ops": [{"op": "chaos", "token": "elder_thing", "delta": 1}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 experience as they reflect on the night’s events.", "xp": {"bonus": 1}}
+         ],
+         "next": [{"if": {"done": "ia"}, "to": "interlude1"}, {"to": "ia"}]},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the O’Bannion gang has a bone to pick with the investigators*.", "ops": [{"op": "note", "text": "the O’Bannion gang has a bone to pick with the investigators"}]},
+           {"text": "In your Campaign Log, record that *the investigators rescued Dr. Francis Morgan*. Any one investigator may choose to add Dr. Francis Morgan to their deck. This card does not count toward that investigator’s deck size.", "ops": [{"op": "note", "text": "the investigators rescued Dr. Francis Morgan"}]},
+           {"text": "If any player “cheated,” add 1 [elder thing] chaos token to the chaos bag for the remainder of the campaign.", "ask": "Did any player cheat?", "ops": [{"op": "chaos", "token": "elder_thing", "delta": 1}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": [{"if": {"done": "ia"}, "to": "interlude1"}, {"to": "ia"}]},
+        {"id": "r3", "title": "Resolution 3", "entry": {"label": ["Resolution 3"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Naomi has the investigators’ backs*.", "ops": [{"op": "note", "text": "Naomi has the investigators’ backs"}]},
+           {"text": "In your Campaign Log, record that *Dr. Francis Morgan was kidnapped*.", "ops": [{"op": "note", "text": "Dr. Francis Morgan was kidnapped"}]},
+           {"text": "If any player “cheated,” add 1 [elder thing] chaos token to the chaos bag for the remainder of the campaign.", "ask": "Did any player cheat?", "ops": [{"op": "chaos", "token": "elder_thing", "delta": 1}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": [{"if": {"done": "ia"}, "to": "interlude1"}, {"to": "ia"}]},
+        {"id": "r4", "title": "Resolution 4", "entry": {"label": ["Resolution 4"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the O’Bannion gang has a bone to pick with the investigators*.", "ops": [{"op": "note", "text": "the O’Bannion gang has a bone to pick with the investigators"}]},
+           {"text": "In your Campaign Log, record that *Dr. Francis Morgan was kidnapped*.", "ops": [{"op": "note", "text": "Dr. Francis Morgan was kidnapped"}]},
+           {"text": "If any player “cheated,” add 1 [elder thing] chaos token to the chaos bag for the remainder of the campaign.", "ask": "Did any player cheat?", "ops": [{"op": "chaos", "token": "elder_thing", "delta": 1}]},
+           {"text": "Each investigator suffers 1 physical trauma.", "ops": [{"op": "inv", "all": true, "field": "physical", "delta": 1}]},
+           {"text": "In your Campaign Log, record that *the investigators were unconscious for several hours*.", "ops": [{"op": "note", "text": "the investigators were unconscious for several hours"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 experience as they reflect on the night’s events.", "xp": {"bonus": 1}}
+         ],
+         "next": [{"if": {"done": "ia"}, "to": "interlude1"}, {"to": "ia"}]}
+      ]
+    },
+    {
+      "key": "interlude1", "match": "Armitage", "title": "Interlude I: Armitage’s Fate",
+      "decided_after": ["ia", "ib"],
+      "play": [
+        {"entry": {"label": ["Armitage’s Fate 1"], "starts": "You are more than a little rattled"}, "if": "the investigators were unconscious for several hours", "why": "the investigators were unconscious for several hours"},
+        {"entry": {"label": ["Armitage’s Fate 2"], "starts": "When you arrive at Dr. Armitage’s home"}, "if": {"not": "the investigators were unconscious for several hours"}, "why": "the investigators were not unconscious"}
+      ],
+      "outcomes": [
+        {"id": "f1", "title": "Armitage’s Fate 1", "entry": {"label": ["Armitage’s Fate 1"], "starts": "You are more than a little rattled"},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Dr. Henry Armitage was kidnapped*.", "ops": [{"op": "note", "text": "Dr. Henry Armitage was kidnapped"}]},
+           {"text": "Each investigator earns 2 bonus experience as reading Wilbur’s journal gives them insight into the hidden world of the mythos.", "ops": [{"op": "inv", "all": true, "field": "xp", "delta": 2}]}
+         ],
+         "next": "ii"},
+        {"id": "f2", "title": "Armitage’s Fate 2", "entry": {"label": ["Armitage’s Fate 2"], "starts": "When you arrive at Dr. Armitage’s home"},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators rescued Dr. Henry Armitage*. Any one investigator may choose to add Dr. Henry Armitage to their deck. This card does not count toward that investigator’s deck size.", "ops": [{"op": "note", "text": "the investigators rescued Dr. Henry Armitage"}]}
+         ],
+         "next": "ii"}
+      ]
+    },
+    {
+      "key": "ii", "match": "Miskatonic Museum", "title": "II: The Miskatonic Museum",
+      "decided_after": "interlude1",
+      "play": [
+        {"entry": {"label": ["Part 1"], "starts": "The notes written by Dr. Armitage"}, "if": "Dr. Henry Armitage was kidnapped", "why": "Dr. Henry Armitage was kidnapped"},
+        {"entry": {"label": ["Part 2"], "starts": "“My colleagues and I were quick"}, "if": "the investigators rescued Dr. Henry Armitage", "why": "the investigators rescued Dr. Henry Armitage"}
+      ],
+      "outcomes": [
+        {"id": "r0", "title": "No resolution", "entry": {"label": ["If no resolution was reached"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators failed to recover the Necronomicon*.", "ops": [{"op": "note", "text": "the investigators failed to recover the Necronomicon"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "iii"},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators destroyed the Necronomicon*.", "ops": [{"op": "note", "text": "the investigators destroyed the Necronomicon"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "iii"},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators took custody of the Necronomicon*.", "ops": [{"op": "note", "text": "the investigators took custody of the Necronomicon"}]},
+           {"text": "The investigators have earned The Necronomicon (Olaus Wormius Translation) card. Any one investigator may choose to add it to their deck. This card does not count towards that investigator’s deck size.",
+            "pick_inv": {"field": "assets", "append": "The Necronomicon (Olaus Wormius Translation)", "max": 1}},
+           {"text": "You have given in to the temptation of power. Add 1 [elder thing] chaos token to the chaos bag for the remainder of the campaign.", "ops": [{"op": "chaos", "token": "elder_thing", "delta": 1}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "iii"}
+      ]
+    },
+    {
+      "key": "iii", "match": "Essex County Express", "title": "III: The Essex County Express",
+      "outcomes": [
+        {"id": "defeat", "title": "Investigator Defeat", "entry": {"label": ["Investigator Defeat"]}, "completes": false,
+         "steps": [
+           {"text": "Each investigator who was defeated has acquired the Across Space and Time weakness and must add 1 copy of it to their deck.",
+            "pick_inv": {"field": "assets", "append": "Across Space and Time (weakness)"}},
+           {"text": "Each investigator who was defeated earns 1 bonus experience as their experience beyond the gate grants them insight into the cosmos.",
+            "pick_inv": {"field": "xp", "delta": 1}},
+           {"text": "If an investigator with The Necronomicon (Olaus Wormius Translation) in their deck was defeated, in your Campaign Log, record that *the Necronomicon was stolen*. The Necronomicon must be removed from that investigator’s deck.",
+            "if": "the investigators took custody of the Necronomicon", "ask": "Was the investigator with the Necronomicon defeated?",
+            "ops": [{"op": "note", "text": "the Necronomicon was stolen"}]},
+           {"text": "If an investigator with the Dr. Henry Armitage card in their deck was defeated, record that *Dr. Henry Armitage was kidnapped*.",
+            "if": "the investigators rescued Dr. Henry Armitage", "ask": "Was the investigator with Dr. Armitage defeated?",
+            "ops": [{"op": "note", "text": "Dr. Henry Armitage was kidnapped"}]},
+           {"text": "If an investigator with the Professor Warren Rice card in their deck was defeated, record that *Professor Warren Rice was kidnapped*.",
+            "if": "the investigators rescued Professor Warren Rice", "ask": "Was the investigator with Professor Rice defeated?",
+            "ops": [{"op": "note", "text": "Professor Warren Rice was kidnapped"}]},
+           {"text": "If an investigator with the Dr. Francis Morgan card in their deck was defeated, record that *Dr. Francis Morgan was kidnapped*.",
+            "if": "the investigators rescued Dr. Francis Morgan", "ask": "Was the investigator with Dr. Morgan defeated?",
+            "ops": [{"op": "note", "text": "Dr. Francis Morgan was kidnapped"}]},
+           {"text": "If no resolution was reached (each investigator was defeated): go to Resolution 2."}
+         ]},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "iv"},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators were delayed on their way to Dunwich*.", "ops": [{"op": "note", "text": "the investigators were delayed on their way to Dunwich"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "iv"}
+      ]
+    },
+    {
+      "key": "iv", "match": "Blood on the Altar", "title": "IV: Blood on the Altar",
+      "setup": [
+        {"text": "Potential sacrifices: Zebulon Whateley and Earl Sawyer, plus each character who was kidnapped:"},
+        {"if": "Dr. Henry Armitage was kidnapped", "text": "Dr. Henry Armitage (kidnapped)"},
+        {"if": "Professor Warren Rice was kidnapped", "text": "Professor Warren Rice (kidnapped)"},
+        {"if": "Dr. Francis Morgan was kidnapped", "text": "Dr. Francis Morgan (kidnapped)"},
+        {"if": "the investigators were delayed on their way to Dunwich", "text": "The investigators were delayed on their way to Dunwich: add 1 doom to agenda 1a."},
+        {"if": "the O’Bannion gang has a bone to pick with the investigators", "text": "The O’Bannion gang has a bone to pick with the investigators: shuffle the *Naomi’s Crew* encounter set into the encounter deck."}
+      ],
+      "outcomes": [
+        {"id": "r0", "title": "No resolution", "entry": {"label": ["If no resolution was reached"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the ritual was completed*.", "ops": [{"op": "note", "text": "the ritual was completed"}]},
+           {"text": "If there were any potential sacrifices remaining at the end of the game, place them underneath the agenda deck."},
+           {"text": "In your Campaign Log, under “Sacrificed to Yog-Sothoth,” record the names of each unique card that is underneath the agenda deck. Each of those cards is removed from all players’ decks for the remainder of the campaign.", "pick": "sacrificed"},
+           {"text": "If an investigator with The Necronomicon (Olaus Wormius Translation) in their deck was defeated, in your Campaign Log, record that *the Necronomicon was stolen*.",
+            "if": {"all": ["the investigators took custody of the Necronomicon", {"not": "the Necronomicon was stolen"}]}, "ask": "Was the investigator with the Necronomicon defeated?",
+            "ops": [{"op": "note", "text": "the Necronomicon was stolen"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 2 bonus experience as they gain insight into the hidden world of the Mythos.", "xp": {"bonus": 2}}
+         ],
+         "next": "v"},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators put Silas Bishop out of his misery*.", "ops": [{"op": "note", "text": "the investigators put Silas Bishop out of his misery"}]},
+           {"text": "In your Campaign Log, under “Sacrificed to Yog-Sothoth,” record the names of each unique card that is underneath the agenda deck.", "pick": "sacrificed"},
+           {"text": "If an investigator with The Necronomicon (Olaus Wormius Translation) in their deck was defeated, in your Campaign Log, record that *the Necronomicon was stolen*.",
+            "if": {"all": ["the investigators took custody of the Necronomicon", {"not": "the Necronomicon was stolen"}]}, "ask": "Was the investigator with the Necronomicon defeated?",
+            "ops": [{"op": "note", "text": "the Necronomicon was stolen"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 2 bonus experience as they gain insight into the hidden world of the Mythos.", "xp": {"bonus": 2}}
+         ],
+         "next": "interlude2"},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators restored Silas Bishop*.", "ops": [{"op": "note", "text": "the investigators restored Silas Bishop"}]},
+           {"text": "In your Campaign Log, under “Sacrificed to Yog-Sothoth,” record the names of each unique card that is underneath the agenda deck.", "pick": "sacrificed"},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 2 bonus experience as they gain insight into the hidden world of the Mythos.", "xp": {"bonus": 2}}
+         ],
+         "next": "interlude2"},
+        {"id": "r3", "title": "Resolution 3", "entry": {"label": ["Resolution 3"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators banished Silas Bishop*.", "ops": [{"op": "note", "text": "the investigators banished Silas Bishop"}]},
+           {"text": "In your Campaign Log, under “Sacrificed to Yog-Sothoth,” record the names of each unique card that is underneath the agenda deck.", "pick": "sacrificed"},
+           {"text": "If an investigator with The Necronomicon (Olaus Wormius Translation) in their deck was defeated, in your Campaign Log, record that *the Necronomicon was stolen*.",
+            "if": {"all": ["the investigators took custody of the Necronomicon", {"not": "the Necronomicon was stolen"}]}, "ask": "Was the investigator with the Necronomicon defeated?",
+            "ops": [{"op": "note", "text": "the Necronomicon was stolen"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 2 bonus experience as they gain insight into the hidden world of the Mythos.", "xp": {"bonus": 2}}
+         ],
+         "next": "interlude2"}
+      ]
+    },
+    {
+      "key": "interlude2", "match": "The Survivors", "title": "Interlude II: The Survivors",
+      "decided_after": "iv",
+      "play": [
+        {"entry": {"label": ["Dr. Henry Armitage", "If Dr. Henry Armitage"], "starts": "“It is far worse than we had thought,”"}, "if": {"not": {"listed": ["sacrificed", "Dr. Henry Armitage"]}}, "why": "Dr. Henry Armitage was not sacrificed"},
+        {"entry": {"label": ["Professor Warren Rice", "If Professor Warren Rice"], "starts": "Professor Rice adjusts his glasses"}, "if": {"not": {"listed": ["sacrificed", "Professor Warren Rice"]}}, "why": "Professor Warren Rice was not sacrificed"},
+        {"entry": {"label": ["Dr. Francis Morgan", "If Dr. Francis Morgan"], "starts": "“Thank you for everything you’ve done,” Dr. Morgan"}, "if": {"not": {"listed": ["sacrificed", "Dr. Francis Morgan"]}}, "why": "Dr. Francis Morgan was not sacrificed"},
+        {"entry": {"label": ["Zebulon Whateley", "If Zebulon Whateley"], "starts": "“Dunwich’s had its fair share of oddities,”"}, "if": {"not": {"listed": ["sacrificed", "Zebulon Whateley"]}}, "why": "Zebulon Whateley was not sacrificed"},
+        {"entry": {"label": ["Earl Sawyer", "If Earl Sawyer"], "starts": "“I never could’a made it"}, "if": {"not": {"listed": ["sacrificed", "Earl Sawyer"]}}, "why": "Earl Sawyer was not sacrificed"}
+      ],
+      "outcomes": [
+        {"id": "armitage", "title": "Dr. Henry Armitage survived", "completes": false,
+         "entry": {"label": ["Dr. Henry Armitage", "If Dr. Henry Armitage"], "starts": "“It is far worse than we had thought,”"},
+         "if": {"not": {"listed": ["sacrificed", "Dr. Henry Armitage"]}},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Dr. Henry Armitage survived The Dunwich Legacy*. If the Dr. Henry Armitage card is not already in an investigator’s deck, any one investigator may choose to add that card to their deck.", "ops": [{"op": "note", "text": "Dr. Henry Armitage survived The Dunwich Legacy"}]},
+           {"text": "If the Powder of Ibn-Ghazi card is not already in an investigator’s deck, any one investigator may choose to add that card to their deck.", "pick_inv": {"field": "assets", "append": "Powder of Ibn-Ghazi", "max": 1}}
+         ]},
+        {"id": "rice", "title": "Professor Warren Rice survived", "completes": false,
+         "entry": {"label": ["Professor Warren Rice", "If Professor Warren Rice"], "starts": "Professor Rice adjusts his glasses"},
+         "if": {"not": {"listed": ["sacrificed", "Professor Warren Rice"]}},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Professor Warren Rice survived The Dunwich Legacy*. If the Professor Warren Rice card is not already in an investigator’s deck, any one investigator may choose to add that card to their deck.", "ops": [{"op": "note", "text": "Professor Warren Rice survived The Dunwich Legacy"}]},
+           {"text": "If the Powder of Ibn-Ghazi card is not already in an investigator’s deck, any one investigator may choose to add that card to their deck.", "pick_inv": {"field": "assets", "append": "Powder of Ibn-Ghazi", "max": 1}}
+         ]},
+        {"id": "morgan", "title": "Dr. Francis Morgan survived", "completes": false,
+         "entry": {"label": ["Dr. Francis Morgan", "If Dr. Francis Morgan"], "starts": "“Thank you for everything you’ve done,” Dr. Morgan"},
+         "if": {"not": {"listed": ["sacrificed", "Dr. Francis Morgan"]}},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Dr. Francis Morgan survived The Dunwich Legacy*. If the Dr. Francis Morgan card is not already in an investigator’s deck, any one investigator may choose to add that card to their deck.", "ops": [{"op": "note", "text": "Dr. Francis Morgan survived The Dunwich Legacy"}]},
+           {"text": "If the Powder of Ibn-Ghazi card is not already in an investigator’s deck, any one investigator may choose to add that card to their deck.", "pick_inv": {"field": "assets", "append": "Powder of Ibn-Ghazi", "max": 1}}
+         ]},
+        {"id": "zebulon", "title": "Zebulon Whateley survived", "completes": false,
+         "entry": {"label": ["Zebulon Whateley", "If Zebulon Whateley"], "starts": "“Dunwich’s had its fair share of oddities,”"},
+         "if": {"not": {"listed": ["sacrificed", "Zebulon Whateley"]}},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Zebulon Whateley survived The Dunwich Legacy*. Any one investigator may choose to add the Zebulon Whateley card to their deck.", "ops": [{"op": "note", "text": "Zebulon Whateley survived The Dunwich Legacy"}]}
+         ]},
+        {"id": "earl", "title": "Earl Sawyer survived", "completes": false,
+         "entry": {"label": ["Earl Sawyer", "If Earl Sawyer"], "starts": "“I never could’a made it"},
+         "if": {"not": {"listed": ["sacrificed", "Earl Sawyer"]}},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Earl Sawyer survived The Dunwich Legacy*. Any one investigator may choose to add the Earl Sawyer card to their deck.", "ops": [{"op": "note", "text": "Earl Sawyer survived The Dunwich Legacy"}]}
+         ]},
+        {"id": "done", "title": "Finish the interlude",
+         "steps": [{"text": "For each of the 5 characters who are not listed under “Sacrificed to Yog-Sothoth,” read their associated passage. When you are done, proceed to Scenario V: Undimensioned and Unseen."}],
+         "next": "v"}
+      ]
+    },
+    {
+      "key": "v", "match": "Undimensioned and Unseen", "title": "V: Undimensioned and Unseen",
+      "setup": [
+        {"if": {"count": ["sacrificed", ">=", 4]}, "text": "{list:sacrificed} names under “Sacrificed to Yog-Sothoth” (4 or more): set 2 copies of Brood of Yog-Sothoth aside, out of play. Remove the final 3 copies from the game."},
+        {"if": {"count": ["sacrificed", "==", 3]}, "text": "3 names under “Sacrificed to Yog-Sothoth”: put 1 Brood of Yog-Sothoth into play in Cold Spring Glen, set 2 copies aside, out of play. Remove the final 2 copies from the game."},
+        {"if": {"count": ["sacrificed", "==", 2]}, "text": "2 names under “Sacrificed to Yog-Sothoth”: put 1 Brood of Yog-Sothoth into play in Cold Spring Glen, set 3 copies aside, out of play. Remove the final copy from the game."},
+        {"if": {"count": ["sacrificed", "<=", 1]}, "text": "{list:sacrificed} name(s) under “Sacrificed to Yog-Sothoth” (1 or fewer): put 1 Brood of Yog-Sothoth into play in Cold Spring Glen and 1 in Blasted Heath. Set the final 3 copies aside, out of play."}
+      ],
+      "outcomes": [
+        {"id": "calm", "title": "You calmed the townsfolk (Part 1)", "completes": false,
+         "entry": {"label": ["Part 1"], "starts": "You aim to calm the townsfolk"},
+         "steps": [{"text": "Record in your Campaign Log that *you calmed the townsfolk*. Continue to Setup.", "ops": [{"op": "note", "text": "you calmed the townsfolk"}, {"op": "note", "text": "you warned the townsfolk", "state": "off"}]}]},
+        {"id": "warn", "title": "You warned the townsfolk (Part 2)", "completes": false,
+         "entry": {"label": ["Part 2"], "starts": "You warn the townsfolk"},
+         "steps": [{"text": "Record in your Campaign Log that *you warned the townsfolk*. Continue to Setup.", "ops": [{"op": "note", "text": "you warned the townsfolk"}, {"op": "note", "text": "you calmed the townsfolk", "state": "off"}]}]},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *X brood escaped into the wild*. X is the total number of Brood of Yog-Sothoth still in play or set aside.", "counter_input": "brood"},
+           {"text": "If an investigator’s deck contains the Powder of Ibn-Ghazi card, remove it from that investigator’s deck."},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "vi"},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *no brood escaped into the wild*.", "ops": [{"op": "counter", "key": "brood", "value": 0}, {"op": "note", "text": "no brood escaped into the wild"}]},
+           {"text": "If an investigator’s deck contains the Powder of Ibn-Ghazi card, remove it from that investigator’s deck."},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "vi"}
+      ]
+    },
+    {
+      "key": "vi", "match": "Where Doom Awaits", "title": "VI: Where Doom Awaits",
+      "decided_after": "ib",
+      "play": [
+        {"entry": {"label": ["Part 1"], "starts": "The path leading up Sentinel Hill"}, "if": "Naomi has the investigators’ backs", "why": "Naomi has the investigators’ backs"}
+      ],
+      "cards": [
+        {"name": "Ascending the Hill (v. I)", "if": "the investigators restored Silas Bishop", "why": "the investigators restored Silas Bishop"},
+        {"name": "Ascending the Hill (v. II)", "if": {"all": [{"not": "the investigators restored Silas Bishop"}, {"any": ["the investigators failed to recover the Necronomicon", "the Necronomicon was stolen"]}]}, "why": "the Necronomicon was lost"},
+        {"name": "Ascending the Hill (v. III)", "if": {"all": [{"not": "the investigators restored Silas Bishop"}, {"not": "the investigators failed to recover the Necronomicon"}, {"not": "the Necronomicon was stolen"}]}, "why": "neither of the above"}
+      ],
+      "setup": [
+        {"if": "the investigators restored Silas Bishop", "text": "Use Act 2 — Ascending the Hill (v. I): *the investigators restored Silas Bishop*."},
+        {"if": {"all": [{"not": "the investigators restored Silas Bishop"}, {"any": ["the investigators failed to recover the Necronomicon", "the Necronomicon was stolen"]}]}, "text": "Use Act 2 — Ascending the Hill (v. II): the Necronomicon was not recovered or was stolen."},
+        {"if": {"all": [{"not": "the investigators restored Silas Bishop"}, {"not": "the investigators failed to recover the Necronomicon"}, {"not": "the Necronomicon was stolen"}]}, "text": "Use Act 2 — Ascending the Hill (v. III)."},
+        {"if": {"count": ["brood", ">=", 1]}, "text": "{counter:brood} Brood of Yog-Sothoth escaped into the wild: add {counter:brood} doom to agenda 1a."},
+        {"if": "the investigators put Silas Bishop out of his misery", "text": "*The investigators put Silas Bishop out of his misery*: put 1 “Conglomeration of Spheres” from the *Hideous Abominations* set into play at Ascending Path; shuffle the rest of that set into the encounter deck."},
+        {"text": "Based on your difficulty level, add chaos token(s) to the chaos bag for the remainder of the campaign: Easy –3, Standard –5, Hard –6, Expert –7.", "id": "doom-token",
+         "text_by_difficulty": {"Easy": "Easy difficulty: add a –3 chaos token to the chaos bag for the remainder of the campaign.", "Standard": "Standard difficulty: add a –5 chaos token to the chaos bag for the remainder of the campaign.", "Hard": "Hard difficulty: add a –6 chaos token to the chaos bag for the remainder of the campaign.", "Expert": "Expert difficulty: add a –7 chaos token to the chaos bag for the remainder of the campaign."},
+         "by_difficulty": {"Easy": [{"op": "chaos", "token": "-3", "delta": 1}], "Standard": [{"op": "chaos", "token": "-5", "delta": 1}], "Hard": [{"op": "chaos", "token": "-6", "delta": 1}], "Expert": [{"op": "chaos", "token": "-7", "delta": 1}]}}
+      ],
+      "outcomes": [
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators entered the gate*.", "ops": [{"op": "note", "text": "the investigators entered the gate"}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.", "xp": {"bonus": 0}}
+         ],
+         "next": "vii"},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Yog-Sothoth tore apart the barrier between worlds, and became one with all reality*.", "ops": [{"op": "note", "text": "Yog-Sothoth tore apart the barrier between worlds, and became one with all reality"}]},
+           {"text": "Each investigator is driven insane.", "ops": [{"op": "inv", "all": true, "field": "status", "value": "insane"}]},
+           {"text": "The investigators lose the campaign."}
+         ]}
+      ]
+    },
+    {
+      "key": "vii", "match": "Lost in Time and Space", "title": "VII: Lost in Time and Space",
+      "outcomes": [
+        {"id": "defeat", "title": "Investigator Defeat", "entry": {"label": ["Investigator Defeat"]}, "completes": false,
+         "steps": [
+           {"text": "Each defeated investigator is killed.", "pick_inv": {"field": "status", "value": "killed"}},
+           {"text": "If another resolution was reached, the other investigators read that resolution. If no resolution was reached and the investigators were at Act 4, go to Resolution 2; at Act 1, 2 or 3, go to Resolution 4."}
+         ]},
+        {"id": "r1", "title": "Resolution 1", "entry": {"label": ["Resolution 1"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *the investigators closed the tear in reality*.", "ops": [{"op": "note", "text": "the investigators closed the tear in reality"}]},
+           {"text": "Each investigator suffers 2 physical trauma and 2 mental trauma, as they never fully recover from their time spent outside the realm of reality.",
+            "ops": [{"op": "inv", "all": true, "field": "physical", "delta": 2}, {"op": "inv", "all": true, "field": "mental", "delta": 2}]},
+           {"text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 5 bonus experience, as they saved the world from being torn apart.", "xp": {"bonus": 5}},
+           {"text": "The investigators win the campaign!"}
+         ],
+         "next": "epilogue"},
+        {"id": "r2", "title": "Resolution 2", "entry": {"label": ["Resolution 2"]},
+         "steps": [{"text": "The investigators win the campaign…and are never seen or heard from again."}],
+         "next": "epilogue"},
+        {"id": "r3", "title": "Resolution 3", "entry": {"label": ["Resolution 3"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Yog-Sothoth has fled to another dimension*.", "ops": [{"op": "note", "text": "Yog-Sothoth has fled to another dimension"}]},
+           {"text": "Each investigator is killed.", "ops": [{"op": "inv", "all": true, "field": "status", "value": "killed"}]},
+           {"text": "The investigators win the campaign…and are never seen or heard from again."}
+         ],
+         "next": "epilogue"},
+        {"id": "r4", "title": "Resolution 4", "entry": {"label": ["Resolution 4"]},
+         "steps": [
+           {"text": "In your Campaign Log, record that *Yog-Sothoth tore apart the barriers between worlds, and became one with all reality*.", "ops": [{"op": "note", "text": "Yog-Sothoth tore apart the barrier between worlds, and became one with all reality"}]},
+           {"text": "Each surviving investigator is driven insane.", "ops": [{"op": "inv", "all": true, "field": "status", "value": "insane"}]},
+           {"text": "The investigators lose the campaign."}
+         ]}
+      ]
+    },
+    {
+      "key": "epilogue", "match": "Epilogue", "title": "Epilogue",
+      "decided_after": "vii",
+      "play": [
+        {"entry": {"label": ["Epilogue 1", "Entry 1"], "starts": "Six months had passed"}, "if": {"all": [{"resolution": ["vii", ["Resolution 1", "Resolution 2", "Resolution 3"]]}, "you calmed the townsfolk"]}, "why": "you won and calmed the townsfolk"},
+        {"entry": {"label": ["Epilogue 2", "Entry 2"], "starts": "Gené knelt closer"}, "if": {"all": [{"resolution": ["vii", ["Resolution 1", "Resolution 2", "Resolution 3"]]}, "you warned the townsfolk"]}, "why": "you won and warned the townsfolk"}
+      ],
+      "outcomes": [
+        {"id": "end", "title": "Campaign complete", "steps": [{"text": "Congratulations on completing The Dunwich Legacy!"}]}
+      ]
+    }
+  ]
+}
