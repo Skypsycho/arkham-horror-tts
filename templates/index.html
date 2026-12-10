@@ -1302,8 +1302,9 @@ body.guest .log-view input, body.guest .log-view textarea, body.guest .log-view 
 .tt-step:hover:not(:disabled) { background: var(--accent2); color: #fff; }
 .tt-step:disabled { opacity: 0.35; cursor: default; }
 .tt-next { margin-left: auto; font-size: 12px; color: var(--text2); }
-.tt-boxes { display: grid; grid-template-columns: repeat(35, 1fr); gap: 3px; }
+.tt-boxes { display: grid; grid-template-columns: repeat(35, 1fr); gap: 16px 3px; margin-top: 14px; }
 .tt-box {
+  position: relative; overflow: visible;
   height: 26px; min-width: 0; padding: 0;
   border: 1px solid var(--border); border-radius: 4px;
   background: var(--bg2); color: var(--accent);
@@ -1317,18 +1318,29 @@ body.guest .log-view input, body.guest .log-view textarea, body.guest .log-view 
 /* A letter the group wrote in during the campaign (Θ, ψ, δ) */
 .tt-box.written { border-style: dashed; color: #c9a0ff; }
 .tt-box.written.filled { color: var(--bg); }
+/* The box's number, above it */
+.tt-num {
+  position: absolute; left: -4px; right: -4px; bottom: calc(100% + 2px); text-align: center; pointer-events: none;
+  font-family: 'Segoe UI', system-ui, sans-serif; font-size: 10px; font-weight: 400; line-height: 1;
+  color: var(--text2); opacity: 0.75;
+}
+.tt-box.filled .tt-num { color: var(--accent); opacity: 1; }
+/* Narrow tracks (phones): only 1, 5, 10, 15… */
+.time-track { container-type: inline-size; }
+@container (max-width: 640px) {
+  .tt-box:not(:first-child):not(:nth-child(5n)) .tt-num { display: none; }
+}
 
 .map-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
 .map-filter { display: flex; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
 .map-filter button { background: transparent; border: none; color: var(--text2); padding: 5px 14px; font-size: 13px; cursor: pointer; }
 .map-filter button.active { background: var(--bg3); color: var(--accent); }
 .map-jump { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.map-jump input[type=text] {
-  width: 70px; flex: none; padding: 4px 8px; border-radius: 6px;
-  border: 1px solid var(--border); background: var(--bg2); color: var(--text);
-  font-family: 'Special Elite', 'Courier New', monospace; text-transform: uppercase;
+.map-jump select {
+  max-width: 260px; padding: 4px 8px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg2); color: var(--text); font-size: 13px;
 }
-.map-jump input[type=text].miss { border-color: var(--danger); }
+.map-jump select:focus { outline: none; border-color: var(--accent2); }
 .map-count { font-size: 12px; color: var(--text2); margin-left: auto; }
 .map-reset { background: transparent; border: 1px solid var(--border); color: var(--text2); border-radius: 14px; padding: 4px 12px; font-size: 12px; cursor: pointer; }
 .map-reset:hover { color: var(--text); border-color: var(--danger); }
@@ -2952,7 +2964,7 @@ function buildTimeTrack() {
     const tip = ls.map(l => MARKER_ONLY.has(l) ? `${l} (time marker)` : `Status Report ${GREEK_NAMES[l] || ''} (${l})`).join(', ');
     const written = ls.some(l => TIME_TRACK.marks[b] !== l);
     boxes += `<button class="tt-box${b <= t ? ' filled' : ''}${ls.length ? ' marked' : ''}${written ? ' written' : ''}" data-box="${b}"
-      title="${b}${tip ? ` — ${escAttr(tip)}` : ''}">${ls.join('')}</button>`;
+      title="${b}${tip ? ` — ${escAttr(tip)}` : ''}"><span class="tt-num">${b}</span>${ls.join('')}</button>`;
   }
   const next = Object.keys(marks).map(Number).sort((a, b) => a - b).find(b => b > t && marks[b].some(l => !MARKER_ONLY.has(l)));
   el.innerHTML = `
@@ -2990,7 +3002,8 @@ function renderMapList(panel) {
       ${[['all', 'All'], ['scenario', 'Scenarios'], ['story', 'Story']].map(([k, l]) =>
         `<button data-f="${k}" class="${mapFilter === k ? 'active' : ''}">${l}</button>`).join('')}
     </div>
-    <label class="map-jump">Go to file <input type="text" placeholder="11-B" maxlength="6" spellcheck="false"></label>
+    <label class="map-jump">Go to file <select class="map-jump-file"><option value="">Choose…</option>${mapFileOptions()}</select></label>
+    ${(companion.def && companion.def.locations) ? `<label class="map-jump">Go to location <select class="map-jump-loc"><option value="">Choose…</option>${mapLocationOptions()}</select></label>` : ''}
     <span class="map-count">${campaignProgress.visited.length} visited</span>
     <button class="map-reset" title="Clear visited files and time passed">Reset progress</button>`;
   bar.querySelectorAll('.map-filter button').forEach(b => b.onclick = () => {
@@ -2998,18 +3011,9 @@ function renderMapList(panel) {
     try { localStorage.setItem('mapFilter', mapFilter); } catch (e) {}
     renderScenarios();
   });
-  const jump = bar.querySelector('.map-jump input');
-  jump.onkeydown = (e) => {
-    if (e.key !== 'Enter') return;
-    const m = jump.value.trim().toUpperCase().match(/^(\d+)\s*[–\- ]?\s*([A-Z])?$/);
-    if (!m) return;
-    const si = currentCampaignData.findIndex(s => {
-      const f = fileInfo(s);
-      return f && f.num === Number(m[1]) && (!m[2] || f.code.slice(-1) === m[2]);
-    });
-    if (si >= 0) openPlayScenario(si);
-    else { jump.classList.add('miss'); setTimeout(() => jump.classList.remove('miss'), 600); }
-  };
+  bar.querySelectorAll('.map-jump select').forEach(sel => sel.onchange = () => {
+    if (sel.value !== '') openPlayScenario(Number(sel.value));
+  });
   bar.querySelector('.map-reset').onclick = () => showModal('Reset progress',
     'Clear the visited files and set time passed back to 0? (This is shared by every device.)',
     async () => { await saveProgress({ reset: true }); renderScenarios(); },
@@ -3075,6 +3079,23 @@ function lockedPlace(scenario) {
   if (!f || !locked || !locked[f.code]) return null;
   const unlocked = listValues('unlocked').some(v => v.indexOf(f.code) >= 0);
   return unlocked ? null : locked[f.code];
+}
+
+// "Go to file": every file by number, with ✓ visited / 🔒 locked
+function mapFileOptions() {
+  return currentCampaignData.map((s, si) => ({ s, si, f: fileInfo(s) })).filter(x => x.f)
+    .sort((a, b) => a.f.num - b.f.num)
+    .map(({ s, si, f }) => `<option value="${si}">${escHtml(`${f.code} · ${f.title}${isVisited(s) ? ' ✓' : ''}${companion.pt && lockedPlace(s) ? ' 🔒' : ''}`)}</option>`).join('');
+}
+// "Go to location": the cities on the map that lead to a file (rules: locations)
+function mapLocationOptions() {
+  const locs = (companion.def && companion.def.locations) || {};
+  return Object.keys(locs).sort((a, b) => a.localeCompare(b)).map(place => {
+    const si = currentCampaignData.findIndex(s => { const f = fileInfo(s); return f && f.code === locs[place]; });
+    if (si < 0) return '';
+    const s = currentCampaignData[si], f = fileInfo(s);
+    return `<option value="${si}">${escHtml(`${place} — ${f.code} ${f.title}${isVisited(s) ? ' ✓' : ''}${companion.pt && lockedPlace(s) ? ' 🔒' : ''}`)}</option>`;
+  }).join('');
 }
 
 function buildFileRow(si) {

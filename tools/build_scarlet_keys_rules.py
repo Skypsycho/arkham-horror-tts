@@ -28,6 +28,16 @@ LOCKED = {"14–C": "Kabul, Quito, San Juan, Reykjavik (status report ζ)", "27�
           "45–P": "Manokwari (File 44–O or 55–X)", "46–Q": "Kuala Lumpur (File 50–S)",
           "50–S": "Hong Kong (File 32–J or status report ψ)", "56–Y": "Bermuda Triangle (File 51–T)",
           "59–Z": "Tunguska (status report β)"}
+# Where each file is on the map (the Campaign Log's world map): "Go to location"
+LOCATIONS = {
+    "Alexandria": "38–N", "Anchorage": "33–K", "Bermuda": "20–E", "Bermuda Triangle": "56–Y",
+    "Bombay": "36–L", "Buenos Aires": "16–D", "Constantinople (Istanbul)": "21–F", "Havana": "28–I",
+    "Hong Kong": "50–S", "Kabul": "14–C", "Kathmandu": "53–V", "Kuala Lumpur": "46–Q", "Lagos": "37–M",
+    "London": "27–H", "Manokwari": "45–P", "Marrakesh": "11–B", "Moscow": "26–G", "Nairobi": "54–W",
+    "Perth": "55–X", "Quito": "14–C", "Reykjavik": "14–C", "Rio de Janeiro": "44–O", "Rome": "51–T",
+    "San Francisco": "26–G", "San Juan": "14–C", "Shanghai": "32–J", "Stockholm": "36–L", "Sydney": "49–R",
+    "Tokyo": "37–M", "Tunguska": "59–Z", "Ybor City": "52–U",
+}
 SPOT = {"14–C": ["Kabul (14–C)", "Quito (14–C)", "San Juan (14–C)", "Reykjavik (14–C)"],
         "27–H": ["London (27–H)"], "45–P": ["Manokwari (45–P)"], "46–Q": ["Kuala Lumpur (46–Q)"],
         "50–S": ["Hong Kong (50–S)"], "56–Y": ["Bermuda Triangle (56–Y)"], "59–Z": ["Tunguska (59–Z)"]}
@@ -843,6 +853,7 @@ DEF = {
     "keys": KEYS,
     "bearers": BEARERS,
     "locked": LOCKED,
+    "locations": LOCATIONS,
     "lists": [{"key": "unlocked", "name": "Unlocked destinations", "options": [v for vs in SPOT.values() for v in vs]}],
     "counters": [{"key": "wrong_leads", "name": "Wrong leads"}],
     # Recorded by side stories outside this guide (Fortune and Folly)

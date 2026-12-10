@@ -303,6 +303,12 @@ def test_rules_file_is_consistent(path):
                         assert op["bearer"] in d.get("bearers", []), f"{s['key']}/{o['id']}: unknown bearer {op['bearer']!r}"
     # Side stories outside the guide record notes the rules can't
     notes.update(_norm(t) for t in d.get("extra_notes", []))
+    # Map locations ("Go to location") and locked spots name files the rules know
+    codes = {s["title"].split(":")[0] for s in d["scenarios"]}
+    for place, code in (d.get("locations") or {}).items():
+        assert code in codes, f"location {place}: unknown file {code}"
+    for code in (d.get("locked") or {}):
+        assert code in codes, f"locked: unknown file {code}"
     # The finale's vote (The Scarlet Keys): every variant's condition and votes
     trial = d.get("trial")
     if trial:
