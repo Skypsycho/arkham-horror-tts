@@ -560,34 +560,79 @@ def _ensure_guide_pdf(guide):
     return pdf_path
 
 
-@app.route("/api/campaign/<campaign_id>/merge-extraction", methods=["POST"])
-def api_merge_extraction(campaign_id):
-    """Re-extract the campaign's guide and merge it into the library entry,
-    keeping edits, audio and ArkhamDB cards (see merge.py). Preview by
-    default; {"apply": true} backs the file up and saves."""
+# Reading a guide (import, Update from guide) takes ~30 s on a PC and minutes
+# on the NAS, longer than the reverse proxy waits for a response (60 s). So it
+# runs in a thread: a request that isn't done within JOB_WAIT seconds answers
+# 202 {"job_id"} and the page polls /api/job/<job_id>.
+jobs = {}                  # job_id -> {"campaign", "status", "at", "result" | "error", "extracted"?}
+jobs_lock = threading.Lock()
+JOB_WAIT = 20
+JOB_TTL = 3600
+
+
+class JobFailed(Exception):
+    """A job's error message for the user."""
+
+
+def _job_response(job_id, job):
+    if job["status"] == "done":
+        return jsonify(dict(job["result"], status="done", job_id=job_id))
+    if job["status"] == "error":
+        return jsonify({"status": "error", "error": job["error"], "job_id": job_id}), 500
+    return jsonify({"status": "running", "job_id": job_id}), 202
+
+
+def _start_job(campaign_id, work):
+    """Run work(job) -> result dict in a thread; answer with the result if it
+    is done within JOB_WAIT seconds, else 202 with the job id to poll."""
+    job_id = uuid.uuid4().hex[:12]
+    job = {"campaign": campaign_id, "status": "running", "at": time.time()}
+    with jobs_lock:
+        now = time.time()
+        for jid in [j for j, x in jobs.items() if x["status"] != "running" and now - x["at"] > JOB_TTL]:
+            del jobs[jid]
+        jobs[job_id] = job
+
+    def run():
+        try:
+            result = work(job)
+            job.update(status="done", result=result, at=time.time())
+        except JobFailed as e:
+            job.update(status="error", error=str(e), at=time.time())
+        except Exception as e:
+            job.update(status="error", error=f"Failed: {e}", at=time.time())
+
+    worker = threading.Thread(target=run, daemon=True)
+    worker.start()
+    worker.join(JOB_WAIT)
+    return _job_response(job_id, job)
+
+
+@app.route("/api/job/<job_id>")
+def api_job_status(job_id):
+    with jobs_lock:
+        job = jobs.get(job_id)
+    if not job:
+        return jsonify({"status": "error", "error": "This job was lost (the server restarted?). Please try again."}), 404
+    return _job_response(job_id, job)
+
+
+def _read_guide(pdf_path):
+    try:
+        return extract_sections(str(pdf_path))
+    except Exception as e:
+        raise JobFailed(f"Extraction failed: {e}")
+
+
+def _merge_result(campaign_id, extracted, apply):
+    """Merge an extraction into the library file; save it (with a backup) if `apply`."""
     from merge import ACTION_TITLES, merge_campaign
 
     path = DATA_DIR / f"{campaign_id}.json"
-    if not path.exists():
-        return jsonify({"error": "Campaign not found"}), 404
-    guide = _guide_for_campaign(campaign_id)
-    if not guide:
-        return jsonify({"error": "This campaign wasn't imported from a Fantasy Flight guide, so there's nothing to re-read."}), 400
-    apply = bool((request.get_json(silent=True) or {}).get("apply"))
-
-    try:
-        pdf_path = _ensure_guide_pdf(guide)
-    except Exception as e:
-        return jsonify({"error": f"Download failed: {e}"}), 500
-    try:
-        extracted = extract_sections(str(pdf_path))
-    except Exception as e:
-        return jsonify({"error": f"Extraction failed: {e}"}), 500
-
     with open(path, encoding="utf-8") as f:
         existing = json.load(f)
     has_audio = lambda e: bool(e.get("audio_file")) and (AUDIO_DIR / e["audio_file"]).exists()
-    merged, report = merge_campaign(existing, extracted, has_audio)
+    merged, report = merge_campaign(existing, json.loads(json.dumps(extracted)), has_audio)
     changed = merged != existing
 
     sections = []
@@ -613,7 +658,53 @@ def api_merge_extraction(campaign_id):
             json.dump(merged, f, indent=2, ensure_ascii=False)
         result["applied"] = True
         result["backup"] = f"data/_backups/{backup.name}"
-    return jsonify(result)
+    return result
+
+
+@app.route("/api/campaign/<campaign_id>/merge-extraction", methods=["POST"])
+def api_merge_extraction(campaign_id):
+    """Re-extract the campaign's guide and merge it into the library entry,
+    keeping edits, audio and ArkhamDB cards (see merge.py). Preview by
+    default; {"apply": true} backs the file up and saves. With the `job_id`
+    of a finished preview, Apply reuses its extraction. Answers with the
+    result, or 202 {"job_id"} to poll at /api/job/<job_id>."""
+    path = DATA_DIR / f"{campaign_id}.json"
+    if not path.exists():
+        return jsonify({"error": "Campaign not found"}), 404
+    guide = _guide_for_campaign(campaign_id)
+    if not guide:
+        return jsonify({"error": "This campaign wasn't imported from a Fantasy Flight guide, so there's nothing to re-read."}), 400
+    body = request.get_json(silent=True) or {}
+    apply = bool(body.get("apply"))
+
+    with jobs_lock:
+        prev = jobs.get(body.get("job_id") or "")
+        extracted = prev.get("extracted") if prev and prev["campaign"] == campaign_id else None
+    if extracted is not None:
+        try:
+            return jsonify(dict(_merge_result(campaign_id, extracted, apply), status="done", job_id=body["job_id"]))
+        except Exception as e:
+            return jsonify({"error": f"Merge failed: {e}"}), 500
+
+    def work(job):
+        try:
+            pdf_path = _ensure_guide_pdf(guide)
+        except Exception as e:
+            raise JobFailed(f"Download failed: {e}")
+        extracted = _read_guide(pdf_path)
+        job["extracted"] = extracted     # kept for Apply
+        try:
+            return _merge_result(campaign_id, extracted, apply)
+        except Exception as e:
+            raise JobFailed(f"Merge failed: {e}")
+
+    return _start_job(campaign_id, work)
+
+
+@app.route("/api/merge-extraction/<job_id>")
+def api_merge_extraction_status(job_id):
+    """Older name of /api/job/<job_id> (a page loaded before the update)."""
+    return api_job_status(job_id)
 
 
 @app.route("/api/ffg-campaigns")
@@ -634,38 +725,26 @@ def api_ffg_download():
     campaign_id = re.sub(r"[^\w\s\-]", "", campaign_name)
     campaign_id = re.sub(r"\s+", "_", campaign_id).lower()[:60]
 
-    filename = url.rsplit("/", 1)[-1]
-    pdf_path = UPLOAD_DIR / filename
-    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    already_downloaded = (UPLOAD_DIR / url.rsplit("/", 1)[-1]).exists()
 
-    already_downloaded = pdf_path.exists()
-    if not already_downloaded:
-        import urllib.request
+    def work(job):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "ArkhamTTS/1.0"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                with open(pdf_path, "wb") as f:
-                    f.write(r.read())
+            pdf_path = _ensure_guide_pdf(guide)
         except Exception as e:
-            return jsonify({"error": f"Download failed: {e}"}), 500
+            raise JobFailed(f"Download failed: {e}")
+        sections = _read_guide(pdf_path)
+        output_path = DATA_DIR / f"{campaign_id}.json"
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(sections, f, indent=2, ensure_ascii=False)
+        _render_cover(campaign_id, pdf_path)
+        return {
+            "campaign_id": campaign_id,
+            "scenarios": len(sections),
+            "entries": sum(len(s["entries"]) for s in sections),
+            "cached": already_downloaded,
+        }
 
-    try:
-        sections = extract_sections(str(pdf_path))
-    except Exception as e:
-        return jsonify({"error": f"Extraction failed: {e}"}), 500
-
-    output_path = DATA_DIR / f"{campaign_id}.json"
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(sections, f, indent=2, ensure_ascii=False)
-    _render_cover(campaign_id, pdf_path)
-
-    total = sum(len(s["entries"]) for s in sections)
-    return jsonify({
-        "campaign_id": campaign_id,
-        "scenarios": len(sections),
-        "entries": total,
-        "cached": already_downloaded,
-    })
+    return _start_job(campaign_id, work)
 
 
 @app.route("/api/extract", methods=["POST"])
@@ -688,26 +767,23 @@ def api_extract():
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     pdf_file.save(str(pdf_path))
 
-    try:
-        sections = extract_sections(str(pdf_path))
-    except Exception as e:
-        return jsonify({"error": f"Extraction failed: {e}"}), 500
+    def work(job):
+        sections = _read_guide(pdf_path)
+        output_path = DATA_DIR / f"{campaign_id}.json"
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(sections, f, indent=2, ensure_ascii=False)
+        # Remember the source PDF so the cover can be re-rendered from it
+        meta = _load_campaign_meta()
+        meta.setdefault(campaign_id, {})["pdf"] = pdf_path.name
+        _save_campaign_meta(meta)
+        _render_cover(campaign_id, pdf_path)
+        return {
+            "campaign_id": campaign_id,
+            "scenarios": len(sections),
+            "entries": sum(len(s["entries"]) for s in sections),
+        }
 
-    output_path = DATA_DIR / f"{campaign_id}.json"
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(sections, f, indent=2, ensure_ascii=False)
-    # Remember the source PDF so the cover can be re-rendered from it
-    meta = _load_campaign_meta()
-    meta.setdefault(campaign_id, {})["pdf"] = pdf_path.name
-    _save_campaign_meta(meta)
-    _render_cover(campaign_id, pdf_path)
-
-    total = sum(len(s["entries"]) for s in sections)
-    return jsonify({
-        "campaign_id": campaign_id,
-        "scenarios": len(sections),
-        "entries": total,
-    })
+    return _start_job(campaign_id, work)
 
 
 @app.route("/api/campaign/<campaign_id>")

@@ -79,3 +79,62 @@ def test_campaign_without_guide(env):
 def test_unknown_campaign(env):
     client, _ = env
     assert client.post("/api/campaign/nope/merge-extraction", json={}).status_code == 404
+
+
+def test_slow_guide_runs_as_a_job(env, monkeypatch):
+    """On the NAS reading a guide outlasts the reverse proxy's timeout: the
+    request answers 202 with a job to poll, and Apply reuses the extraction."""
+    import threading
+    client, data_dir = env
+    release = threading.Event()
+    calls = []
+
+    def slow_extract(path):
+        calls.append(path)
+        release.wait(5)
+        return json.loads(json.dumps(EXTRACTED))
+
+    monkeypatch.setattr(appmod, "extract_sections", slow_extract)
+    monkeypatch.setattr(appmod, "JOB_WAIT", 0.05)
+    r = client.post("/api/campaign/the_path_to_carcosa/merge-extraction", json={})
+    assert r.status_code == 202 and r.json["status"] == "running"
+    job_id = r.json["job_id"]
+    assert client.get(f"/api/merge-extraction/{job_id}").status_code == 202
+    release.set()
+    for _ in range(100):
+        s = client.get(f"/api/merge-extraction/{job_id}")
+        if s.status_code != 202:
+            break
+        threading.Event().wait(0.02)
+    assert s.status_code == 200 and s.json["status"] == "done" and s.json["changed"] and not s.json["applied"]
+    # Apply with the preview's job: saved right away, the guide isn't read again
+    a = client.post("/api/campaign/the_path_to_carcosa/merge-extraction", json={"apply": True, "job_id": job_id})
+    assert a.status_code == 200 and a.json["applied"] and len(calls) == 1
+    assert [e["text"] for e in read(data_dir, "the_path_to_carcosa")[0]["entries"]] == [NEW_TEXT, DREAM]
+    assert client.get("/api/merge-extraction/nope").status_code == 404
+
+
+def test_slow_import_runs_as_a_job(env, monkeypatch):
+    """Importing a guide from the FFG catalog goes through the same jobs."""
+    import threading
+    client, data_dir = env
+    release = threading.Event()
+
+    def slow_extract(path):
+        release.wait(5)
+        return json.loads(json.dumps(EXTRACTED))
+
+    monkeypatch.setattr(appmod, "extract_sections", slow_extract)
+    monkeypatch.setattr(appmod, "_render_cover", lambda cid, pdf: None)
+    monkeypatch.setattr(appmod, "JOB_WAIT", 0.05)
+    guide = next(g for g in appmod.FFG_CAMPAIGN_GUIDES if g["name"] == "The Path to Carcosa")
+    r = client.post("/api/ffg-download", json={"name": "Fresh Carcosa", "url": guide["url"]})
+    assert r.status_code == 202
+    release.set()
+    for _ in range(100):
+        s = client.get(f"/api/job/{r.json['job_id']}")
+        if s.status_code != 202:
+            break
+        threading.Event().wait(0.02)
+    assert s.status_code == 200 and s.json["campaign_id"] == "fresh_carcosa" and s.json["entries"] == 2
+    assert read(data_dir, "fresh_carcosa") == EXTRACTED

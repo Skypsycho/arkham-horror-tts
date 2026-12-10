@@ -91,7 +91,7 @@ CLAUDE.md               - This file (project context for Claude Code)
 - Entries with audio on disk: text and scenario never changed (reported instead); labels may still upgrade
 - Moves entries to the scenario the extractor now assigns, except audio entries and the only entry of a group (likely deliberate grouping)
 - Removes old fragments now contained in a merged entry (no audio only); adds new passages after their extraction-order predecessor; never touches ArkhamDB card entries (Deck subgroups / page 0); unmatched entries are reported, not deleted
-- Also in the web UI: Edit mode toolbar → "⟳ Update from guide" (only for campaigns from the FFG catalog, `has_guide` in `/api/library`) → `POST /api/campaign/<id>/merge-extraction` previews; `{"apply": true}` backs up and saves. Downloads the guide PDF to `uploads/` if missing (`_ensure_guide_pdf`). This is how to apply extractor fixes on the NAS (no SSH)
+- Also in the web UI: Edit mode toolbar → "⟳ Update from guide" (only for campaigns from the FFG catalog, `has_guide` in `/api/library`) → `POST /api/campaign/<id>/merge-extraction` previews; `{"apply": true}` backs up and saves. Downloads the guide PDF to `uploads/` if missing (`_ensure_guide_pdf`). This is how to apply extractor fixes on the NAS (no SSH). Reading a guide takes ~30 s on the PC (Scarlet Keys) and longer on the NAS, past the DSM reverse proxy's 60 s timeout, so it runs in a thread (`_start_job`, shared with `/api/ffg-download` and `/api/extract`): the request waits `JOB_WAIT` (20 s), then answers 202 `{job_id}` and the page polls `GET /api/job/<job_id>` (`followJob` in the frontend). Apply sends the preview's `job_id` and reuses its extraction (no second read)
 - Note: `/api/ffg-download` still **overwrites** the campaign file — use merge for an existing campaign
 
 ### Entry Label Detection (`_detect_entry_label`)
@@ -228,7 +228,7 @@ python -m pytest -m "not pdf"   # fast unit + ArkhamDB tests only
 - `tests/test_arkhamdb_import.py` — import endpoint with saved pack responses in `tests/fixtures/` (no network): aliases, twins, backs without italics, branching backs → choices, replacing merged entries
 - `tests/test_auth.py` — login, setup token, lockout, logout, API key never returned
 - `tests/test_generate_bulk.py` — bulk generation scope, skipping, edits during a job, one job per campaign (fake TTS)
-- `tests/test_merge_endpoint.py` — Update from guide endpoint (preview, apply + backup, non-catalog campaigns)
+- `tests/test_merge_endpoint.py` — Update from guide endpoint (preview, apply + backup, non-catalog campaigns, slow guide → job + polling, Apply reuses the extraction, slow import → job)
 - `tests/test_covers.py` — cover strips: render on request / on upload, library URL, cleanup on delete, crop centre
 - `tests/test_library_names.py` — default campaign names, custom name wins, "Ungrouped" → "Campaign Intro"
 - `tests/test_merge.py` — merge rules on synthetic campaigns (edits/audio/cards protected, moves, fragments, additions)
@@ -244,9 +244,10 @@ python -m pytest -m "not pdf"   # fast unit + ArkhamDB tests only
 - `POST /api/campaign/<id>/rename` - Rename campaign display name
 - `POST /api/reorder-campaigns` - Set campaign display order
 - `GET /api/ffg-campaigns` - List available FFG campaign guide PDFs
-- `POST /api/ffg-download` - Download FFG campaign guide PDF and extract sections
-- `POST /api/campaign/<id>/merge-extraction` - Re-extract the campaign's FFG guide and merge it in (preview; `apply: true` saves with a backup)
-- `POST /api/extract` - Upload PDF and extract sections (multipart form)
+- `POST /api/ffg-download` - Download FFG campaign guide PDF and extract sections (202 `{job_id}` when it takes longer than 20 s)
+- `POST /api/campaign/<id>/merge-extraction` - Re-extract the campaign's FFG guide and merge it in (preview; `apply: true` saves with a backup; `job_id` reuses a finished preview's extraction). Slow guides answer 202 `{job_id}`
+- `GET /api/job/<job_id>` - Poll a guide-reading job (import or Update from guide; 202 while running). `/api/merge-extraction/<job_id>` is an older alias
+- `POST /api/extract` - Upload PDF and extract sections (multipart form; 202 `{job_id}` when it takes longer than 20 s)
 - `POST /api/generate/<id>` - Bulk generate missing audio (background job, returns job_id + total); optional `scenario_idx` / `subgroup` scope
 - `GET /api/generate/status/<job_id>` - Poll bulk generation progress
 - `GET|POST /api/campaign/<id>/progress` - Scarlet Keys map state of a playthrough (`pt`; visited files, time passed)

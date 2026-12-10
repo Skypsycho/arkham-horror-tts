@@ -5274,6 +5274,27 @@ async function loadFFGCampaigns() {
   } catch (e) {}
 }
 
+// JSON from the server, or an error that says what came back instead
+// (a proxy's HTML error page when the server is restarting or too slow)
+async function jobJson(res) {
+  const text = await res.text();
+  try { return JSON.parse(text); } catch (e) {
+    return { error: `The server answered with an error page (HTTP ${res.status}${res.status === 502 || res.status === 504 ? ': it is restarting or took too long' : ''}). Please try again.` };
+  }
+}
+
+// Reading a guide runs as a job on the server: follow it until it's done.
+// onWait(seconds since `started`) is called while waiting.
+async function followJob(res, onWait, started = Date.now()) {
+  let data = await jobJson(res);
+  while (data.status === 'running' && data.job_id) {
+    await new Promise(r => setTimeout(r, 2000));
+    if (onWait) onWait(Math.round((Date.now() - started) / 1000));
+    data = await jobJson(await fetch(`/api/job/${data.job_id}`));
+  }
+  return data;
+}
+
 async function downloadFromFFG() {
   const sel = document.getElementById('ffgCampaign');
   const status = document.getElementById('ffgStatus');
@@ -5286,16 +5307,17 @@ async function downloadFromFFG() {
   const name = sel.options[sel.selectedIndex].dataset.name;
   const btn = document.getElementById('ffgDownloadBtn');
   btn.disabled = true;
-  status.textContent = 'Downloading and extracting... this may take a minute.';
+  status.textContent = 'Downloading and reading the guide… this can take a few minutes on the NAS.';
   status.className = 'status-msg';
 
+  const t0 = Date.now();
   try {
     const res = await fetch('/api/ffg-download', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, url: sel.value }),
     });
-    const data = await res.json();
+    const data = await followJob(res, s => { status.textContent = `Reading the guide… (${s} s, this can take a few minutes on the NAS)`; }, t0);
     if (data.error) {
       status.textContent = data.error;
       status.className = 'status-msg error';
@@ -5333,9 +5355,10 @@ async function extractPdf() {
   formData.append('pdf', fileInput.files[0]);
   formData.append('campaign_name', nameInput.value);
 
+  const t0 = Date.now();
   try {
     const res = await fetch('/api/extract', { method: 'POST', body: formData });
-    const data = await res.json();
+    const data = await followJob(res, s => { status.textContent = `Reading the guide… (${s} s, this can take a few minutes on the NAS)`; }, t0);
     if (data.error) {
       status.textContent = data.error;
       status.className = 'status-msg error';
@@ -5900,28 +5923,43 @@ function mergeBusy(text) {
   document.getElementById('mergeApply').style.display = 'none';
 }
 
+let mergeJobId = null;   // the preview's job: Apply reuses its reading of the guide
+
 function openMergeDialog(campaignId) {
   mergeCampaign = campaignId;
+  mergeJobId = null;
   document.getElementById('mergeCancel').textContent = 'Cancel';
   mergeDialog.showModal();
   runMerge(false);
 }
 
+
 async function runMerge(apply) {
   const campaignId = mergeCampaign;
-  mergeBusy(apply ? 'Saving…' : 'Reading the campaign guide… this can take up to a minute.');
+  const started = Date.now();
+  const busyText = () => apply && mergeJobId ? 'Saving…'
+    : `Reading the campaign guide… this can take a few minutes on the NAS (${Math.round((Date.now() - started) / 1000)} s).`;
+  mergeBusy(busyText());
   let data;
   try {
     const res = await fetch(`/api/campaign/${campaignId}/merge-extraction`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ apply }),
+      body: JSON.stringify({ apply, job_id: mergeJobId }),
     });
-    data = await res.json();
+    data = await jobJson(res);
+    // Still reading the guide: poll the job
+    while (data.status === 'running' && mergeCampaign === campaignId && mergeDialog.open) {
+      await new Promise(r => setTimeout(r, 2000));
+      if (mergeCampaign !== campaignId || !mergeDialog.open) return;
+      mergeBusy(busyText());
+      data = await jobJson(await fetch(`/api/job/${data.job_id}`));
+    }
   } catch (e) {
     data = { error: 'Network error: ' + e.message };
   }
   if (mergeCampaign !== campaignId || !mergeDialog.open) return;
+  if (data.job_id && !data.error) mergeJobId = data.job_id;
   const body = document.getElementById('mergeBody');
   const applyBtn = document.getElementById('mergeApply');
   if (data.error) {
