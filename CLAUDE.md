@@ -19,6 +19,7 @@ generate.py             - ElevenLabs TTS generation (supports model selection)
 arkham_tts.py           - CLI entry point (extract / generate / voices / merge)
 merge.py                - Merge a fresh extraction into an existing, user-edited campaign
 covers.py               - Renders a strip of a guide's first page (cover art) for the sidebar row
+investigators.py        - Investigator list from ArkhamDB (reprints/alternates folded) + square portrait crops of the card art
 companion.py            - Campaign companion state: playthroughs (one per group) and their Campaign Log operations
 campaign_rules/         - Per-campaign companion rules (<campaign_id>.json): what each resolution records, which passage to read, setup changes
 templates/index.html    - Full UI (single file, inline CSS/JS)
@@ -27,6 +28,8 @@ data/                   - Campaign JSON files (extracted sections)
 data/_arkhamdb_packs.json - Cached ArkhamDB pack list (with cycle grouping)
 data/_progress.json     - Playthroughs per campaign (Campaign Log, chaos bag, investigators, Scarlet Keys map) shared by every device
 data/_auth.json         - Login account (username, password hash), session secret — never commit
+data/_arkhamdb_investigators.json - Cached investigator list (refreshed weekly; a stale copy is used when ArkhamDB is down)
+data/_portraits/        - Investigator portraits `<code>-r<PORTRAIT_REV>.jpg` (256px squares cropped from the ArkhamDB card image)
 data/_covers/           - Cover strips per campaign (`<id>-r<COVER_REV>.jpg`), re-rendered from the PDF in uploads/
 audio/                  - Generated audio files in human-readable paths (<Campaign>/<Scenario>/<Entry>.ext)
 uploads/                - Temporarily stored PDFs uploaded via web UI
@@ -34,7 +37,7 @@ settings.json           - ElevenLabs API key, voice ID, model ID
 requirements.txt        - Python dependencies (flask, pdfplumber, elevenlabs)
 requirements-dev.txt    - Adds pytest
 tests/                  - pytest suite (see Tests below); tests/fixtures/ holds saved ArkhamDB responses
-static/                 - Served by Flask at /static/: cthulhu-profile.png (selected-campaign head art), cthulhu-arms.svg (its tentacles)
+static/                 - Served by Flask at /static/: cthulhu-profile.png (selected-campaign head art), cthulhu-arms.svg (its tentacles), fonts/arkham-icons.woff (ArkhamDB's icon font: chaos token symbols)
 tools/build_carcosa_rules.py - Generates campaign_rules/the_path_to_carcosa.json (its resolutions repeat the same token/VIP/tally steps)
 tools/build_forgotten_age_rules.py - Generates campaign_rules/the_forgotten_age.json (supplies, Yig's Fury, Harbinger steps)
 tools/build_scarlet_keys_rules.py - Generates campaign_rules/the_scarlet_keys.json (Keys, time, trust/secrecy swaps, unlocks, status reports, the finale's vote)
@@ -112,6 +115,8 @@ CLAUDE.md               - This file (project context for Claude Code)
 ### Campaign companion (`companion.py`, `campaign_rules/`)
 - **Playthrough** = one group's run of one campaign: group name, difficulty, investigators (player, name, unspent `xp`, `earned`, physical/mental trauma, story assets text, status killed/insane), Campaign Notes (`{text, crossed, scenario}`), named `lists`, `counters`, `chaos` bag `{token: n}` (tokens in `companion.TOKENS`), `scenarios` played `[{key, resolution}]`, `next` (scenario key the last record pointed to), Scarlet Keys `visited`/`time`/`time_marks` (`{letter: box}`: Θ, ψ, δ written under Time Passed)/`keys` (`{Key: bearer}`)/`stolen` (`{Key: bearer before status report ζ}`), `free_notes`, `history` + `undo`. Stored in `data/_progress.json` as `{campaign_id: {"playthroughs": [...]}}`; the first format (`{visited, time}` per campaign) is read as a first playthrough "Group 1"
 - Changed only through operations (`apply_op`: note on/crossed/off, list, counter, chaos, chaos_bag, inv (one `idx` or `all` living investigators; an `xp` delta also adds to `earned` unless `spend`; `assets` with `append` adds a line once), inv_add (at most 4 not killed/insane — a replacement fits beside the killed — and 12 listed)/inv_remove, supply (`{idx|all, item, delta|value}` → investigator `supplies: {item: n}`), scenario, next, visit, time (`value` or `delta`), time_mark (`{letter, offset}` from the current time, capped at box 35, or `{letter, box}`), key (`{key, bearer, steal?}`; a bearer set without `steal` forgets that it was stolen), keys_return, group, difficulty, free_notes), applied as an all-or-nothing batch under `progress_lock`. A batch sent with `record: {title}` is undoable (snapshot in `undo`, `UNDO_DEPTH` 30); plain Log edits are not
+- **Investigators and portraits** (`investigators.py`): `GET /api/investigators` serves ArkhamDB's investigators (one per name: the original card, not reprints `duplicate_of`, parallel `alternate_of` or later re-releases), sorted by faction then name; the first request starts a background thread that crops every missing portrait (`_warm_portraits`). `GET /api/investigator/<code>/portrait.jpg` crops the left-hand art of the card front to a square once (rotating cards stored upright, e.g. Hank Samson); bump `PORTRAIT_REV` after changing the crop. Each playthrough investigator stores the card `code`; the new-group form and each Log card have a round portrait button that opens the picker (`pickInvestigator`: search, faction filter, grid; the group's other picks dimmed). Typing a name that matches an investigator picks it; logs from before portraits match by name (`portraitHtml`). Faction colours on the portrait border
+- **Chaos tokens** are drawn as round coins (`tokenPill`): numbers as text, symbols as glyphs of the ArkhamDB icon font (`TOKEN_GLYPHS`: skull k, cultist l, tablet q, elder thing n, auto-fail m, elder sign o, bless v, curse w, frost x), coloured per token (`.tok-*`). Used in the Log's chaos bag, `[token]` pills in rules texts and record summaries
 - Deleting a playthrough or its campaign writes `data/_backups/playthroughs-<id>-<timestamp>.json` first
 - The active playthrough is chosen per device (localStorage `playthrough|<campaign>`, default: most recently updated). `/api/campaign/<id>/progress` (Scarlet Keys map) takes `pt` and creates "Group 1" when none exists
 - **Rules files** `campaign_rules/<campaign_id>.json` (The Dunwich Legacy, Night of the Zealot, Brethren of Ash, The Path to Carcosa, The Forgotten Age, The Scarlet Keys; Carcosa's, Forgotten Age's and Scarlet Keys' are generated by `tools/build_*_rules.py`: edit the script, not the JSON), `supplies` (`items` with costs, `points` per phase for 1–4 investigators: shown on the Log page): `difficulties` (starting bags), `lists`, `counters`, `scenarios[]` with `key`, `match` (substring of the library scenario name; make it specific enough not to hit a codex group: `"II: Smoke and Mirrors"`, not `"Smoke and Mirrors"`), `title`, `hidden` (not listed in the Log's scenario checklist: a codex group that only needs `decided_after`), `decided_after` (scenario keys that must be played before the log picks passages there, also for automatic "If …" matching), `play` (passage + condition: "Read this" / "Skip"; with `who: {has|lacks: supply}` or `{asset: text}` the badge names the investigators who read it: "Read: Ursula Downs"), `cards` (card versions left out of the deck when their condition fails), `setup` (reminders shown above the intro when their condition holds; `ops`/`by_difficulty` give an "Add to the chaos bag" button, `text_by_difficulty` shows only the line for the playthrough's difficulty), `outcomes` (one per resolution/choice: `entry` matcher, `steps`, `next`, `completes: false` for passages that don't finish the scenario)
@@ -233,6 +238,7 @@ python -m pytest -m "not pdf"   # fast unit + ArkhamDB tests only
 - `tests/test_library_names.py` — default campaign names, custom name wins, "Ungrouped" → "Campaign Intro"
 - `tests/test_merge.py` — merge rules on synthetic campaigns (edits/audio/cards protected, moves, fragments, additions)
 - `tests/test_generate_redacted.py` — redacted text → spoken parts + static as WAV (fake TTS client)
+- `tests/test_investigators.py` — investigator list folding (reprints, alternates, re-releases), portrait crop (landscape/upright cards), endpoints cache list and portraits (ArkhamDB faked), playthrough investigators keep their card code
 - `tests/test_progress.py` — campaign progress endpoint (visited, time, reset, removed with the campaign)
 - `tests/test_companion.py` — playthroughs, log operations (story card append, replacement investigators), undo, old progress format, map progress per playthrough, rules files consistency (incl. `choose` options, Keys/bearers, trial sections, notes counted in `compare`), Scarlet Keys ops (Keys, stolen/returned, time marks, undo); (pdf) rules matchers find their passages in every campaign with rules (incl. the trial's variants)
 - Run the suite after any change to `extract.py`; fixes for one campaign often regress another
@@ -272,6 +278,8 @@ python -m pytest -m "not pdf"   # fast unit + ArkhamDB tests only
 - `DELETE /api/campaign/<id>` - Delete entire campaign and audio (optional `keep_audio` flag)
 - `POST /api/arkhamdb/import/<id>` - Import agenda/act cards from ArkhamDB pack
 - `GET /api/arkhamdb/packs` - List ArkhamDB packs (cached, grouped by cycle)
+- `GET /api/investigators` - Investigator list (ArkhamDB, cached) for the Campaign Log picker
+- `GET /api/investigator/<code>/portrait.jpg` - Square portrait cropped from the card art (cached in data/_portraits/)
 - `GET /api/credits` - ElevenLabs credit/character usage
 - `GET /api/settings` / `PUT /api/settings` - Read/write app settings (API key write-only)
 - `GET|POST /login`, `GET|POST /setup?token=…`, `POST /logout`, `GET /api/me` - Authentication

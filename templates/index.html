@@ -945,8 +945,52 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 .ptd-line label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text2); }
 .ptd-line label:first-child { flex: 1; }
 .ptd-invs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px; }
-.ptd-inv { display: flex; gap: 6px; }
+.ptd-inv { display: flex; gap: 6px; align-items: center; }
 .ptd-inv input { flex: 1; width: 0; }
+
+/* Investigator portraits (ArkhamDB card art) */
+.inv-portrait {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+  background: var(--bg2); border: 2px solid var(--border); color: var(--text2);
+  font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600;
+}
+.inv-portrait.none::after { content: '+'; font-size: 20px; line-height: 1; }
+.inv-portrait.none.named::after { content: none; }
+.inv-portrait.f-guardian { border-color: #2b80c5; }
+.inv-portrait.f-seeker { border-color: #ec8426; }
+.inv-portrait.f-rogue { border-color: #107116; }
+.inv-portrait.f-mystic { border-color: #4331b9; }
+.inv-portrait.f-survivor { border-color: #cc3038; }
+.inv-portrait.f-neutral { border-color: #8a8a8a; }
+.inv-pick { background: none; border: none; padding: 0; cursor: pointer; border-radius: 50%; flex-shrink: 0; }
+.inv-pick:hover .inv-portrait { box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.45); }
+.inv-pick.big .inv-portrait { width: 64px; height: 64px; font-size: 22px; }
+.inv-head { display: flex; gap: 10px; align-items: center; }
+.inv-head-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.inv-sub { font-size: 12px; color: var(--text2); padding: 0 4px; font-style: italic; }
+.ptd-avatars { display: inline-flex; margin-right: 6px; vertical-align: middle; }
+.ptd-avatars .inv-portrait { width: 22px; height: 22px; border-width: 1px; font-size: 10px; margin-right: -5px; }
+.ptd-avatars .inv-portrait:last-child { margin-right: 0; }
+
+.inv-picker { width: min(860px, 96vw); }
+.ip-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.ip-bar input { flex: 1; min-width: 160px; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg2); color: var(--text); font-size: 14px; }
+.ip-factions { display: flex; flex-wrap: wrap; gap: 4px; }
+.ip-factions button { background: transparent; border: 1px solid var(--border); color: var(--text2); border-radius: 14px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+.ip-factions button.on { background: var(--bg3); color: var(--accent); border-color: var(--accent2); }
+.ip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; max-height: 60vh; overflow-y: auto; padding: 4px; }
+.ip-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
+  background: transparent; border: 1px solid transparent; border-radius: 10px; color: var(--text); cursor: pointer; text-align: center;
+}
+.ip-tile:hover { background: var(--surface); border-color: var(--border); }
+.ip-tile.current { border-color: var(--accent); }
+.ip-tile.taken { opacity: 0.4; }
+.ip-tile .inv-portrait { width: 84px; height: 84px; border-width: 3px; }
+.ip-name { font-size: 13px; line-height: 1.2; }
+.ip-sub { font-size: 11px; color: var(--text2); font-style: italic; line-height: 1.2; }
+.ip-empty { color: var(--text2); padding: 20px; text-align: center; grid-column: 1 / -1; }
 .ptd-foot { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
 .ptd-hint { font-size: 12px; color: var(--text2); }
 
@@ -1023,13 +1067,23 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 .note-add .btn, .list-add .btn, .chaos-add .btn { padding: 6px 12px; font-size: 13px; }
 
 .tok {
-  display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600;
-  background: var(--surface2); color: var(--text); border: 1px solid var(--border); white-space: nowrap; font-style: normal;
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 1.9em; height: 1.9em; border-radius: 50%; flex-shrink: 0; margin: 0 1px;
+  background: radial-gradient(circle at 35% 30%, #4b505e, #1a1c23 72%);
+  border: 2px solid #b8975a; box-shadow: 0 1px 3px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(0,0,0,0.6);
+  color: #f2ead8; font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif;
+  font-size: 12px; font-weight: 700; font-style: normal; line-height: 1; white-space: nowrap; letter-spacing: -0.5px;
+  font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1;
 }
-.tok.sym { background: #3a1f2b; border-color: #7a3a4f; color: #f3c9d4; }
-.tok-elder_sign.sym, .tok-bless.sym { background: #1f3a2b; border-color: #3a7a50; color: #c9f3d6; }
-.tok-autofail.sym, .tok-curse.sym { background: #2b1a1a; border-color: #a33; color: #ffb3b3; }
-.tok-frost.sym { background: #1a2b3a; border-color: #4a7aa3; color: #cfe6ff; }
+/* Chaos token symbols: the official icons (ArkhamDB's icon font, served from static/fonts) */
+@font-face { font-family: 'ArkhamIcons'; src: url('/static/fonts/arkham-icons.woff') format('woff'); font-display: block; }
+.tok i { font-family: 'ArkhamIcons'; font-style: normal; font-weight: normal; font-size: 1.2em; letter-spacing: 0; }
+.tok-autofail { color: #ff5545; }
+.tok-elder_sign { color: #7cc8ff; }
+.tok-bless { color: #f5cf5a; border-color: #f5cf5a; }
+.tok-curse { color: #c08cff; border-color: #7d4bb8; background: radial-gradient(circle at 35% 30%, #3e2f55, #17121f 72%); }
+.tok-frost { color: #bfeaff; border-color: #7cc8ff; }
+.chaos-tok .tok { font-size: 15px; }
 .chaos-bag { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .chaos-tok { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text2); }
 .chaos-tok b { color: var(--text); font-weight: 600; }
@@ -2217,7 +2271,7 @@ input:focus { outline: none; border-color: var(--accent); }
 
     <h3>Library: Campaign Log (keeping track)</h3>
     <ul>
-      <li>Each group playing a campaign gets its own <strong>playthrough</strong>. Start one with <span class="help-key">&#9873; Start a playthrough</span> in the toolbar (group name, difficulty, players and investigators). Several groups can play the same campaign side by side: the same button switches between them. Playthroughs are saved on the server, so every device sees the same log.</li>
+      <li>Each group playing a campaign gets its own <strong>playthrough</strong>. Start one with <span class="help-key">&#9873; Start a playthrough</span> in the toolbar (group name, difficulty, players and investigators). Click the round <span class="help-key">+</span> next to a player to choose their investigator from the official list with their portrait (or type the name); click a portrait on the Log page to change it. Several groups can play the same campaign side by side: the same button switches between them. Playthroughs are saved on the server, so every device sees the same log.</li>
       <li><span class="help-key">&#128220; Log</span> shows the Campaign Log: investigators (unspent experience, trauma, story cards, killed or insane), Campaign Notes (cross out or delete them), the chaos bag, the campaign's own lists and counters, which scenarios were played, and your own notes.</li>
       <li>In Play mode, after reading a resolution, press <span class="help-key">&#128220; Record</span> beside it (or a button in the box at the bottom of the scenario). It lists the guide's instructions with what each one changes: notes to record, tokens to add, experience (enter the Victory X total), names for a list. Untick anything that didn't happen and press <span class="help-key">&#10003; Record</span>. It then offers to continue with the scenario the guide sends you to.</li>
       <li>When the log decides which passage to read, it's marked <span class="help-key">Read this</span> and the others say <span class="help-key">Skip</span>. That covers intros like Armitage's Fate 1 or 2, card sides with conditions, and card versions such as Ascending the Hill (the ones that don't apply are left out of the deck). Setup changes from your log appear above the intro.</li>
@@ -3061,14 +3115,102 @@ const TOKEN_LABELS = {
 const DIFFICULTIES = ['Easy', 'Standard', 'Hard', 'Expert'];
 
 function tokenLabel(t) { return TOKEN_LABELS[t] || t.replace('-', '−'); }
+// Glyphs of the icon font (static/fonts/arkham-icons.woff, from ArkhamDB)
+const TOKEN_GLYPHS = {
+  skull: 'k', cultist: 'l', tablet: 'q', elder_thing: 'n', autofail: 'm', elder_sign: 'o', bless: 'v', curse: 'w', frost: 'x',
+};
+// A chaos token drawn as a round coin: the official symbol, or the number
 function tokenPill(t, extra = '') {
-  const sym = TOKEN_LABELS[t] ? ' sym' : '';
-  return `<span class="tok tok-${escAttr(t.replace('+', 'p').replace('-', 'm'))}${sym}${extra}">${escHtml(tokenLabel(t))}</span>`;
+  const glyph = TOKEN_GLYPHS[t];
+  return `<span class="tok tok-${escAttr(t.replace('+', 'p').replace('-', 'm'))}${extra}" title="${escAttr(tokenLabel(t))}" role="img" aria-label="${escAttr(tokenLabel(t))}">${glyph ? `<i>${glyph}</i>` : escHtml(tokenLabel(t))}</span>`;
 }
 
 function ptStoreKey(id) { return `playthrough|${id}`; }
 
+// ── Investigators: the official list and portrait art (from ArkhamDB, cached by the server) ──
+let investigatorList = null;          // [{code, name, subname, faction, pack}] once loaded
+let investigatorListPromise = null;
+function loadInvestigatorList() {
+  if (!investigatorListPromise) {
+    investigatorListPromise = fetch('/api/investigators').then(r => r.ok ? r.json() : [])
+      .catch(() => []).then(list => { investigatorList = Array.isArray(list) ? list : []; return investigatorList; });
+  }
+  return investigatorListPromise;
+}
+const FACTION_LABELS = { guardian: 'Guardian', seeker: 'Seeker', rogue: 'Rogue', mystic: 'Mystic', survivor: 'Survivor', neutral: 'Neutral' };
+function investigatorByCode(code) { return code && investigatorList ? investigatorList.find(i => i.code === code) || null : null; }
+function investigatorByName(name) {
+  const n = normText(name).replace(/["“”]/g, '');
+  return n && investigatorList ? investigatorList.find(i => normText(i.name).replace(/["“”]/g, '') === n) || null : null;
+}
+function initials(name) {
+  return String(name || '').replace(/["“”]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+}
+// A round portrait (or the investigator's initials, or "+" when nobody is chosen)
+function portraitHtml(code, name) {
+  // Logs from before portraits only have the name: match it to the list
+  if (!code && name) code = (investigatorByName(name) || {}).code || '';
+  const inv = investigatorByCode(code);
+  const faction = inv ? ` f-${inv.faction}` : '';
+  if (code) return `<img class="inv-portrait${faction}" src="/api/investigator/${encodeURIComponent(code)}/portrait.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), {className: 'inv-portrait none named', textContent: '${escAttr(initials(name))}'}))">`;
+  return `<span class="inv-portrait none${name ? ' named' : ''}">${escHtml(initials(name))}</span>`;
+}
+
+// Choose an investigator: resolves {code, name} or null when closed
+let pickerFaction = 'all';
+async function pickInvestigator(currentCode, takenCodes = []) {
+  let dlg = document.getElementById('invPicker');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = 'invPicker';
+    dlg.className = 'help-dialog app-dialog inv-picker';
+    dlg.innerHTML = `
+      <div class="help-head"><h2>Choose an investigator</h2><button class="help-close" title="Close">&times;</button></div>
+      <div class="help-body">
+        <div class="ip-bar"><input type="search" class="ip-search" placeholder="Search by name…" autocomplete="off">
+          <div class="ip-factions">${['all'].concat(Object.keys(FACTION_LABELS)).map(f =>
+            `<button type="button" data-f="${f}">${f === 'all' ? 'All' : FACTION_LABELS[f]}</button>`).join('')}</div></div>
+        <div class="ip-grid"><div class="ip-empty">Loading the investigators from ArkhamDB…</div></div>
+      </div>`;
+    document.body.appendChild(dlg);
+    dlg.querySelector('.help-close').onclick = () => dlg.close();
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+  const grid = dlg.querySelector('.ip-grid');
+  const search = dlg.querySelector('.ip-search');
+  search.value = '';
+  const render = () => {
+    dlg.querySelectorAll('.ip-factions button').forEach(b => b.classList.toggle('on', b.dataset.f === pickerFaction));
+    if (!investigatorList) return;
+    const q = normText(search.value).replace(/["“”]/g, '');
+    const shown = investigatorList.filter(i => (pickerFaction === 'all' || i.faction === pickerFaction) &&
+      (!q || normText(i.name).replace(/["“”]/g, '').indexOf(q) >= 0 || normText(i.subname).indexOf(q) >= 0));
+    grid.innerHTML = shown.map(i => `
+      <button type="button" class="ip-tile${i.code === currentCode ? ' current' : ''}${takenCodes.indexOf(i.code) >= 0 && i.code !== currentCode ? ' taken' : ''}" data-code="${escAttr(i.code)}" title="${escAttr(`${i.name} — ${i.subname} (${FACTION_LABELS[i.faction]}, ${i.pack})`)}">
+        ${portraitHtml(i.code, i.name)}<span class="ip-name">${escHtml(i.name)}</span><span class="ip-sub">${escHtml(i.subname)}</span></button>`).join('')
+      || `<div class="ip-empty">${investigatorList.length ? 'Nobody matches.' : 'Couldn’t load the investigators from ArkhamDB. Type the name instead.'}</div>`;
+  };
+  dlg.querySelectorAll('.ip-factions button').forEach(b => b.onclick = () => { pickerFaction = b.dataset.f; render(); });
+  search.oninput = render;
+  render();
+  if (!dlg.open) dlg.showModal();
+  search.focus();
+  loadInvestigatorList().then(render);
+  return new Promise(resolve => {
+    let picked = null;
+    grid.onclick = (e) => {
+      const t = e.target.closest('.ip-tile');
+      if (!t) return;
+      const inv = investigatorByCode(t.dataset.code);
+      picked = inv ? { code: inv.code, name: inv.name } : null;
+      dlg.close();
+    };
+    dlg.addEventListener('close', () => resolve(picked), { once: true });
+  });
+}
+
 async function loadCompanion(id) {
+  loadInvestigatorList();   // portraits for the Log (cached by the browser after the first time)
   companion.campaignId = id;
   companion.def = null; companion.pts = []; companion.pt = null; companion.catalogue = null;
   try {
@@ -3477,10 +3619,11 @@ function openPlaythroughs() {
   const rows = companion.pts.map(p => {
     const done = p.scenarios.length;
     const invs = p.investigators.map(i => i.name || i.player).filter(Boolean).join(', ');
+    const avatars = p.investigators.filter(i => !i.status && (i.code || i.name)).map(i => portraitHtml(i.code, i.name)).join('');
     return `
       <label class="ptd-row${companion.pt && companion.pt.id === p.id ? ' on' : ''}">
         <input type="radio" name="ptPick" value="${escAttr(p.id)}" ${companion.pt && companion.pt.id === p.id ? 'checked' : ''}>
-        <span class="ptd-main"><span class="ptd-group">${escHtml(p.group)}</span>
+        <span class="ptd-main"><span class="ptd-group">${avatars ? `<span class="ptd-avatars">${avatars}</span>` : ''}${escHtml(p.group)}</span>
           <span class="ptd-sub">${escHtml([p.difficulty, invs, `${done} played`].filter(Boolean).join(' · '))}</span></span>
         <button type="button" class="ptd-del" data-id="${escAttr(p.id)}" title="Delete this playthrough">&#10005;</button>
       </label>`;
@@ -3517,8 +3660,12 @@ function newPlaythroughForm() {
       </div>
       <div class="ptd-invs">
         ${[0, 1, 2, 3].map(i => `
-          <div class="ptd-inv"><input name="player${i}" maxlength="80" placeholder="Player ${i + 1}">
-          <input name="inv${i}" maxlength="80" placeholder="Investigator"></div>`).join('')}
+          <div class="ptd-inv" data-i="${i}">
+            <button type="button" class="inv-pick" title="Choose the investigator">${portraitHtml('', '')}</button>
+            <input name="player${i}" maxlength="80" placeholder="Player ${i + 1}">
+            <input name="inv${i}" maxlength="80" placeholder="Investigator" list="invNames">
+            <input type="hidden" name="code${i}"></div>`).join('')}
+        <datalist id="invNames"></datalist>
       </div>
       <div class="ptd-foot">
         ${companion.def && companion.def.difficulties ? '<span class="ptd-hint">The chaos bag starts with the guide’s tokens for this difficulty.</span>' : '<span class="ptd-hint">Set up the chaos bag on the Log page.</span>'}
@@ -3529,10 +3676,32 @@ function newPlaythroughForm() {
 
 function bindNewPlaythroughForm(root, done) {
   const form = root.querySelector('.ptd-form');
+  loadInvestigatorList().then(list => {
+    const dl = form.querySelector('#invNames');
+    if (dl) dl.innerHTML = list.map(i => `<option value="${escAttr(i.name)}">`).join('');
+  });
+  // Portrait button: pick from the list; typing a name picks it when it matches
+  form.querySelectorAll('.ptd-inv').forEach(row => {
+    const i = row.dataset.i;
+    const nameIn = row.querySelector(`[name=inv${i}]`), codeIn = row.querySelector(`[name=code${i}]`);
+    const show = () => { row.querySelector('.inv-pick').innerHTML = portraitHtml(codeIn.value, nameIn.value); };
+    row.querySelector('.inv-pick').onclick = async () => {
+      const taken = [...form.querySelectorAll('input[type=hidden]')].map(x => x.value).filter(Boolean);
+      const inv = await pickInvestigator(codeIn.value, taken);
+      if (!inv) return;
+      nameIn.value = inv.name; codeIn.value = inv.code; show();
+    };
+    nameIn.addEventListener('change', () => {
+      const inv = investigatorByName(nameIn.value);
+      codeIn.value = inv ? inv.code : '';
+      if (inv) nameIn.value = inv.name;
+      show();
+    });
+  });
   form.onsubmit = async (e) => {
     e.preventDefault();
     const f = new FormData(form);
-    const investigators = [0, 1, 2, 3].map(i => ({ player: f.get(`player${i}`), name: f.get(`inv${i}`) }))
+    const investigators = [0, 1, 2, 3].map(i => ({ player: f.get(`player${i}`), name: f.get(`inv${i}`), code: f.get(`code${i}`) }))
       .filter(i => (i.player || '').trim() || (i.name || '').trim());
     const r = await fetch(`/api/campaign/${companion.campaignId}/playthroughs`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -3627,11 +3796,17 @@ function fillInvestigators(box, save) {
   const supplyItems = supplyDef ? supplyDef.items : [];
   box.innerHTML = pt.investigators.map((inv, i) => `
     <div class="inv-card${inv.status ? ' out ' + inv.status : ''}" data-i="${i}">
-      <div class="inv-top">
-        <input class="inv-name" data-f="name" value="${escAttr(inv.name)}" placeholder="Investigator" maxlength="80">
-        <button class="inv-del" title="Remove investigator">&#10005;</button>
+      <div class="inv-head">
+        <button class="inv-pick big" title="Choose the investigator">${portraitHtml(inv.code, inv.name)}</button>
+        <div class="inv-head-main">
+          <div class="inv-top">
+            <input class="inv-name" data-f="name" value="${escAttr(inv.name)}" placeholder="Investigator" maxlength="80" list="invNamesLog">
+            <button class="inv-del" title="Remove investigator">&#10005;</button>
+          </div>
+          ${(investigatorByCode(inv.code) || investigatorByName(inv.name)) ? `<span class="inv-sub">${escHtml((investigatorByCode(inv.code) || investigatorByName(inv.name)).subname)}</span>` : ''}
+          <input class="inv-player" data-f="player" value="${escAttr(inv.player)}" placeholder="Player" maxlength="80">
+        </div>
       </div>
-      <input class="inv-player" data-f="player" value="${escAttr(inv.player)}" placeholder="Player" maxlength="80">
       <div class="inv-stats">
         <div><span>Unspent XP</span>${stepper(inv.xp, 'data-f="xp"', 'Experience: + earned, − spent')}<small>${inv.earned || 0} earned</small></div>
         <div><span>Physical</span>${stepper(inv.physical, 'data-f="physical"', 'Physical trauma')}</div>
@@ -3648,10 +3823,25 @@ function fillInvestigators(box, save) {
       </select>
     </div>`).join('') + (pt.investigators.filter(i => !i.status).length < 4
       ? `<button class="inv-add">+ ${pt.investigators.some(i => i.status) ? 'Add investigator (replacement)' : 'Add investigator'}</button>` : '');
+  box.insertAdjacentHTML('beforeend', `<datalist id="invNamesLog">${(investigatorList || []).map(i => `<option value="${escAttr(i.name)}">`).join('')}</datalist>`);
+  if (!investigatorList) loadInvestigatorList().then(list => { if (list.length && companion.pt === pt) renderScenarios(); });
   box.querySelectorAll('.inv-card').forEach(card => {
     const idx = Number(card.dataset.i);
     card.querySelectorAll('input[data-f], textarea[data-f], select[data-f]').forEach(inp =>
-      inp.onchange = () => save([{ op: 'inv', idx, field: inp.dataset.f, value: inp.value }]));
+      inp.onchange = () => {
+        // A typed name that is an investigator's gets their portrait; another name drops it
+        if (inp.dataset.f === 'name') {
+          const found = investigatorByName(inp.value);
+          return save([{ op: 'inv', idx, field: 'name', value: found ? found.name : inp.value },
+                       { op: 'inv', idx, field: 'code', value: found ? found.code : '' }]);
+        }
+        save([{ op: 'inv', idx, field: inp.dataset.f, value: inp.value }]);
+      });
+    card.querySelector('.inv-pick').onclick = async () => {
+      const taken = pt.investigators.map(i => i.code).filter(Boolean);
+      const inv = await pickInvestigator(pt.investigators[idx].code, taken);
+      if (inv) save([{ op: 'inv', idx, field: 'name', value: inv.name }, { op: 'inv', idx, field: 'code', value: inv.code }]);
+    };
     card.querySelectorAll('.stepper button').forEach(b => b.onclick = () => {
       const d = Number(b.dataset.d);
       save([{ op: 'inv', idx, field: b.dataset.f, delta: d, spend: b.dataset.f === 'xp' && d < 0 }]);

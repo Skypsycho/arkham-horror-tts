@@ -21,6 +21,7 @@ from flask import Flask, jsonify, render_template, request, send_from_directory
 import auth
 import companion
 import covers
+import investigators
 from extract import extract_sections
 from generate import audio_ext, generate_audio_entry
 
@@ -190,9 +191,64 @@ def api_companion(campaign_id):
     })
 
 
+# Investigators for the Campaign Log (ArkhamDB list + portrait art, see investigators.py)
+def _investigator_list():
+    return investigators.load_list(DATA_DIR / "_arkhamdb_investigators.json")
+
+
+_portraits_warming = threading.Lock()
+
+
+def _warm_portraits(items):
+    """Crop every missing portrait in the background (one card image at a
+    time), so the picker doesn't wait on ArkhamDB the first time it opens."""
+    if not _portraits_warming.acquire(blocking=False):
+        return
+    try:
+        for inv in items:
+            if not investigators.portrait_path(PORTRAITS_DIR, inv["code"]).exists():
+                try:
+                    investigators.ensure_portrait(PORTRAITS_DIR, inv)
+                except Exception:
+                    pass
+                time.sleep(0.2)
+    finally:
+        _portraits_warming.release()
+
+
+@app.route("/api/investigators")
+def api_investigators():
+    try:
+        items = _investigator_list()
+    except Exception as e:
+        return jsonify({"error": f"Couldn't load the investigators from ArkhamDB: {e}"}), 502
+    if not app.config.get("TESTING") and any(not investigators.portrait_path(PORTRAITS_DIR, i["code"]).exists() for i in items):
+        threading.Thread(target=_warm_portraits, args=(items,), daemon=True).start()
+    return jsonify([{k: i[k] for k in ("code", "name", "subname", "faction", "pack")} for i in items])
+
+
+@app.route("/api/investigator/<code>/portrait.jpg")
+def api_investigator_portrait(code):
+    if not investigators.CODE_RE.match(code):
+        return jsonify({"error": "Unknown investigator"}), 404
+    path = investigators.portrait_path(PORTRAITS_DIR, code)
+    if not path.exists():
+        try:
+            inv = next((i for i in _investigator_list() if i["code"] == code), None)
+            if not inv:
+                return jsonify({"error": "Unknown investigator"}), 404
+            path = investigators.ensure_portrait(PORTRAITS_DIR, inv)
+        except Exception as e:
+            return jsonify({"error": f"Couldn't get the portrait: {e}"}), 502
+    resp = send_from_directory(path.parent, path.name, mimetype="image/jpeg")
+    resp.cache_control.max_age = 30 * 24 * 3600
+    resp.cache_control.public = False
+    return resp
+
+
 @app.route("/api/campaign/<campaign_id>/playthroughs", methods=["POST"])
 def api_create_playthrough(campaign_id):
-    """{"group", "difficulty", "investigators": [{"player", "name"}]}; the chaos
+    """{"group", "difficulty", "investigators": [{"player", "name", "code"?}]}; the chaos
     bag starts from the campaign's difficulty preset."""
     if not _campaign_exists(campaign_id):
         return jsonify({"error": "Campaign not found"}), 404
@@ -322,6 +378,7 @@ def _remove_progress(campaign_id):
 
 
 COVERS_DIR = DATA_DIR / "_covers"
+PORTRAITS_DIR = DATA_DIR / "_portraits"
 cover_lock = threading.Lock()
 
 

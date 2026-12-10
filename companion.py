@@ -28,7 +28,7 @@ TOKENS = ["+1", "0", "-1", "-2", "-3", "-4", "-5", "-6", "-7", "-8",
           "skull", "cultist", "tablet", "elder_thing", "autofail", "elder_sign",
           "bless", "curse", "frost"]
 INV_NUMBERS = ("xp", "earned", "physical", "mental")
-INV_TEXTS = ("player", "name", "assets", "status")
+INV_TEXTS = ("player", "name", "code", "assets", "status")   # code: ArkhamDB card (portrait)
 STATUSES = ("", "killed", "insane")
 MAX_INVESTIGATORS = 4      # in the campaign at once; the killed/insane stay listed
 MAX_LISTED = 12
@@ -63,9 +63,9 @@ def load_definition(campaign_id):
         return json.load(f)
 
 
-def new_investigator(player="", name=""):
-    return {"player": _text(player, 80), "name": _text(name, 80), "xp": 0, "earned": 0,
-            "physical": 0, "mental": 0, "assets": "", "status": "", "supplies": {}}
+def new_investigator(player="", name="", code=""):
+    return {"player": _text(player, 80), "name": _text(name, 80), "code": _text(code, 12),
+            "xp": 0, "earned": 0, "physical": 0, "mental": 0, "assets": "", "status": "", "supplies": {}}
 
 
 def new_playthrough(group="", difficulty="", chaos=None, investigators=None):
@@ -97,7 +97,7 @@ def new_playthrough(group="", difficulty="", chaos=None, investigators=None):
             pt["chaos"][t] = _int(n, 0, 30)
     for inv in (investigators or [])[:MAX_INVESTIGATORS]:
         if isinstance(inv, dict):
-            pt["investigators"].append(new_investigator(inv.get("player"), inv.get("name")))
+            pt["investigators"].append(new_investigator(inv.get("player"), inv.get("name"), inv.get("code")))
     return pt
 
 
@@ -200,7 +200,7 @@ def _inv(pt, op):
             if line and line.lower() not in (l.strip().lower() for l in lines):
                 inv["assets"] = "\n".join(lines + [line])[:2000]
     elif field in INV_TEXTS:
-        value = _text(op.get("value"), 2000 if field == "assets" else 80)
+        value = _text(op.get("value"), 2000 if field == "assets" else 12 if field == "code" else 80)
         if field == "status" and value not in STATUSES:
             raise ValueError("status must be killed, insane or empty")
         for inv in targets:
@@ -302,7 +302,7 @@ def apply_op(pt, op):
         alive = [i for i in pt["investigators"] if not i.get("status")]
         if len(alive) >= MAX_INVESTIGATORS or len(pt["investigators"]) >= MAX_LISTED:
             raise ValueError(f"at most {MAX_INVESTIGATORS} investigators in the campaign")
-        pt["investigators"].append(new_investigator(op.get("player"), op.get("name")))
+        pt["investigators"].append(new_investigator(op.get("player"), op.get("name"), op.get("code")))
     elif kind == "inv_remove":
         _investigator_targets(pt, op)
         del pt["investigators"][op["idx"]]
