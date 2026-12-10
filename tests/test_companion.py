@@ -238,6 +238,7 @@ def test_rules_file_is_consistent(path):
             assert k in keys, f"{s['key']}: decided_after {k}"
         for rule in s.get("play", []) + s.get("cards", []) + s.get("setup", []):
             conds.append((s["key"], rule.get("if")))
+            conds.append((s["key"], rule.get("undecided")))
             who = rule.get("who")
             if who and ("has" in who or "lacks" in who):
                 assert (who.get("has") or who.get("lacks")) in supply_items, f"{s['key']}: unknown supply {who}"
@@ -257,6 +258,10 @@ def test_rules_file_is_consistent(path):
             for st in o.get("steps", []):
                 assert st.get("text"), f"{s['key']}/{o['id']}: step without text"
                 conds.append((s["key"], st.get("if")))
+                if st.get("key_pick"):
+                    assert st["key_pick"]["key"] in d.get("keys", []), f"{s['key']}/{o['id']}: unknown Key"
+                if st.get("key_steal"):
+                    assert all(t["name"] in d.get("bearers", []) for t in st["key_steal"]["thieves"])
                 if st.get("pick"):
                     assert st["pick"] in lists
                 if st.get("counter_input"):
@@ -291,6 +296,23 @@ def test_rules_file_is_consistent(path):
                         assert op["list"] in lists
                     if op["op"] == "counter":
                         assert op["key"] in counters
+                    if op.get("delta_counter"):
+                        assert op["delta_counter"] in counters
+                    if op["op"] == "key":
+                        assert op["key"] in d.get("keys", []), f"{s['key']}/{o['id']}: unknown Key {op['key']!r}"
+                        assert op["bearer"] in d.get("bearers", []), f"{s['key']}/{o['id']}: unknown bearer {op['bearer']!r}"
+    # Side stories outside the guide record notes the rules can't
+    notes.update(_norm(t) for t in d.get("extra_notes", []))
+    # The finale's vote (The Scarlet Keys): every variant's condition and votes
+    trial = d.get("trial")
+    if trial:
+        assert trial["scenario"] in keys
+        conds.append(("trial", trial.get("skip_to_6")))
+        for sec in trial["sections"]:
+            assert sec["variants"][-1]["if"] == {"all": []}, f"trial {sec['name']}: last variant must always apply"
+            for v in sec["variants"]:
+                conds.append(("trial", v["if"]))
+                assert set(v["votes"].values()) <= {"yea", "nay", "abstain", "silent"}
     # A condition naming a note nobody records is a typo: it would never apply
     for key, c in conds:
         for leaf in _conditions(c):
@@ -308,6 +330,11 @@ def test_rules_file_is_consistent(path):
                 a, op, b = leaf["compare"]
                 assert op in ("<", "<=", "==", ">=", ">")
                 for k in (a, b):
+                    if isinstance(k, dict):
+                        # {"notes": [...]}: how many of these notes are recorded (or crossed off)
+                        for n in k["notes"]:
+                            assert _norm(n if isinstance(n, str) else n["crossed"]) in notes, f"{key}: compare names an unknown note: {n!r}"
+                        continue
                     assert isinstance(k, int) or k in lists | counters or (k.startswith("chaos:") and k[6:] in companion.TOKENS), f"{key}: compare {k!r}"
             elif "sum" in leaf:
                 assert all(k in lists | counters for k in leaf["sum"][0])
@@ -321,6 +348,16 @@ def test_rules_file_is_consistent(path):
                 assert isinstance(leaf["investigator"], str)
             elif "difficulty" in leaf:
                 assert set(leaf["difficulty"]) <= set(d.get("difficulties") or {})
+            elif "investigators" in leaf or "keys" in leaf or "investigator_keys" in leaf or "time" in leaf:
+                op_, n = next(leaf[k] for k in ("investigators", "keys", "investigator_keys", "time") if k in leaf)
+                assert op_ in ("<", "<=", "==", ">=", ">") and isinstance(n, int)
+            elif "since" in leaf or "reached" in leaf:
+                letter = leaf["since"][0] if "since" in leaf else leaf["reached"]
+                assert letter in ("α", "β", "γ", "ε", "ζ", "Ω", "θ", "ψ", "δ"), f"{key}: unknown time letter {letter!r}"
+            elif "thief" in leaf:
+                assert leaf["thief"] in d.get("bearers", [])
+            elif "stolen" in leaf or "trial" in leaf or "trial_open" in leaf:
+                assert trial or "stolen" in leaf
             else:
                 raise AssertionError(f"{key}: unknown condition {leaf!r}")
 
@@ -328,7 +365,7 @@ def test_rules_file_is_consistent(path):
 # ── Rules ↔ the guide's passages (same matching as the frontend) ──
 
 GUIDE_OF = {"the_dunwich_legacy": "dunwich", "night_of_the_zealot": "zealot", "brethren_of_ash": "brethren",
-            "the_path_to_carcosa": "carcosa", "the_forgotten_age": "forgotten"}
+            "the_path_to_carcosa": "carcosa", "the_forgotten_age": "forgotten", "the_scarlet_keys": "scarlet"}
 
 
 def _norm_entry(s):
@@ -357,6 +394,35 @@ def test_rules_find_their_passages(guide, campaign_id):
         assert scen, f"no scenario matches {s['match']!r}"
         # the first match, as defScenarioFor / libraryIndexOf pick it
         entries = scen[0]["entries"]
-        for rule in s.get("play", []) + [o for o in s.get("outcomes", []) if o.get("entry")]:
+        trial = d.get("trial") or {}
+        variants = [v for sec in trial.get("sections", []) for v in sec["variants"]] if trial.get("scenario") == s["key"] else []
+        for rule in s.get("play", []) + [o for o in s.get("outcomes", []) if o.get("entry")] + variants:
             hits = [e["display_label"] for e in entries if _matches(e, rule["entry"])]
             assert len(hits) == 1, f"{s['key']}: {rule['entry']} matches {hits}"
+
+
+def test_scarlet_keys_ops():
+    """Keys change bearer, a stolen Key returns to its bearer, time is marked
+    in steps and letters are written relative to it."""
+    pt = companion.new_playthrough(investigators=[{"name": "Kymani Jones"}])
+    companion.apply_ops(pt, [{"op": "key", "key": "The Eye of Ravens", "bearer": "Kymani Jones"},
+                             {"op": "key", "key": "The Last Blossom", "bearer": "Amaranth"},
+                             {"op": "time", "delta": 3}, {"op": "time", "delta": 2},
+                             {"op": "time_mark", "letter": "θ", "offset": 6},
+                             {"op": "time_mark", "letter": "δ", "offset": 0}])
+    assert pt["time"] == 5 and pt["time_marks"] == {"θ": 11, "δ": 5}
+    companion.apply_ops(pt, [{"op": "time", "delta": 31}, {"op": "time_mark", "letter": "ψ", "offset": 6}])
+    assert pt["time"] == 36 and pt["time_marks"]["ψ"] == companion.TIME_BOXES   # never past the last box
+    companion.apply_ops(pt, [{"op": "key", "key": "The Eye of Ravens", "bearer": "Thorne", "steal": True}])
+    assert pt["keys"]["The Eye of Ravens"] == "Thorne" and pt["stolen"] == {"The Eye of Ravens": "Kymani Jones"}
+    companion.apply_ops(pt, [{"op": "keys_return"}])
+    assert pt["keys"]["The Eye of Ravens"] == "Kymani Jones" and pt["stolen"] == {}
+    # Setting a bearer by hand forgets that it was stolen; "" clears it
+    companion.apply_ops(pt, [{"op": "key", "key": "The Last Blossom", "bearer": "Thorne", "steal": True},
+                             {"op": "key", "key": "The Last Blossom", "bearer": ""}])
+    assert "The Last Blossom" not in pt["keys"] and pt["stolen"] == {}
+    # Undo restores Keys and letters too
+    companion.apply_ops(pt, [{"op": "key", "key": "The Sable Glass", "bearer": "Thorne"},
+                             {"op": "time_mark", "letter": "θ", "box": 20}], record={"title": "On Thin Ice: Resolution 1"})
+    companion.undo(pt)
+    assert "The Sable Glass" not in pt["keys"] and pt["time_marks"]["θ"] == 11

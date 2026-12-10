@@ -1095,6 +1095,31 @@ body:not(.mode-play) .rec-btn { display: none; }
 .sb-apply { margin-left: 6px; background: transparent; border: 1px solid var(--accent2); color: var(--accent); border-radius: 12px; padding: 1px 10px; font-size: 12px; cursor: pointer; }
 .sb-apply.done { border-color: var(--border); color: #8fd6a8; cursor: default; }
 
+/* Congress of the Keys: the Coterie's votes from the log */
+.trial-box .tv-list { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 18px; }
+.trial-box .tv-list li { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 3px 0; border-bottom: 1px dotted rgba(255,255,255,0.08); }
+.tv-vote { font-weight: 600; white-space: nowrap; }
+.tv-vote.yea { color: #ff8a80; }
+.tv-vote.nay { color: #8fd6a8; }
+.tv-vote.abstain { color: var(--text2); font-weight: 400; }
+.tv-vote.silent { color: #c9a0ff; font-style: italic; font-weight: 400; }
+.tv-vote.open { color: var(--accent); }
+.tv-asks { margin: 4px 0 8px; font-size: 14px; }
+.tv-ask select { margin-left: 6px; background: var(--bg2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; }
+.tv-total { font-size: 13px; color: var(--text2); }
+.tv-result { margin-top: 4px; font-size: 14px; }
+
+/* The Scarlet Keys: Keys and their bearers in the Log */
+.key-table { display: flex; flex-direction: column; gap: 4px; }
+.key-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; align-items: center; gap: 8px; font-size: 13px; }
+.key-name { color: var(--text2); }
+.key-bearer { background: var(--bg2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 4px 8px; font-size: 13px; min-width: 0; }
+.key-stolen { color: #ff8a80; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.rs-cur { display: block; margin-top: 6px; color: var(--text2); font-size: 12px; }
+.rs-keysteal select { width: auto; max-width: 100%; background: var(--bg2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; }
+.rs-report { color: var(--accent); }
+.sr-record { margin-left: auto; padding: 4px 12px; }
+
 .record-bar {
   max-width: 820px; margin: 28px auto 0; padding: 14px 16px;
   border: 1px solid var(--border); border-radius: 12px; background: rgba(30, 42, 74, 0.85);
@@ -1198,6 +1223,9 @@ body:not(.mode-play) .rec-btn { display: none; }
 .tt-box.filled { background: var(--accent2); border-color: var(--accent2); color: #fff; }
 .tt-box.marked { border-color: var(--accent); }
 .tt-box.marked.filled { background: var(--accent); color: var(--bg); }
+/* A letter the group wrote in during the campaign (Θ, ψ, δ) */
+.tt-box.written { border-style: dashed; color: #c9a0ff; }
+.tt-box.written.filled { color: var(--bg); }
 
 .map-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
 .map-filter { display: flex; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
@@ -1233,6 +1261,8 @@ body:not(.mode-play) .rec-btn { display: none; }
 .file-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .file-title { font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 19px; font-weight: 500; }
 .file-place { font-size: 12px; color: var(--text2); }
+.file-lock { font-size: 12px; color: #ff8a80; }
+.file-row.locked .file-title, .file-row.locked .file-code { opacity: 0.55; }
 .file-kind {
   width: 74px; text-align: center; flex-shrink: 0;
   font-size: 11px; border-radius: 10px; padding: 2px 0; white-space: nowrap;
@@ -2192,7 +2222,8 @@ input:focus { outline: none; border-color: var(--accent); }
       <li>In Play mode, after reading a resolution, press <span class="help-key">&#128220; Record</span> beside it (or a button in the box at the bottom of the scenario). It lists the guide's instructions with what each one changes: notes to record, tokens to add, experience (enter the Victory X total), names for a list. Untick anything that didn't happen and press <span class="help-key">&#10003; Record</span>. It then offers to continue with the scenario the guide sends you to.</li>
       <li>When the log decides which passage to read, it's marked <span class="help-key">Read this</span> and the others say <span class="help-key">Skip</span>. That covers intros like Armitage's Fate 1 or 2, card sides with conditions, and card versions such as Ascending the Hill (the ones that don't apply are left out of the deck). Setup changes from your log appear above the intro.</li>
       <li>Recorded something wrong? <span class="help-key">&#8630; Undo last record</span> on the Log page puts the log back as it was.</li>
-      <li>Guided recording and "Read this" are available for <em>Night of the Zealot</em>, <em>The Dunwich Legacy</em>, <em>The Path to Carcosa</em>, <em>The Forgotten Age</em> and <em>Brethren of Ash</em> so far. In <em>The Forgotten Age</em>, each investigator's supplies are kept on their card in the Log; passages read by some investigators show who reads them (“Read: Ursula Downs”). For other campaigns the Log works by hand.</li>
+      <li>Guided recording and "Read this" are available for <em>Night of the Zealot</em>, <em>The Dunwich Legacy</em>, <em>The Path to Carcosa</em>, <em>The Forgotten Age</em>, <em>Brethren of Ash</em> and <em>The Scarlet Keys</em>. In <em>The Forgotten Age</em>, each investigator's supplies are kept on their card in the Log; passages read by some investigators show who reads them (“Read: Ursula Downs”). For other campaigns the Log works by hand.</li>
+      <li><em>The Scarlet Keys</em>: the Log keeps each Key's bearer (recording a passage asks who bears it) and the Time Passed track. Recording also marks time, writes letters like &Theta; or &psi; on the track, swaps tablet and elder thing tokens for acts of trust or secrecy, and unlocks red-bordered spots on the map (the others show &#128274; Locked). When time reaches a Greek letter, the status report comes up with its own <span class="help-key">Record</span> button. In the finale, a box tallies each Coterie member's vote from your log and says which part of The Trial comes next.</li>
       <li>An investigator who is killed or driven insane stays in the log; add their replacement with <span class="help-key">+ Add investigator</span>.</li>
     </ul>
 
@@ -2647,7 +2678,32 @@ function setDeckPos(scenario, type, pos) {
 const FILE_RE = /^File #(\d+)\s*[–-]\s*([A-Z])(?:\s*\(([^)]+)\))?\s*:\s*(.+)$/;
 // Time Passed track of the Campaign Log: boxes that send you to a status report
 const TIME_TRACK = { size: 35, marks: { 7: 'α', 10: 'ε', 15: 'β', 20: 'ζ', 24: 'γ', 35: 'Ω' } };
-const GREEK_NAMES = { 'α': 'Alpha', 'β': 'Beta', 'γ': 'Gamma', 'ε': 'Epsilon', 'ζ': 'Zeta', 'Ω': 'Omega', 'θ': 'Theta', 'ψ': 'Psi' };
+const GREEK_NAMES = { 'α': 'Alpha', 'β': 'Beta', 'γ': 'Gamma', 'ε': 'Epsilon', 'ζ': 'Zeta', 'Ω': 'Omega', 'θ': 'Theta', 'ψ': 'Psi', 'δ': 'Delta' };
+// Letters without a status report (δ only marks a moment on the track)
+const MARKER_ONLY = new Set(['δ']);
+
+function normGreek(l) { return String(l).replace('ω', 'Ω').replace('Θ', 'θ').replace('ϑ', 'θ'); }
+// Box → letters: the printed ones plus those the playthrough wrote in ("write Θ under the 6th spot")
+function timeMarks() {
+  const marks = {};
+  Object.keys(TIME_TRACK.marks).forEach(b => { marks[b] = [TIME_TRACK.marks[b]]; });
+  const extra = (companion.pt && companion.pt.time_marks) || {};
+  Object.keys(extra).forEach(l => { (marks[extra[l]] = marks[extra[l]] || []).push(normGreek(l)); });
+  return marks;
+}
+// Box a letter sits under (printed or written), or null
+function markBox(letter) {
+  const want = normGreek(letter);
+  const marks = timeMarks();
+  const box = Object.keys(marks).find(b => marks[b].some(l => l === want));
+  return box === undefined ? null : Number(box);
+}
+// Letters with a report filled in by moving from `before` to `after`
+function reportsBetween(before, after) {
+  const marks = timeMarks();
+  return Object.keys(marks).map(Number).filter(b => b > before && b <= after).sort((a, b) => a - b)
+    .flatMap(b => marks[b]).filter(l => !MARKER_ONLY.has(l));
+}
 
 function fileInfo(scenario) {
   const m = (scenario.scenario || '').match(FILE_RE);
@@ -2724,7 +2780,7 @@ function markVisitedFromEntry(entryId) {
 }
 
 function statusReportEntry(letter) {
-  const name = GREEK_NAMES[letter];
+  const name = GREEK_NAMES[normGreek(letter)];
   for (let si = 0; si < currentCampaignData.length; si++) {
     const ei = currentCampaignData[si].entries.findIndex(e => /status report/i.test(e.display_label) && e.display_label.indexOf(name) >= 0);
     if (ei >= 0) return { si, ei };
@@ -2739,51 +2795,73 @@ async function setTime(value) {
   await saveProgress({ time: after });
   renderScenarios();
   // Filling a lettered box sends you to its status report
-  const reached = Object.keys(TIME_TRACK.marks).map(Number).filter(b => b > before && b <= after);
-  if (reached.length) showStatusReports(reached.map(b => TIME_TRACK.marks[b]));
+  const reached = reportsBetween(before, after);
+  if (reached.length) showStatusReports(reached);
 }
 
-function showStatusReports(letters) {
+// The rules' outcome for a status report ("Status Report Zeta (ζ)"), if any
+function statusOutcome(at) {
+  if (!at || !companion.def) return null;
+  const scenario = currentCampaignData[at.si];
+  const d = defScenarioFor(scenario);
+  const o = d ? outcomeForEntry(scenario, scenario.entries[at.ei]) : null;
+  return o ? { d, o } : null;
+}
+
+function showStatusReports(letters, lead) {
   const rows = letters.map(letter => {
     const at = statusReportEntry(letter);
-    const label = `Status Report ${GREEK_NAMES[letter]} (${letter})`;
+    const label = `Status Report ${GREEK_NAMES[normGreek(letter)] || ''} (${letter})`;
     if (!at) return `<div class="sr-row"><span class="sr-letter">${letter}</span><span>${escHtml(label)}</span></div>`;
     const scenario = currentCampaignData[at.si], e = scenario.entries[at.ei];
+    const rec = statusOutcome(at);
+    const done = rec && wasRecorded(rec.d, rec.o);
     return `<div class="sr-row intro-btn${e.has_audio ? '' : ' no-audio'}" id="entry-${at.si}-${at.ei}">
       <button class="play-btn" ${e.has_audio ? '' : 'disabled'} onclick="${playCall(scenario, at.si, at.ei)}">&#9654;</button>
-      <span class="sr-letter">${letter}</span><span>${escHtml(label)}</span></div>`;
+      <span class="sr-letter">${letter}</span><span>${escHtml(label)}</span>
+      ${rec && companion.pt ? `<button class="sr-record rb-btn${done ? ' done' : ''}" data-l="${escAttr(letter)}">${done ? '&#10003; Recorded' : 'Record'}</button>` : ''}</div>`;
   }).join('');
   showDialog('statusDialog', 'Status report', `
-    <p class="sr-lead">You filled a box marked with a Greek letter. Read the status report${letters.length > 1 ? 's' : ''} now:</p>
+    <p class="sr-lead">${lead || `You filled a box marked with a Greek letter. Read the status report${letters.length > 1 ? 's' : ''} now:`}</p>
     <div class="sr-list play-scenario">${rows}</div>`);
+  document.querySelectorAll('#statusDialog .sr-record').forEach(b => b.onclick = (ev) => {
+    ev.stopPropagation();
+    const at = statusReportEntry(b.dataset.l);
+    const rec = statusOutcome(at);
+    document.getElementById('statusDialog').close();
+    if (rec) openRecord(rec.d, rec.o, at.si);
+  });
 }
 
 function buildTimeTrack() {
   const el = document.createElement('div');
   el.className = 'time-track';
   const t = campaignProgress.time;
+  const marks = timeMarks();
   let boxes = '';
   for (let b = 1; b <= TIME_TRACK.size; b++) {
-    const mark = TIME_TRACK.marks[b];
-    boxes += `<button class="tt-box${b <= t ? ' filled' : ''}${mark ? ' marked' : ''}" data-box="${b}"
-      title="${b}${mark ? ` — Status Report ${GREEK_NAMES[mark]} (${mark})` : ''}">${mark || ''}</button>`;
+    const ls = marks[b] || [];
+    const tip = ls.map(l => MARKER_ONLY.has(l) ? `${l} (time marker)` : `Status Report ${GREEK_NAMES[l] || ''} (${l})`).join(', ');
+    const written = ls.some(l => TIME_TRACK.marks[b] !== l);
+    boxes += `<button class="tt-box${b <= t ? ' filled' : ''}${ls.length ? ' marked' : ''}${written ? ' written' : ''}" data-box="${b}"
+      title="${b}${tip ? ` — ${escAttr(tip)}` : ''}">${ls.join('')}</button>`;
   }
-  const next = Object.keys(TIME_TRACK.marks).map(Number).find(b => b > t);
+  const next = Object.keys(marks).map(Number).sort((a, b) => a - b).find(b => b > t && marks[b].some(l => !MARKER_ONLY.has(l)));
   el.innerHTML = `
     <div class="tt-head">
       <span class="tt-title">Time passed</span>
       <button class="tt-step" data-d="-1" title="Undo one time" ${t ? '' : 'disabled'}>&minus;</button>
       <span class="tt-value">${t}</span>
       <button class="tt-step" data-d="1" title="Mark 1 time">+</button>
-      <span class="tt-next">${next ? `Next status report at ${next} (${TIME_TRACK.marks[next]})` : 'All boxes filled'}</span>
+      <span class="tt-next">${next ? `Next status report at ${next} (${marks[next].filter(l => !MARKER_ONLY.has(l)).join(', ')})` : 'All boxes filled'}</span>
     </div>
     <div class="tt-boxes">${boxes}</div>`;
   el.querySelectorAll('.tt-step').forEach(b => b.onclick = () => setTime(t + Number(b.dataset.d)));
   el.querySelectorAll('.tt-box').forEach(b => b.onclick = () => {
     const box = Number(b.dataset.box);
-    const mark = TIME_TRACK.marks[box];
+    const reports = (marks[box] || []).filter(l => !MARKER_ONLY.has(l));
     // Clicking a box you already passed with a letter replays its report
-    if (box <= t && mark) { showStatusReports([mark]); return; }
+    if (box <= t && reports.length) { showStatusReports(reports, 'Status report for this box:'); return; }
     setTime(box <= t ? box - 1 : box);
   });
   return el;
@@ -2882,6 +2960,15 @@ function renderMapList(panel) {
   panel.appendChild(view);
 }
 
+// A destination you can't stop at until the Campaign Log unlocks it (red border on the map)
+function lockedPlace(scenario) {
+  const f = fileInfo(scenario);
+  const locked = companion.def && companion.def.locked;
+  if (!f || !locked || !locked[f.code]) return null;
+  const unlocked = listValues('unlocked').some(v => v.indexOf(f.code) >= 0);
+  return unlocked ? null : locked[f.code];
+}
+
 function buildFileRow(si) {
   const scenario = currentCampaignData[si];
   const f = fileInfo(scenario);
@@ -2889,13 +2976,15 @@ function buildFileRow(si) {
   const place = f ? filePlace(scenario) : '';
   const di = dossierIndex(scenario);
   const visited = isVisited(scenario);
+  const lock = companion.pt ? lockedPlace(scenario) : null;
   const row = document.createElement('div');
-  row.className = 'file-row' + (visited ? ' visited' : '');
+  row.className = 'file-row' + (visited ? ' visited' : '') + (lock ? ' locked' : '');
   row.innerHTML = `
     ${f ? `<span class="file-code">${escHtml(f.code)}</span>` : '<span class="file-code none"></span>'}
     <span class="file-main">
       <span class="file-title">${escHtml(f ? f.title : scenario.scenario)}</span>
       ${place ? `<span class="file-place">${escHtml(place)}</span>` : ''}
+      ${lock ? `<span class="file-lock" title="You can't stop here until your Campaign Log allows it">&#128274; Locked: ${escHtml(lock)}</span>` : ''}
     </span>
     ${kind ? `<span class="file-kind ${kind}">${kind === 'story' ? 'Story' : kind === 'scenario' ? 'Scenario' : kind === 'prologue' ? 'Prologue' : 'Finale'}</span>` : ''}
     ${di >= 0 ? `<button class="file-dossier" title="Read the dossier">&#128193; Dossier</button>` : '<span class="file-dossier none"></span>'}
@@ -3049,14 +3138,48 @@ function activeNotes() {
   return companion.pt ? companion.pt.notes.filter(n => !n.crossed).map(n => normText(n.text)) : [];
 }
 function hasNote(text) { return activeNotes().indexOf(normText(text)) >= 0; }
+function hasCrossedNote(text) {
+  return !!companion.pt && companion.pt.notes.some(n => n.crossed && normText(n.text) === normText(text));
+}
+// The Scarlet Keys: time passed, Keys and their bearers
+function currentTime() { return companion.pt ? companion.pt.time || 0 : campaignProgress.time; }
+function ptKeys() { return (companion.pt && companion.pt.keys) || {}; }
+function ptStolen() { return (companion.pt && companion.pt.stolen) || {}; }
+function aliveInvestigators() {
+  return companion.pt ? companion.pt.investigators.map((inv, i) => ({ inv, i })).filter(x => !x.inv.status) : [];
+}
+// Keys whose bearer is one of the group's investigators
+function investigatorKeys() {
+  const names = new Set();
+  (companion.pt ? companion.pt.investigators : []).forEach((inv, i) => {
+    names.add(normText(invName(inv, i)));
+    if (inv.name) names.add(normText(inv.name));
+    if (inv.player) names.add(normText(inv.player));
+  });
+  const keys = ptKeys();
+  return Object.keys(keys).filter(k => names.has(normText(keys[k])));
+}
+// "you haven't seen the last of Amaranth" → Amaranth
+function seenLast() {
+  return (companion.pt ? companion.pt.notes : []).filter(n => !n.crossed)
+    .map(n => (n.text.match(/^you haven[’']t seen the last of (.+?)\.?$/i) || [])[1]).filter(Boolean);
+}
+function keysSummary() {
+  const keys = ptKeys();
+  return Object.keys(keys).map(k => `${k} (${keys[k]})`).join(', ') || 'none';
+}
 function listValues(key) { return (companion.pt && companion.pt.lists[key]) || []; }
 function counterValue(key) { return (companion.pt && companion.pt.counters[key]) || 0; }
 function defScenarioByKey(key) { return companion.def ? companion.def.scenarios.find(s => s.key === key) : null; }
 function scenarioRecord(key) { return companion.pt ? companion.pt.scenarios.find(s => s.key === key) : null; }
 
-// A list's length or a counter's value ("doubt", "sacrificed"), or a number
+// A list's length or a counter's value ("doubt", "sacrificed"), or a number;
+// {notes: ["…", {crossed: "…"}]} counts the notes recorded (or crossed off)
 function countOf(k) {
   if (typeof k === 'number') return k;
+  if (k && typeof k === 'object' && k.notes) {
+    return k.notes.filter(n => typeof n === 'string' ? hasNote(n) : hasCrossedNote(n.crossed)).length;
+  }
   if (String(k).startsWith('chaos:')) return (companion.pt && companion.pt.chaos[k.slice(6)]) || 0;
   return ((companion.def && companion.def.lists) || []).some(l => l.key === k) ? listValues(k).length : counterValue(k);
 }
@@ -3101,7 +3224,122 @@ function evalCond(c) {
   if (c.chaos) return compare(countOf('chaos:' + c.chaos[0]), c.chaos[1], c.chaos[2]);
   if (c.supply) return whoMatches({ has: c.supply }).length > 0;
   if (c.asset) return whoMatches({ asset: c.asset }).length > 0;
+  if (c.investigators) return compare(aliveInvestigators().length, c.investigators[0], c.investigators[1]);
+  // The Scarlet Keys
+  if (c.time) return compare(currentTime(), c.time[0], c.time[1]);
+  if (c.since) { const b = markBox(c.since[0]); return b !== null && compare(currentTime() - b, c.since[1], c.since[2]); }
+  if (c.reached) { const b = markBox(c.reached); return b !== null && currentTime() >= b; }
+  if (c.keys) return compare(Object.keys(ptKeys()).length, c.keys[0], c.keys[1]);
+  if (c.investigator_keys) return compare(investigatorKeys().length, c.investigator_keys[0], c.investigator_keys[1]);
+  if (c.thief) return Object.keys(ptStolen()).some(k => normText(ptKeys()[k]) === normText(c.thief));
+  if (c.stolen !== undefined) return (Object.keys(ptStolen()).length > 0) === !!c.stolen;
+  if (c.trial) { const r = trialResult(); return !!r && r.options.indexOf(String(c.trial)) >= 0; }
+  if (c.trial_open) { const r = trialResult(); return !r || r.open; }
   return false;
+}
+
+// ── The finale's vote (Congress of the Keys): which passage each Coterie
+// member reads follows from the log, and so does the tally. A variant with
+// `ask` (Desi's card: look at its other side) stays open until answered here.
+function trialAnswerKey(section) { return `trialAsk|${companion.pt ? companion.pt.id : ''}|${section}`; }
+function trialAnswer(section) { try { return localStorage.getItem(trialAnswerKey(section)); } catch (e) { return null; } }
+function setTrialAnswer(section, v) {
+  try { if (v) localStorage.setItem(trialAnswerKey(section), v); else localStorage.removeItem(trialAnswerKey(section)); } catch (e) {}
+}
+function trialChoices(sec) {
+  const vs = sec.variants;
+  const i = vs.findIndex(v => evalCond(v.if));
+  if (i < 0) return [];
+  if (!vs[i].ask) return [vs[i]];
+  const j = vs.findIndex((v, k) => k > i && evalCond(v.if));
+  const ans = trialAnswer(sec.name);
+  if (ans === 'yes') return [vs[i]];
+  if (ans === 'no') return j >= 0 ? [vs[j]] : [];
+  return j >= 0 ? [vs[i], vs[j]] : [vs[i]];
+}
+function trialTally(picks) {
+  const t = { yea: 0, nay: 0, abstain: 0, silent: 0, votes: {} };
+  picks.forEach(v => Object.keys(v.votes || {}).forEach(m => { t.votes[m] = v.votes[m]; t[v.votes[m]] += 1; }));
+  return t;
+}
+function trialOutcome(t) {
+  const tr = companion.def.trial;
+  if (tr.skip_to_6 && evalCond(tr.skip_to_6)) return ['6'];
+  if (t.silent >= 3) return ['7'];
+  if (t.yea >= t.nay) return ['2'];
+  const allNay = (ms) => ms.every(m => t.votes[m] === 'nay');
+  return [].concat(allNay(tr.overthrow) ? ['3'] : [], allNay(tr.join) ? ['4'] : [], ['5']);
+}
+function trialResult() {
+  const tr = companion.def && companion.def.trial;
+  if (!tr || !companion.pt) return null;
+  let combos = [[]];
+  tr.sections.forEach(sec => {
+    const ch = trialChoices(sec);
+    if (ch.length) combos = combos.flatMap(c => ch.map(v => c.concat([v])));
+  });
+  const results = combos.map(c => { const t = trialTally(c); return { t, out: trialOutcome(t) }; });
+  return {
+    options: [...new Set(results.flatMap(r => r.out))],
+    open: new Set(results.map(r => r.out.join(','))).size > 1,
+    tally: results.length === 1 ? results[0].t : null,
+    // "Nay 2–3" while a question is open
+    range: ['yea', 'nay', 'abstain', 'silent'].reduce((acc, k) => {
+      const ns = results.map(r => r.t[k]);
+      const lo = Math.min(...ns), hi = Math.max(...ns);
+      acc[k] = lo === hi ? String(lo) : `${lo}–${hi}`;
+      return acc;
+    }, {}),
+  };
+}
+// Badge for one of the trial's passages
+function trialRule(d, entry) {
+  const tr = companion.def && companion.def.trial;
+  if (!tr || d.key !== tr.scenario) return undefined;
+  for (const sec of tr.sections) {
+    const v = sec.variants.find(x => entryMatches(entry, x.entry));
+    if (!v) continue;
+    const ch = trialChoices(sec);
+    if (ch.length > 1 && ch.indexOf(v) >= 0) return null;
+    return { applies: ch.indexOf(v) >= 0, why: Object.keys(v.votes || {}).map(m => `${m}: ${voteLabel(v.votes[m])}`).join(', ') };
+  }
+  return undefined;
+}
+function voteLabel(v) { return { yea: 'yea', nay: 'nay', abstain: 'abstains', silent: 'eerily silent' }[v] || v; }
+
+function buildTrialBox(scenario) {
+  const d = defScenarioFor(scenario);
+  const tr = companion.def && companion.def.trial;
+  if (!tr || !d || d.key !== tr.scenario || !companion.pt) return null;
+  const res = trialResult();
+  const box = document.createElement('div');
+  box.className = 'setup-box trial-box';
+  const rows = tr.sections.map(sec => {
+    const ch = trialChoices(sec);
+    const members = (sec.members || []).filter(m => ch.some(v => (v.votes || {})[m]));
+    return members.map(m => {
+      const vs = [...new Set(ch.map(v => (v.votes || {})[m] || 'abstain'))];
+      return `<li><span class="tv-name">${escHtml(m)}</span><span class="tv-vote ${vs.length === 1 ? vs[0] : 'open'}">${vs.map(voteLabel).join(' or ')}</span></li>`;
+    }).join('');
+  }).join('');
+  const asks = tr.sections.filter(sec => {
+    const i = sec.variants.findIndex(v => evalCond(v.if));
+    return i >= 0 && sec.variants[i].ask;
+  }).map(sec => {
+    const v = sec.variants.find(x => evalCond(x.if));
+    const a = trialAnswer(sec.name) || '';
+    return `<label class="tv-ask">${escHtml(v.ask)} <select data-sec="${escAttr(sec.name)}">
+      <option value="">?</option><option value="yes"${a === 'yes' ? ' selected' : ''}>Yes</option><option value="no"${a === 'no' ? ' selected' : ''}>No</option></select></label>`;
+  }).join('');
+  const t = res.tally;
+  const go = res.options.map(o => `<b>${escHtml((tr.results || {})[o] || 'The Trial ' + o)}</b>`).join(res.open ? ' or ' : ' / ');
+  box.innerHTML = `<div class="sb-head">The Coterie’s votes, from your Campaign Log</div>
+    ${asks ? `<div class="tv-asks">${asks}</div>` : ''}
+    <ul class="tv-list">${rows}</ul>
+    <div class="tv-total">Yea ${res.range.yea} · Nay ${res.range.nay} · Abstain ${res.range.abstain} · Eerily silent ${res.range.silent}${t ? '' : ' (depends on the question above)'}</div>
+    <div class="tv-result">Then: ${go}</div>`;
+  box.querySelectorAll('.tv-ask select').forEach(s => s.onchange = () => { setTrialAnswer(s.dataset.sec, s.value); renderScenarios(); });
+  return box;
 }
 
 // The rules' scenario for a library scenario (by name), and back
@@ -3138,6 +3376,7 @@ function noteCatalogue() {
     add(st.ops);
     (st.choose || []).forEach(c => add(c.ops));
   })));
+  ((companion.def && companion.def.extra_notes) || []).forEach(t => set.add(normText(t)));
   companion.catalogue = set;
   return set;
 }
@@ -3167,7 +3406,10 @@ function decided(d) {
 function entryRule(scenario, entry) {
   if (!companion.pt || !companion.def) return null;
   const d = defScenarioFor(scenario);
+  const tv = d ? trialRule(d, entry) : undefined;
+  if (tv !== undefined) return tv;
   const rule = d && (d.play || []).find(p => entryMatches(entry, p.entry));
+  if (rule && rule.undecided && evalCond(rule.undecided)) return null;
   if (rule && rule.who) {
     if (!decided(d)) return null;
     const names = whoMatches(rule.who).map(x => invName(x.inv, x.i));
@@ -3211,7 +3453,9 @@ function resolveNext(next) {
 // "{list:sacrificed}" / "{counter:brood}" in setup texts
 function fillTemplate(text) {
   return text.replace(/\{list:(\w+)\}/g, (_, k) => listValues(k).length)
-    .replace(/\{counter:(\w+)\}/g, (_, k) => counterValue(k));
+    .replace(/\{counter:(\w+)\}/g, (_, k) => counterValue(k))
+    .replace(/\{keys\}/g, () => keysSummary())
+    .replace(/\{seen_last\}/g, () => seenLast().join(', ') || 'nobody');
 }
 
 // Guide text → HTML: *italic*, [token] pills
@@ -3328,6 +3572,7 @@ function renderLogView(panel) {
       <button class="btn btn-secondary log-undo" ${pt.can_undo ? '' : 'disabled'} title="${pt.can_undo && pt.history.length ? escAttr('Undo: ' + pt.history[pt.history.length - 1].title) : 'Nothing recorded to undo'}">&#8630; Undo last record</button>
     </div>
     <section class="log-sec"><h3>Investigators</h3>${supplyBudget()}<div class="log-invs"></div></section>
+    ${isMapCampaign() ? '<section class="log-sec"><div class="log-time"></div></section>' : ''}
     <div class="log-cols">
       <section class="log-sec"><h3>Campaign Notes</h3><div class="log-notes"></div></section>
       <div class="log-side">
@@ -3354,6 +3599,8 @@ function renderLogView(panel) {
   fillChaos(view.querySelector('.log-chaos'), save);
   fillExtra(view.querySelector('.log-extra'), save);
   fillScenarioLog(view.querySelector('.log-scenarios'));
+  const lt = view.querySelector('.log-time');
+  if (lt) lt.appendChild(buildTimeTrack());
   const hist = view.querySelector('.log-history');
   hist.innerHTML = pt.history.length
     ? `<ol class="log-hist">${pt.history.slice().reverse().map(h => `<li><span>${escHtml(h.title)}</span><time>${escHtml((h.at || '').replace('T', ' ').slice(0, 16))}</time></li>`).join('')}</ol>`
@@ -3477,7 +3724,18 @@ function fillExtra(box, save) {
   const def = companion.def;
   if (!def) return;
   const pt = companion.pt;
-  box.innerHTML = (def.lists || []).map(l => {
+  const bearers = [...new Set(pt.investigators.map((inv, i) => ({ inv, i })).filter(x => !x.inv.status).map(x => invName(x.inv, x.i)).concat(def.bearers || []))];
+  const keysHtml = (def.keys || []).length ? `
+      <section class="log-sec log-keys"><h3>Keys</h3>
+        <div class="key-table">${def.keys.map(k => {
+          const st = ptStolen()[k];
+          return `<label class="key-row"><span class="key-name">${escHtml(k)}</span>
+            <input class="key-bearer" data-k="${escAttr(k)}" list="keyBearers" value="${escAttr(ptKeys()[k] || '')}" placeholder="—" maxlength="80">
+            ${st !== undefined ? `<small class="key-stolen" title="${escAttr('Stolen from ' + (st || 'nobody') + '; File 14–C returns it')}">stolen</small>` : ''}</label>`;
+        }).join('')}</div>
+        <datalist id="keyBearers">${bearers.map(n => `<option value="${escAttr(n)}">`).join('')}</datalist>
+      </section>` : '';
+  box.innerHTML = keysHtml + (def.lists || []).map(l => {
     const vals = listValues(l.key);
     const opts = (l.options || []).filter(o => !vals.some(v => normText(v) === normText(o)));
     return `
@@ -3488,6 +3746,7 @@ function fillExtra(box, save) {
       </section>`;
   }).join('') + (def.counters || []).map(c => `
       <section class="log-sec log-counter"><h3>${escHtml(c.name)}</h3>${stepper(pt.counters[c.key] || 0, `data-c="${escAttr(c.key)}"`, c.name)}</section>`).join('');
+  box.querySelectorAll('.key-bearer').forEach(inp => inp.onchange = () => save([{ op: 'key', key: inp.dataset.k, bearer: inp.value.trim() }]));
   box.querySelectorAll('.lv button').forEach(b => b.onclick = () => save([{ op: 'list', list: b.dataset.l, value: b.dataset.v, on: false }]));
   box.querySelectorAll('.list-add').forEach(f => f.onsubmit = (e) => {
     e.preventDefault();
@@ -3617,6 +3876,28 @@ function openRecord(d, o, si) {
     if (st.note_input) {
       return `<li class="rs-step rs-noteinput" data-i="${i}">${text}<label class="rs-input">${escHtml(st.note_input.prefix)} ( <input class="rs-notetext" maxlength="200" placeholder="${escAttr(st.note_input.placeholder || '')}"> )</label></li>`;
     }
+    if (st.key_pick) {
+      // "Choose an investigator to be the bearer of The Eye of Ravens"
+      const kp = st.key_pick;
+      const cur = ptKeys()[kp.key] || '';
+      const opts = (kp.investigators === false ? [] : alive.map(x => invName(x.inv, x.i))).concat(kp.others || []);
+      return `<li class="rs-step rs-keypick" data-i="${i}">${text}<div class="rs-choices rs-radios">${opts.map(n =>
+        `<label class="rs-choice"><input type="radio" name="rs-key-${i}" value="${escAttr(n)}"${opts.length === 1 ? ' checked' : ''}> ${escHtml(n)}</label>`).join('') || '<span class="log-none">No investigators in the log.</span>'}</div>
+        ${cur ? `<small class="rs-cur">Bearer now: ${escHtml(cur)}</small>` : ''}</li>`;
+    }
+    if (st.key_steal) {
+      // Status report ζ: Key(s) held by investigators go to a Coterie member
+      const held = investigatorKeys();
+      const seen = seenLast().map(normText);
+      const thieves = st.key_steal.thieves.slice().sort((a, b) =>
+        (seen.some(s => a.seen.some(x => normText(x) === s)) ? 0 : 1) - (seen.some(s => b.seen.some(x => normText(x) === s)) ? 0 : 1));
+      return `<li class="rs-step rs-keysteal" data-i="${i}">${text}
+        <div class="rs-choices">${held.map(k => `<label class="rs-choice"><input type="checkbox" class="rs-stolen" value="${escAttr(k)}"> ${escHtml(k)} <small>(${escHtml(ptKeys()[k])})</small></label>`).join('') || '<span class="log-none">No Key is borne by an investigator in the log.</span>'}</div>
+        <label class="rs-input">Stolen by <select class="rs-thief"><option value="">—</option>${thieves.map(t => {
+          const s = seen.some(x => t.seen.some(y => normText(y) === x));
+          return `<option value="${escAttr(t.name)}">${escHtml(t.name)}${s ? ' — you haven’t seen the last of them' : ''}</option>`;
+        }).join('')}</select></label></li>`;
+    }
     if (st.xp) {
       return `<li class="rs-step rs-xp" data-i="${i}">${text}
         <label class="rs-input">Victory X in the victory display <input type="number" min="0" max="99" value="0" class="rs-victory"></label>
@@ -3691,6 +3972,17 @@ function openRecord(d, o, si) {
   });
 }
 
+// An op from the rules as sent: notes name their scenario; "delta_counter"
+// adds a counter's value ("1 experience plus 1 for each tally mark")
+function resolveOp(op, d) {
+  let o = op;
+  if (op.delta_counter) {
+    o = Object.assign({}, op, { delta: (op.delta || 0) + counterValue(op.delta_counter) });
+    delete o.delta_counter;
+  }
+  return o.op === 'note' ? Object.assign({ scenario: d.title }, o) : o;
+}
+
 function collectRecordOps(d, o, dlg) {
   const ops = [];
   dlg.querySelectorAll('.rs-step').forEach(li => {
@@ -3733,8 +4025,14 @@ function collectRecordOps(d, o, dlg) {
           else ops.push({ op: 'inv', idx, field: p.field, value: p.value });
         });
       });
+    } else if (st.key_pick) {
+      const picked = li.querySelector('input:checked');
+      if (picked) ops.push({ op: 'key', key: st.key_pick.key, bearer: picked.value });
+    } else if (st.key_steal) {
+      const thief = li.querySelector('.rs-thief').value;
+      if (thief) li.querySelectorAll('.rs-stolen:checked').forEach(c => ops.push({ op: 'key', key: c.value, bearer: thief, steal: true }));
     } else if (stepOps && li.querySelector('input').checked) {
-      stepOps.forEach(op => ops.push(op.op === 'note' ? Object.assign({ scenario: d.title }, op) : op));
+      stepOps.forEach(op => ops.push(resolveOp(op, d)));
     }
   });
   return ops;
@@ -3746,20 +4044,32 @@ async function applyRecord(d, o, si) {
   const nextKey = resolveNext(o.next);   // decided on the log before this record
   if (o.completes !== false) ops.push({ op: 'scenario', key: d.key, resolution: o.title });
   if (nextKey) ops.push({ op: 'next', to: nextKey });
+  // Map campaigns: a file that leads nowhere in particular ends the last "Continue"
+  else if (isMapCampaign() && o.completes !== false && companion.pt.next) ops.push({ op: 'next', to: '' });
+  const scen = currentCampaignData[si];
+  if (isMapCampaign() && scen && fileInfo(scen) && !isVisited(scen)) ops.push({ op: 'visit', key: progressKey(scen) });
+  const timeBefore = currentTime();
   const pt = await ptOps(ops, { title: recordTitle(d, o), scenario: d.title });
   if (!pt) return;
   renderScenarios();
+  const reports = reportsBetween(timeBefore, pt.time || 0);
   const nextSi = nextKey ? libraryIndexOf(nextKey) : -1;
   const summary = ops.filter(op => op.op === 'note').map(op => `<li>${op.state === 'off' ? 'Removed' : 'Recorded'}: <em>${escHtml(op.text)}</em></li>`).join('') +
     ops.filter(op => op.op === 'chaos').map(op => `<li>Chaos bag: ${op.delta > 0 ? 'added' : 'removed'} ${tokenPill(op.token)}</li>`).join('') +
-    ops.filter(op => op.op === 'list').map(op => `<li>${escHtml(op.value)} → ${escHtml(((companion.def.lists || []).find(l => l.key === op.list) || {}).name || op.list)}</li>`).join('') +
-    ops.filter(op => op.op === 'inv' && op.field === 'xp' && op.all).map(op => `<li>Each investigator earned ${op.delta} XP</li>`).join('');
+    ops.filter(op => op.op === 'list').map(op => `<li>${escHtml(op.value)} ${op.on === false ? 'crossed off' : '→'} ${escHtml(((companion.def.lists || []).find(l => l.key === op.list) || {}).name || op.list)}</li>`).join('') +
+    ops.filter(op => op.op === 'inv' && op.field === 'xp' && op.all).map(op => `<li>Each investigator earned ${op.delta} XP</li>`).join('') +
+    ops.filter(op => op.op === 'key').map(op => `<li>${escHtml(op.key)}: ${op.steal ? 'stolen by' : 'borne by'} ${escHtml(op.bearer || 'nobody')}</li>`).join('') +
+    ops.filter(op => op.op === 'keys_return').map(() => '<li>Stolen Keys returned to their bearers</li>').join('') +
+    ops.filter(op => op.op === 'time_mark').map(op => `<li>Wrote ${escHtml(op.letter)} under box ${(pt.time_marks || {})[op.letter]} of Time Passed</li>`).join('') +
+    (pt.time !== timeBefore ? `<li>Time passed: ${timeBefore} → ${pt.time}</li>` : '');
   showDialog('recordDialog', 'Recorded', `
     <p class="rs-done">&#10003; ${escHtml(recordTitle(d, o))} is in ${escHtml(pt.group)}’s Campaign Log.</p>
     ${summary ? `<ul class="rs-summary">${summary}</ul>` : ''}
-    ${nextKey ? `<p>The story continues in <b>${escHtml(scenarioTitle(nextKey))}</b>.</p>` : ''}`,
-    nextSi >= 0 && nextSi !== si ? () => openPlayScenario(nextSi) : null,
-    nextSi >= 0 ? `Continue to ${escHtml(scenarioTitle(nextKey))} &#8250;` : '');
+    ${nextKey ? `<p>The story continues in <b>${escHtml(scenarioTitle(nextKey))}</b>.</p>` : ''}
+    ${reports.length ? `<p class="rs-report">You filled a box marked <b>${reports.map(escHtml).join(', ')}</b> under Time Passed: read the status report${reports.length > 1 ? 's' : ''} now.</p>` : ''}`,
+    reports.length ? () => showStatusReports(reports)
+      : nextSi >= 0 && nextSi !== si ? () => openPlayScenario(nextSi) : null,
+    reports.length ? 'Read the status report &#8250;' : nextSi >= 0 ? `Continue to ${escHtml(scenarioTitle(nextKey))} &#8250;` : '');
 }
 
 function renderPlayMode(panel) {
@@ -3874,6 +4184,8 @@ function renderPlayScenario(panel, si) {
 
   const setupBox = buildSetupBox(scenario);
   if (setupBox) view.appendChild(setupBox);
+  const trialBox = buildTrialBox(scenario);
+  if (trialBox) view.appendChild(trialBox);
 
   if (parts.intros.length) {
     const intros = document.createElement('div');

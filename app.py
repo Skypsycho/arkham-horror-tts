@@ -295,6 +295,7 @@ def api_update_progress(campaign_id):
             campaign["playthroughs"].append(pt)
         if body.get("reset"):
             pt["visited"] = []
+            pt["time_marks"] = {}
         companion.apply_ops(pt, ops)
         _save_progress_all(all_progress)
     return jsonify({"visited": list(pt["visited"]), "time": pt["time"]})

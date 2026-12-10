@@ -4,8 +4,8 @@ A campaign can have several playthroughs (one per group). Each one holds what
 the printed Campaign Log holds — investigators (XP, trauma, story cards,
 killed/insane), Campaign Notes (recorded or crossed out), named lists
 ("Sacrificed to Yog-Sothoth"), counters, the chaos bag, which scenarios were
-played with which resolution — plus the Scarlet Keys map state (files visited,
-time passed).
+played with which resolution — plus The Scarlet Keys' state (files visited,
+time passed and the letters written under it, the bearer of each Key).
 
 The state is changed only through operations (`apply_ops`), so every device
 sends small changes and the server applies them under a lock. Recording a
@@ -35,7 +35,9 @@ MAX_LISTED = 12
 UNDO_DEPTH = 30
 # Fields an undo restores (everything but the history itself)
 STATE_FIELDS = ("group", "difficulty", "investigators", "notes", "lists", "counters",
-                "chaos", "scenarios", "next", "visited", "time", "free_notes")
+                "chaos", "scenarios", "next", "visited", "time", "time_marks", "keys", "stolen",
+                "free_notes")
+TIME_BOXES = 35           # The Scarlet Keys: boxes under "Time Passed"
 
 
 def _now():
@@ -83,6 +85,9 @@ def new_playthrough(group="", difficulty="", chaos=None, investigators=None):
         "next": None,         # scenario the last record pointed to
         "visited": [],        # Scarlet Keys: file codes / scenario names
         "time": 0,            # Scarlet Keys: boxes filled under Time Passed
+        "time_marks": {},     # Scarlet Keys: letters written under a box ({"θ": 14}, δ = a time marker)
+        "keys": {},           # Scarlet Keys: {Key name: bearer} (an investigator's or a character's name)
+        "stolen": {},         # Scarlet Keys: {Key name: bearer before it was stolen} (status report ζ)
         "free_notes": "",
         "history": [],        # [{"at", "title", "scenario"}] one per recorded batch
         "undo": [],           # state before each of the last UNDO_DEPTH records
@@ -228,6 +233,25 @@ def _scenario(pt, op):
                                 "at": _now()})
 
 
+def _key(pt, op):
+    """{"key", "bearer"} sets a Key's bearer ("" = nobody); with "steal" the
+    previous bearer is remembered so the Key can be returned later."""
+    name = _text(op.get("key"), 80)
+    if not name:
+        raise ValueError("key op needs key")
+    bearer = _text(op.get("bearer"), 80)
+    keys = pt.setdefault("keys", {})
+    stolen = pt.setdefault("stolen", {})
+    if op.get("steal"):
+        stolen.setdefault(name, keys.get(name, ""))
+    else:
+        stolen.pop(name, None)
+    if bearer:
+        keys[name] = bearer
+    else:
+        keys.pop(name, None)
+
+
 def apply_op(pt, op):
     if not isinstance(op, dict):
         raise ValueError("operation must be an object")
@@ -294,7 +318,24 @@ def apply_op(pt, op):
         else:
             pt["visited"] = [k for k in pt["visited"] if k != key]
     elif kind == "time":
-        pt["time"] = _int(op.get("value"), 0, 999)
+        pt["time"] = _int(pt.get("time", 0) + _int(op["delta"]) if "delta" in op else op.get("value"), 0, 999)
+    elif kind == "time_mark":
+        # "find the 6th spot from the current time. Under that spot, write Θ"
+        letter = _text(op.get("letter"), 4)
+        if not letter:
+            raise ValueError("time_mark needs a letter")
+        if op.get("remove"):
+            pt.setdefault("time_marks", {}).pop(letter, None)
+        else:
+            box = _int(op["box"], 0, TIME_BOXES) if "box" in op else                 min(TIME_BOXES, pt.get("time", 0) + _int(op.get("offset", 0), 0, TIME_BOXES))
+            pt.setdefault("time_marks", {})[letter] = box
+    elif kind == "key":
+        _key(pt, op)
+    elif kind == "keys_return":
+        # "the Key(s) that were stolen return to their original bearers"
+        for name, bearer in (pt.get("stolen") or {}).items():
+            pt.setdefault("keys", {})[name] = bearer
+        pt["stolen"] = {}
     elif kind == "free_notes":
         pt["free_notes"] = _text(op.get("value"), 20000)
     else:

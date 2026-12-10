@@ -1,0 +1,8162 @@
+{
+ "name": "The Scarlet Keys",
+ "difficulties": {
+  "Easy": {
+   "+1": 2,
+   "0": 3,
+   "-1": 3,
+   "-2": 2,
+   "skull": 2,
+   "tablet": 1,
+   "elder_thing": 1,
+   "autofail": 1,
+   "elder_sign": 1
+  },
+  "Standard": {
+   "+1": 1,
+   "0": 2,
+   "-1": 3,
+   "-2": 2,
+   "-3": 1,
+   "-4": 1,
+   "skull": 2,
+   "tablet": 1,
+   "elder_thing": 1,
+   "autofail": 1,
+   "elder_sign": 1
+  },
+  "Hard": {
+   "0": 3,
+   "-1": 2,
+   "-2": 2,
+   "-3": 2,
+   "-4": 1,
+   "-5": 1,
+   "skull": 2,
+   "tablet": 1,
+   "elder_thing": 1,
+   "autofail": 1,
+   "elder_sign": 1
+  },
+  "Expert": {
+   "0": 1,
+   "-1": 2,
+   "-2": 2,
+   "-3": 2,
+   "-4": 2,
+   "-5": 1,
+   "-6": 1,
+   "-8": 1,
+   "skull": 2,
+   "tablet": 1,
+   "elder_thing": 1,
+   "autofail": 1,
+   "elder_sign": 1
+  }
+ },
+ "keys": [
+  "The Eye of Ravens",
+  "The Last Blossom",
+  "The Light of Pharos",
+  "The Sable Glass",
+  "The Weeping Lady",
+  "The Twisted Antiprism",
+  "The Shade Reaper",
+  "The Mirroring Blade",
+  "The Bale Engine",
+  "The Ruinous Chime",
+  "The Wellspring of Fortune"
+ ],
+ "bearers": [
+  "The Red-Gloved Man",
+  "Amaranth",
+  "The Sanguine Watcher",
+  "La Chica Roja",
+  "Ece Şahin",
+  "Desiderio Delgado Álvarez",
+  "Thorne",
+  "The Claret Knight",
+  "The Beast in a Cowl of Crimson",
+  "Tzu San Niang",
+  "Aliki Zoni Uperetria",
+  "Tuwile Masai",
+  "Abarran Arrigorriagakoa"
+ ],
+ "locked": {
+  "14–C": "Kabul, Quito, San Juan, Reykjavik (status report ζ)",
+  "27–H": "London (File 49–R)",
+  "45–P": "Manokwari (File 44–O or 55–X)",
+  "46–Q": "Kuala Lumpur (File 50–S)",
+  "50–S": "Hong Kong (File 32–J or status report ψ)",
+  "56–Y": "Bermuda Triangle (File 51–T)",
+  "59–Z": "Tunguska (status report β)"
+ },
+ "lists": [
+  {
+   "key": "unlocked",
+   "name": "Unlocked destinations",
+   "options": [
+    "Kabul (14–C)",
+    "Quito (14–C)",
+    "San Juan (14–C)",
+    "Reykjavik (14–C)",
+    "London (27–H)",
+    "Manokwari (45–P)",
+    "Kuala Lumpur (46–Q)",
+    "Hong Kong (50–S)",
+    "Bermuda Triangle (56–Y)",
+    "Tunguska (59–Z)"
+   ]
+  }
+ ],
+ "counters": [
+  {
+   "key": "wrong_leads",
+   "name": "Wrong leads"
+  }
+ ],
+ "extra_notes": [
+  "the cell meddled in Abarran’s affairs"
+ ],
+ "trial": {
+  "scenario": "congress",
+  "skip_to_6": "the cell knows the true nature of the Coterie",
+  "overthrow": [
+   "La Chica Roja",
+   "Ece Şahin",
+   "Desiderio Delgado Álvarez"
+  ],
+  "join": [
+   "Thorne",
+   "Tuwile Masai",
+   "The Claret Knight"
+  ],
+  "results": {
+   "2": "The Trial 2 (you are deemed a liability)",
+   "3": "The Trial 3 (if you try to overthrow the Coterie)",
+   "4": "The Trial 4 (if you try to join the Coterie)",
+   "5": "The Trial 5 (you are deemed an asset)",
+   "6": "The Trial 6 (the cell knows the true nature of the Coterie)",
+   "7": "The Trial 7 (3 or more eerily silent)"
+  },
+  "sections": [
+   {
+    "name": "The Claret Knight",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if the cell aided the knight)"
+       ]
+      },
+      "if": "the cell aided the knight",
+      "votes": {
+       "The Claret Knight": "nay",
+       "The Beast in a Cowl of Crimson": "abstain"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if the cell failed to fend off the Beast)"
+       ]
+      },
+      "if": "the cell failed to fend off the Beast",
+      "votes": {
+       "The Claret Knight": "abstain",
+       "The Beast in a Cowl of Crimson": "yea"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if you haven’t seen the last of the Claret Knight)"
+       ]
+      },
+      "if": "you haven’t seen the last of the Claret Knight",
+      "votes": {
+       "The Claret Knight": "yea",
+       "The Beast in a Cowl of Crimson": "yea"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if the dogs are at war)"
+       ]
+      },
+      "if": "the dogs are at war",
+      "votes": {
+       "The Claret Knight": "abstain",
+       "The Beast in a Cowl of Crimson": "abstain"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (The Claret Knight, if none of the above are true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "The Claret Knight": "nay",
+       "The Beast in a Cowl of Crimson": "yea"
+      }
+     }
+    ],
+    "members": [
+     "The Claret Knight",
+     "The Beast in a Cowl of Crimson"
+    ]
+   },
+   {
+    "name": "Ece Şahin",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if Ece trusts the cell)"
+       ]
+      },
+      "if": "Ece trusts the cell",
+      "votes": {
+       "Ece Şahin": "nay"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if Ece does not trust the cell)"
+       ]
+      },
+      "if": "Ece does not trust the cell",
+      "votes": {
+       "Ece Şahin": "abstain"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (Ece Şahin, if neither of the above are true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "Ece Şahin": "nay"
+      }
+     }
+    ],
+    "members": [
+     "Ece Şahin"
+    ]
+   },
+   {
+    "name": "Amaranth",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if you haven’t seen the last of Amaranth)"
+       ]
+      },
+      "if": "you haven’t seen the last of Amaranth",
+      "votes": {
+       "Amaranth": "yea"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if the lovers are reunited)"
+       ]
+      },
+      "if": "the lovers are reunited",
+      "votes": {
+       "Amaranth": "yea",
+       "Razin Farhi": "yea"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if Amaranth has left the Coterie)"
+       ]
+      },
+      "if": "Amaranth has left the Coterie",
+      "votes": {
+       "Amaranth": "abstain"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (Amaranth, if none of the above are true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "Amaranth": "yea"
+      }
+     }
+    ],
+    "members": [
+     "Amaranth",
+     "Razin Farhi"
+    ]
+   },
+   {
+    "name": "Thorne",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if you haven’t seen the last of Thorne)"
+       ]
+      },
+      "if": "you haven’t seen the last of Thorne",
+      "votes": {
+       "Thorne": "yea"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if the cell made a deal with Thorne)"
+       ]
+      },
+      "if": "the cell made a deal with Thorne",
+      "votes": {
+       "Thorne": "nay"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if Thorne disappeared)"
+       ]
+      },
+      "if": "Thorne disappeared",
+      "votes": {
+       "Thorne": "silent"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (Thorne, if none of the above are true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "Thorne": "abstain"
+      }
+     }
+    ],
+    "members": [
+     "Thorne"
+    ]
+   },
+   {
+    "name": "Aliki Zoni Uperetria",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if Aliki is on your side)"
+       ]
+      },
+      "if": "Aliki is on your side",
+      "votes": {
+       "Aliki Zoni Uperetria": "nay"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if you haven’t seen the last of Aliki)"
+       ]
+      },
+      "if": "you haven’t seen the last of Aliki Zoni Uperetria",
+      "votes": {
+       "Aliki Zoni Uperetria": "silent"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (Aliki, if none of the above are true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "Aliki Zoni Uperetria": "yea"
+      }
+     }
+    ],
+    "members": [
+     "Aliki Zoni Uperetria"
+    ]
+   },
+   {
+    "name": "Desiderio Delgado Álvarez",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if the other side of Desiderio Delgado Álvarez is his story asset version)"
+       ]
+      },
+      "if": {
+       "all": [
+        "Desi is in your debt",
+        {
+         "not": {
+          "any": [
+           "you haven’t seen the last of Desiderio Delgado Álvarez",
+           "you haven’t seen the last of Desi"
+          ]
+         }
+        }
+       ]
+      },
+      "votes": {
+       "Desiderio Delgado Álvarez": "nay"
+      },
+      "ask": "Desi is in your debt: look at the other side of the Desiderio Delgado Álvarez card you stored. Is it his story asset version?"
+     },
+     {
+      "entry": {
+       "starts": "Your eyes snap over to Desi, hoping he will speak on your behalf"
+      },
+      "if": {
+       "any": [
+        "you haven’t seen the last of Desiderio Delgado Álvarez",
+        "you haven’t seen the last of Desi",
+        "Desi is in your debt"
+       ]
+      },
+      "votes": {
+       "Desiderio Delgado Álvarez": "silent"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (Desiderio Delgado Álvarez, if none of the above are true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "Desiderio Delgado Álvarez": "yea"
+      }
+     }
+    ],
+    "members": [
+     "Desiderio Delgado Álvarez"
+    ]
+   },
+   {
+    "name": "Abarran Arrigorriagakoa",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if the cell meddled in Abarran’s affairs)"
+       ]
+      },
+      "if": "the cell meddled in Abarran’s affairs",
+      "votes": {
+       "Abarran Arrigorriagakoa": "yea"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (Abarran Arrigorriagakoa, if the above is not true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "Abarran Arrigorriagakoa": "abstain"
+      }
+     }
+    ],
+    "members": [
+     "Abarran Arrigorriagakoa"
+    ]
+   },
+   {
+    "name": "The Red-Gloved Man",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (no matter what)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "The Red-Gloved Man": "silent"
+      }
+     }
+    ],
+    "members": [
+     "The Red-Gloved Man"
+    ]
+   },
+   {
+    "name": "La Chica Roja",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if you haven’t seen the last of La Chica Roja)"
+       ]
+      },
+      "if": "you haven’t seen the last of La Chica Roja",
+      "votes": {
+       "La Chica Roja": "abstain",
+       "The Sanguine Watcher": "yea"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if you haven’t seen the last of the Sanguine Watcher)"
+       ]
+      },
+      "if": "you haven’t seen the last of the Sanguine Watcher",
+      "votes": {
+       "La Chica Roja": "nay",
+       "The Sanguine Watcher": "yea"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if the Sanguine Watcher’s torment continues)"
+       ]
+      },
+      "if": "the Sanguine Watcher’s torment continues",
+      "votes": {
+       "La Chica Roja": "nay",
+       "The Sanguine Watcher": "abstain"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (La Chica Roja, if none of the above are true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "La Chica Roja": "abstain",
+       "The Sanguine Watcher": "abstain"
+      }
+     }
+    ],
+    "members": [
+     "La Chica Roja",
+     "The Sanguine Watcher"
+    ]
+   },
+   {
+    "name": "Tzu San Niang",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if you haven’t seen the last of Tzu San Niang)"
+       ]
+      },
+      "if": "you haven’t seen the last of Tzu San Niang",
+      "votes": {
+       "Tzu San Niang": "yea"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if Tzu San Niang has you under her sway)"
+       ]
+      },
+      "if": "Tzu San Niang has you under her sway",
+      "votes": {
+       "Tzu San Niang": "yea"
+      },
+      "why": "the lead investigator votes “yea” in her stead"
+     },
+     {
+      "entry": {
+       "starts": "Tzu San Niang is under your sway: There is an awkward pause"
+      },
+      "if": "Tzu San Niang is under your sway",
+      "votes": {
+       "Tzu San Niang": "abstain"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (Tzu San Niang, if neither of the above are true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "Tzu San Niang": "yea"
+      }
+     }
+    ],
+    "members": [
+     "Tzu San Niang"
+    ]
+   },
+   {
+    "name": "Tuwile Masai",
+    "variants": [
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (if Tuwile Masai is on your side)"
+       ]
+      },
+      "if": "Tuwile Masai is on your side",
+      "votes": {
+       "Tuwile Masai": "nay"
+      }
+     },
+     {
+      "entry": {
+       "label": [
+        "The Trial 1 (Tuwile Masai, if the above is not true)"
+       ]
+      },
+      "if": {
+       "all": []
+      },
+      "votes": {
+       "Tuwile Masai": "yea"
+      }
+     }
+    ],
+    "members": [
+     "Tuwile Masai"
+    ]
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "key": "riddles",
+   "match": "Riddles and Rain",
+   "title": "5–A: Riddles and Rain",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ]
+     },
+     "if": {
+      "investigators": [
+       "==",
+       1
+      ]
+     },
+     "why": "only one investigator"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 3"
+      ]
+     },
+     "if": {
+      "investigators": [
+       "==",
+       1
+      ]
+     },
+     "undecided": {
+      "investigators": [
+       ">",
+       1
+      ]
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 4"
+      ]
+     },
+     "if": {
+      "investigators": [
+       "==",
+       1
+      ]
+     },
+     "undecided": {
+      "investigators": [
+       ">",
+       1
+      ]
+     }
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    },
+    {
+     "if": {
+      "reached": "ε"
+     },
+     "text": "Status report ε: gather each *Red Coterie* enemy you “haven’t seen the last of” ({seen_last}), choose one at random and shuffle it into the encounter deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "i6",
+     "title": "Intro 6: Flint’s offer (trust)",
+     "entry": {
+      "label": [
+       "Intro 6"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Trust is born of naïveté."
+      },
+      {
+       "text": "Remove 1 [elder thing] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token.",
+       "if": {
+        "chaos": [
+         "tablet",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [tablet] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "tablet",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. Then, proceed to Setup.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "i7",
+     "title": "Intro 7: on your own terms (secrecy)",
+     "entry": {
+      "label": [
+       "Intro 7"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Deception breeds uncertainty."
+      },
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. Then, proceed to Setup.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Eye of Ravens and update the Campaign Log accordingly. From now on, a Key begins play attached to its bearer.",
+       "key_pick": {
+        "key": "The Eye of Ravens"
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Red-Gloved Man*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Red-Gloved Man"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. Proceed to Interlude: The Foundation.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "next": "foundation"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Eye of Ravens and update the Campaign Log accordingly. From now on, a Key begins play attached to its bearer.",
+       "key_pick": {
+        "key": "The Eye of Ravens"
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Red-Gloved Man*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Red-Gloved Man"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. Proceed to Interlude: The Foundation.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "next": "foundation"
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "The Red-Gloved Man is the bearer of The Eye of Ravens. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Eye of Ravens",
+         "bearer": "The Red-Gloved Man"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Red-Gloved Man*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Red-Gloved Man"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. Proceed to Interlude: The Foundation.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "next": "foundation"
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "The Red-Gloved Man is the bearer of The Eye of Ravens. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Eye of Ravens",
+         "bearer": "The Red-Gloved Man"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Red-Gloved Man*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Red-Gloved Man"
+        }
+       ]
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. Proceed to Interlude: The Foundation.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ],
+     "next": "foundation"
+    }
+   ]
+  },
+  {
+   "key": "foundation",
+   "match": "Interlude: The Foundation",
+   "title": "Interlude: The Foundation",
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "The Foundation 2: told Taylor (trust)",
+     "entry": {
+      "label": [
+       "The Foundation 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Remove 1 [elder thing] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token.",
+       "if": {
+        "chaos": [
+         "tablet",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [tablet] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "tablet",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *the cell told the truth to Taylor*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell told the truth to Taylor"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "p3",
+     "title": "The Foundation 3: hid the truth (secrecy)",
+     "entry": {
+      "label": [
+       "The Foundation 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *the cell hid the truth from Taylor*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell hid the truth from Taylor"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "p4",
+     "title": "The Foundation 4: embark",
+     "entry": {
+      "label": [
+       "The Foundation 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Read the rules for “Embarking and Travel” and “The Foundation Dossiers.” Then embark from London to a new location: for each path you travel, mark 1 time (Map view, Time passed +)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "dead_heat",
+   "match": "Dead Heat",
+   "title": "11–B: Dead Heat",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ]
+     },
+     "if": {
+      "time": [
+       "<",
+       15
+      ]
+     },
+     "why": "fewer than 15 time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 3"
+      ]
+     },
+     "if": {
+      "all": [
+       {
+        "time": [
+         ">=",
+         15
+        ]
+       },
+       {
+        "time": [
+         "<=",
+         24
+        ]
+       }
+      ]
+     },
+     "why": "15 to 24 time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 4"
+      ]
+     },
+     "if": {
+      "time": [
+       ">=",
+       25
+      ]
+     },
+     "why": "25 or more time has passed"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "all": [
+       {
+        "time": [
+         ">=",
+         11
+        ]
+       },
+       {
+        "time": [
+         "<=",
+         17
+        ]
+       }
+      ]
+     },
+     "text": "11–17 time has passed: choose 1 civilian per investigator, as evenly as possible among all locations in play. Those civilians are slain."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "time": [
+         ">=",
+         18
+        ]
+       },
+       {
+        "time": [
+         "<=",
+         24
+        ]
+       }
+      ]
+     },
+     "text": "18–24 time has passed: choose 2 civilians per investigator, as evenly as possible among all locations in play. Those civilians are slain."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "time": [
+         ">=",
+         15
+        ]
+       },
+       {
+        "time": [
+         "<=",
+         24
+        ]
+       }
+      ]
+     },
+     "text": "15 to 24 time has passed: remove act 1 from the game; the game begins at act 2a. Place doom equal to the number of players on agenda 1. Spawn Amaranth (Lurking Corruption) at Bahia Palace Garden and attach The Last Blossom to her. Put the set-aside Save the Civilians story card into play. Shuffle the Khalid enemy into the encounter deck."
+    },
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    },
+    {
+     "if": {
+      "reached": "ε"
+     },
+     "text": "Status report ε: gather each *Red Coterie* enemy you “haven’t seen the last of” ({seen_last}), choose one at random and shuffle it into the encounter deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Amaranth is the bearer of The Last Blossom. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Last Blossom",
+         "bearer": "Amaranth"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *the lovers are reunited*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the lovers are reunited"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Amaranth is the bearer of The Last Blossom. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Last Blossom",
+         "bearer": "Amaranth"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Amaranth*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Amaranth"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Last Blossom and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Last Blossom"
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *Amaranth has left the Coterie*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Amaranth has left the Coterie"
+        }
+       ]
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Last Blossom and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Last Blossom"
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Amaranth*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Amaranth"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "title": "Resolution 5",
+     "entry": {
+      "label": [
+       "Resolution 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Amaranth*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Amaranth"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator suffers 1 mental trauma as they survey the ruins of Marrakesh.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "mental",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 3 bonus experience as they help the survivors of the city rebuild.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "text": "Amaranth is the bearer of The Last Blossom. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Last Blossom",
+         "bearer": "Amaranth"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ruses",
+   "match": "Ruses and Reclamation",
+   "title": "14–C: Ruses and Reclamation",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if The Red-Gloved Man stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "The Red-Gloved Man"
+     },
+     "why": "The Red-Gloved Man holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if The Claret Knight stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "The Claret Knight"
+     },
+     "why": "The Claret Knight holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if La Chica Roja stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "La Chica Roja"
+     },
+     "why": "La Chica Roja holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if The Beast in a Cowl of Crimson stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "The Beast in a Cowl of Crimson"
+     },
+     "why": "The Beast in a Cowl of Crimson holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if The Sanguine Watcher stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "The Sanguine Watcher"
+     },
+     "why": "The Sanguine Watcher holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if Thorne stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "Thorne"
+     },
+     "why": "Thorne holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if Desiderio Delgado Álvarez stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "Desiderio Delgado Álvarez"
+     },
+     "why": "Desiderio Delgado Álvarez holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if Amaranth stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "Amaranth"
+     },
+     "why": "Amaranth holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if Tzu San Niang stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "Tzu San Niang"
+     },
+     "why": "Tzu San Niang holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 2 (if Aliki Zoni Uperetria stole the Key(s))"
+      ]
+     },
+     "if": {
+      "thief": "Aliki Zoni Uperetria"
+     },
+     "why": "Aliki Zoni Uperetria holds your stolen Key(s)",
+     "undecided": {
+      "stolen": false
+     }
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "count": [
+       "wrong_leads",
+       ">=",
+       1
+      ]
+     },
+     "text": "Wrong leads: {counter:wrong_leads}. Gather one fewer decoy for each tally mark; with 3, skip the search and go straight to Ruses and Reclamation 2."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p1",
+     "title": "Ruses and Reclamation 1: a wrong lead",
+     "entry": {
+      "label": [
+       "Ruses and Reclamation 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *wrong leads*, and next to this, record 1 tally mark (or add 1 tally mark to it).",
+       "ops": [
+        {
+         "op": "counter",
+         "key": "wrong_leads",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "p2",
+     "title": "Ruses and Reclamation 2: Keys recovered",
+     "entry": {
+      "starts": "You finally narrow down your quarry"
+     },
+     "steps": [
+      {
+       "text": "Mark 1 time in your Campaign Log.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Update the Keys section of your Campaign Log such that the Key(s) that were stolen return to their original bearers.",
+       "ops": [
+        {
+         "op": "keys_return"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, plus 1 additional experience for each tally mark recorded next to *wrong leads*.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1,
+         "delta_counter": "wrong_leads"
+        }
+       ]
+      },
+      {
+       "text": "Cross off “14–C” on each of the remaining locations in the Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Kabul (14–C)",
+         "on": false
+        },
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Quito (14–C)",
+         "on": false
+        },
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "San Juan (14–C)",
+         "on": false
+        },
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Reykjavik (14–C)",
+         "on": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "sanguine",
+   "match": "Sanguine Shadows",
+   "title": "16–D: Sanguine Shadows",
+   "setup": [
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    },
+    {
+     "if": {
+      "reached": "ε"
+     },
+     "text": "Status report ε: gather each *Red Coterie* enemy you “haven’t seen the last of” ({seen_last}), choose one at random and shuffle it into the encounter deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "i2",
+     "title": "Intro 2: tell Bolívar everything (trust)",
+     "entry": {
+      "starts": "You decide that honesty is the best policy"
+     },
+     "steps": [
+      {
+       "text": "Remember that “Matias Bolívar trusts you” (for Cast a Light, this scenario)."
+      },
+      {
+       "text": "Remove 1 [elder thing] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token.",
+       "if": {
+        "chaos": [
+         "tablet",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [tablet] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "tablet",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "i4",
+     "title": "Intro 4: Bolívar tells you (secrecy)",
+     "entry": {
+      "label": [
+       "Intro 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Remember that “Matias Bolívar doesn’t trust you” (for Cast a Light, this scenario)."
+      },
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "red",
+     "title": "No resolution (Seeing Red)",
+     "entry": {
+      "starts": "A crack of thunder heralds"
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 3 bonus experience, as they gain insight into the inner workings of the Red Coterie.",
+       "xp": {
+        "bonus": 3
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *The Sanguine Watcher’s torment continues*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "The Sanguine Watcher’s torment continues"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *La Chica Roja is on your side*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "La Chica Roja is on your side"
+        }
+       ]
+      },
+      {
+       "text": "The Sanguine Watcher is the bearer of The Weeping Lady. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Weeping Lady",
+         "bearer": "The Sanguine Watcher"
+        }
+       ]
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 bonus experience for each target that was on the scenario reference card when the scenario ended.",
+       "xp": {
+        "bonus": 0,
+        "per": "Targets on the scenario reference card"
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of La Chica Roja*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of La Chica Roja"
+        }
+       ]
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Weeping Lady and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Weeping Lady"
+       }
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 3 bonus experience, as they gain insight into the inner workings of the Red Coterie.",
+       "xp": {
+        "bonus": 3
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Sanguine Watcher*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Sanguine Watcher"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *La Chica Roja is on your side*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "La Chica Roja is on your side"
+        }
+       ]
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Weeping Lady and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Weeping Lady"
+       }
+      },
+      {
+       "text": "Mark 3 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 bonus experience for each target that was on the scenario reference card when the scenario ended.",
+       "xp": {
+        "bonus": 0,
+        "per": "Targets on the scenario reference card"
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of La Chica Roja*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of La Chica Roja"
+        }
+       ]
+      },
+      {
+       "text": "La Chica Roja is the bearer of The Weeping Lady. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Weeping Lady",
+         "bearer": "La Chica Roja"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "great_work",
+   "match": "The Great Work",
+   "title": "20–E: The Great Work",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "The Great Work 2"
+      ]
+     },
+     "if": "Tuwile Masai fled to Bermuda",
+     "why": "Tuwile Masai fled to Bermuda"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Great Work 5"
+      ]
+     },
+     "if": {
+      "not": "Tuwile Masai fled to Bermuda"
+     },
+     "why": "Tuwile Masai didn’t flee to Bermuda"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Great Work 3"
+      ]
+     },
+     "if": {
+      "all": [
+       "Tuwile Masai fled to Bermuda",
+       {
+        "compare": [
+         {
+          "notes": [
+           "Ece does not trust the cell",
+           "you haven’t seen the last of La Chica Roja",
+           "you haven’t seen the last of Desi",
+           "you haven’t seen the last of the Claret Knight",
+           "you haven’t seen the last of Thorne",
+           "you haven’t seen the last of Aliki Zoni Uperetria"
+          ]
+         },
+         ">=",
+         2
+        ]
+       }
+      ]
+     },
+     "why": "at least two of the listed entries are recorded"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Great Work 4"
+      ]
+     },
+     "if": {
+      "all": [
+       "Tuwile Masai fled to Bermuda",
+       {
+        "compare": [
+         {
+          "notes": [
+           "Ece does not trust the cell",
+           "you haven’t seen the last of La Chica Roja",
+           "you haven’t seen the last of Desi",
+           "you haven’t seen the last of the Claret Knight",
+           "you haven’t seen the last of Thorne",
+           "you haven’t seen the last of Aliki Zoni Uperetria"
+          ]
+         },
+         "<",
+         2
+        ]
+       }
+      ]
+     },
+     "why": "fewer than two of the listed entries are recorded"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p3",
+     "title": "The Great Work 3",
+     "entry": {
+      "label": [
+       "The Great Work 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns 3 experience, as they gain insight into the inner workings of the Red Coterie.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 3
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "The Great Work 4",
+     "entry": {
+      "label": [
+       "The Great Work 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Tuwile Masai is on your side*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Tuwile Masai is on your side"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, as they gain insight into the inner workings of the Red Coterie.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Bale Engine and update the Campaign Log accordingly (Globetrotting encounter set).",
+       "key_pick": {
+        "key": "The Bale Engine"
+       }
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "title": "The Great Work 5",
+     "entry": {
+      "label": [
+       "The Great Work 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator may begin the next scenario with 1 additional card in their opening hand."
+      },
+      {
+       "text": "You may return to Bermuda again during this campaign, but only after playing another scenario. You may embark."
+      }
+     ],
+     "completes": false
+    }
+   ]
+  },
+  {
+   "key": "dealings",
+   "match": "Dealings in the Dark",
+   "title": "21–F: Dealings in the Dark",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1 (if at least 1 key is bound to an investigator)"
+      ]
+     },
+     "if": {
+      "investigator_keys": [
+       ">=",
+       1
+      ]
+     },
+     "why": "an investigator bears a Key"
+    },
+    {
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "if": "the cell refused Ece’s offer",
+     "why": "the cell refused Ece’s offer"
+    },
+    {
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "if": {
+      "any": [
+       "the cell is working with Ece",
+       "the cell is deceiving Ece"
+      ]
+     },
+     "why": "the cell is working with or deceiving Ece"
+    },
+    {
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "if": "the cell is working with Ece",
+     "why": "the cell is working with Ece"
+    },
+    {
+     "entry": {
+      "label": [
+       "Resolution 5"
+      ]
+     },
+     "if": "the cell is deceiving Ece",
+     "why": "the cell is deceiving Ece"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "any": [
+       "the cell is working with Ece",
+       "the cell is deceiving Ece"
+      ]
+     },
+     "text": "Put the Ece Şahin story asset into play under any investigator’s control."
+    },
+    {
+     "if": "the cell refused Ece’s offer",
+     "text": "*The cell refused Ece’s offer*: remove the Ece Şahin story asset from the game."
+    },
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    },
+    {
+     "if": {
+      "reached": "ε"
+     },
+     "text": "Status report ε: gather each *Red Coterie* enemy you “haven’t seen the last of” ({seen_last}), choose one at random and shuffle it into the encounter deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "i2",
+     "title": "Intro 2: “We will place it in your care” (trust)",
+     "entry": {
+      "label": [
+       "Intro 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell is working with Ece*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell is working with Ece"
+        }
+       ]
+      },
+      {
+       "text": "Remove 1 [elder thing] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token.",
+       "if": {
+        "chaos": [
+         "tablet",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [tablet] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "tablet",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "i3",
+     "title": "Intro 3: you are lying (secrecy)",
+     "entry": {
+      "label": [
+       "Intro 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell is deceiving Ece*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell is deceiving Ece"
+        }
+       ]
+      },
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "i4",
+     "title": "Intro 4: into our custody",
+     "entry": {
+      "label": [
+       "Intro 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell refused Ece’s offer*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell refused Ece’s offer"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r0",
+     "title": "No resolution, act 1 or 2",
+     "entry": {
+      "label": [
+       "If no resolution was reached because each investigator was defeated, and it is act 1 or 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "The Red-Gloved Man is the bearer of The Twisted Antiprism. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Twisted Antiprism",
+         "bearer": "The Red-Gloved Man"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Twisted Antiprism and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Twisted Antiprism"
+       }
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *Ece trusts the cell*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Ece trusts the cell"
+        }
+       ]
+      },
+      {
+       "text": "Ece Şahin is the bearer of The Twisted Antiprism. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Twisted Antiprism",
+         "bearer": "Ece Şahin"
+        }
+       ]
+      },
+      {
+       "text": "Mark 3 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "title": "Resolution 5",
+     "entry": {
+      "label": [
+       "Resolution 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *Ece does not trust the cell*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Ece does not trust the cell"
+        }
+       ]
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Twisted Antiprism and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Twisted Antiprism"
+       }
+      },
+      {
+       "text": "Mark 3 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "title": "Resolution 6",
+     "entry": {
+      "label": [
+       "Resolution 6"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "The Red-Gloved Man is the bearer of The Twisted Antiprism. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Twisted Antiprism",
+         "bearer": "The Red-Gloved Man"
+        }
+       ]
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "quid",
+   "match": "Quid Pro Quo",
+   "title": "26–G: Quid Pro Quo",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Quid Pro Quo 3"
+      ]
+     },
+     "if": {
+      "not": {
+       "done": "dead_heat"
+      }
+     },
+     "why": "intel on 11–B: only if you haven’t visited Marrakesh",
+     "undecided": {
+      "not": {
+       "done": "dead_heat"
+      }
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "Quid Pro Quo 4"
+      ]
+     },
+     "if": {
+      "not": {
+       "done": "dancing"
+      }
+     },
+     "why": "intel on 28–I: only if you haven’t visited Havana",
+     "undecided": {
+      "not": {
+       "done": "dancing"
+      }
+     }
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p1",
+     "title": "Quid Pro Quo 1",
+     "entry": {
+      "label": [
+       "Quid Pro Quo 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "The investigators must decide (choose one):",
+       "choose": [
+        {
+         "label": "“We’d like to get around faster.” (the lead investigator adds Expedited Ticket)",
+         "ops": []
+        },
+        {
+         "label": "“We’d like some supplies.” Each investigator earns 1 experience.",
+         "ops": [
+          {
+           "op": "inv",
+           "all": true,
+           "field": "xp",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "“We’d like some intel on ‘Subject #11–B.’” (read Quid Pro Quo 3)",
+         "ops": []
+        }
+       ]
+      },
+      {
+       "text": "If you asked to get around faster: the lead investigator adds one copy of Expedited Ticket to their deck.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Expedited Ticket",
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "title": "Quid Pro Quo 2",
+     "entry": {
+      "label": [
+       "Quid Pro Quo 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "The investigators must decide (choose one):",
+       "choose": [
+        {
+         "label": "“We’d like to get around faster.” (the lead investigator adds Expedited Ticket)",
+         "ops": []
+        },
+        {
+         "label": "“We’d like some supplies.” Each investigator earns 1 experience.",
+         "ops": [
+          {
+           "op": "inv",
+           "all": true,
+           "field": "xp",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "“We’d like some intel on ‘Subject #28–I.’” (read Quid Pro Quo 4)",
+         "ops": []
+        }
+       ]
+      },
+      {
+       "text": "If you asked to get around faster: the lead investigator adds one copy of Expedited Ticket to their deck.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Expedited Ticket",
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Quid Pro Quo 3",
+     "entry": {
+      "label": [
+       "Quid Pro Quo 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell knows Amaranth’s real name*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell knows Amaranth’s real name"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "Quid Pro Quo 4",
+     "entry": {
+      "label": [
+       "Quid Pro Quo 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell knows Desi’s past*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell knows Desi’s past"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "dead_gone",
+   "match": "Dead and Gone",
+   "title": "27–H: Dead and Gone",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Dead and Gone 2"
+      ]
+     },
+     "if": "Agent Quinn does not trust the cell",
+     "why": "Agent Quinn does not trust the cell"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dead and Gone 5"
+      ]
+     },
+     "if": {
+      "not": "Agent Quinn does not trust the cell"
+     },
+     "why": "Agent Quinn trusts the cell"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dead and Gone 6"
+      ]
+     },
+     "if": {
+      "all": [
+       "the cell possesses a mysterious whistle",
+       {
+        "time": [
+         "<=",
+         30
+        ]
+       }
+      ]
+     },
+     "why": "the cell has the whistle and 30 or fewer time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Dead and Gone 7"
+      ]
+     },
+     "if": {
+      "not": {
+       "all": [
+        "the cell possesses a mysterious whistle",
+        {
+         "time": [
+          "<=",
+          30
+         ]
+        }
+       ]
+      }
+     },
+     "why": "no whistle, or more than 30 time has passed"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p3",
+     "title": "Dead and Gone 3: tell Quinn the truth (trust)",
+     "entry": {
+      "label": [
+       "Dead and Gone 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, cross off *Agent Quinn does not trust the cell*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Agent Quinn does not trust the cell",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "Remove 1 [elder thing] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token.",
+       "if": {
+        "chaos": [
+         "tablet",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [tablet] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "tablet",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "p4",
+     "title": "Dead and Gone 4: keep your secrets (secrecy)",
+     "entry": {
+      "label": [
+       "Dead and Gone 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the Foundation remains in the dark*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Foundation remains in the dark"
+        }
+       ]
+      },
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "title": "Dead and Gone 6",
+     "entry": {
+      "label": [
+       "Dead and Gone 6"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell is off-mission*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell is off-mission"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, as they gain insight into the strange happenings around the world.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p7",
+     "title": "Dead and Gone 7",
+     "entry": {
+      "label": [
+       "Dead and Gone 7"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns 2 experience, as they gain insight into the strange happenings around the world.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "dancing",
+   "match": "Dancing Mad",
+   "title": "28–I: Dancing Mad",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ]
+     },
+     "if": {
+      "time": [
+       "<",
+       20
+      ]
+     },
+     "why": "fewer than 20 time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 3"
+      ]
+     },
+     "if": {
+      "time": [
+       ">=",
+       20
+      ]
+     },
+     "why": "20 or more time has passed"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    },
+    {
+     "if": {
+      "reached": "ε"
+     },
+     "text": "Status report ε: gather each *Red Coterie* enemy you “haven’t seen the last of” ({seen_last}), choose one at random and shuffle it into the encounter deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "i2",
+     "title": "Intro 2: a deal with Desi",
+     "entry": {
+      "label": [
+       "Intro 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell made a deal with Desi*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell made a deal with Desi"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "i4",
+     "title": "Intro 4: ambushed",
+     "entry": {
+      "label": [
+       "Intro 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell has been ambushed!*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell has been ambushed!"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *the cell didn’t discover the truth in Havana*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell didn’t discover the truth in Havana"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Desiderio Delgado Álvarez*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Desiderio Delgado Álvarez"
+        }
+       ]
+      },
+      {
+       "text": "Desiderio Delgado Álvarez is the bearer of The Mirroring Blade. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Mirroring Blade",
+         "bearer": "Desiderio Delgado Álvarez"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *Desi is in your debt*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Desi is in your debt"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *you know the passphrase*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you know the passphrase"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, under “Time Passed,” find the 6th spot from the current time. Under that spot, write “θ.” (When you reach it, proceed to status report theta θ.) If there is fewer than 6 time remaining, write it under the final spot instead.",
+       "ops": [
+        {
+         "op": "time_mark",
+         "letter": "θ",
+         "offset": 6
+        }
+       ]
+      },
+      {
+       "text": "Remember not to look at the other side of Desiderio Delgado Álvarez when you clean up (store him in a safe place)."
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *the cell didn’t discover the truth in Havana*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell didn’t discover the truth in Havana"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Desi*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Desi"
+        }
+       ]
+      },
+      {
+       "text": "Desiderio Delgado Álvarez is the bearer of The Mirroring Blade. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Mirroring Blade",
+         "bearer": "Desiderio Delgado Álvarez"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "serpent",
+   "match": "The Coiled Serpent",
+   "title": "32–J: The Coiled Serpent",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "The Coiled Serpent 2"
+      ]
+     },
+     "if": "the cell told the truth to Taylor",
+     "why": "the cell told the truth to Taylor"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Coiled Serpent 3"
+      ]
+     },
+     "if": "the cell hid the truth from Taylor",
+     "why": "the cell hid the truth from Taylor"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "The Coiled Serpent 2",
+     "entry": {
+      "label": [
+       "The Coiled Serpent 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Flint is working solo*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Flint is working solo"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, under “Time Passed,” find the 6th spot from the current time. Under that spot, write “ψ.” (When you reach it, proceed to status report psi ψ.) If there is fewer than 6 time remaining, write it under the final spot instead.",
+       "ops": [
+        {
+         "op": "time_mark",
+         "letter": "ψ",
+         "offset": 6
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "The Coiled Serpent 4",
+     "entry": {
+      "label": [
+       "The Coiled Serpent 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Flint is working solo*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Flint is working solo"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, under “Time Passed,” find the 6th spot from the current time. Under that spot, write “ψ.” (When you reach it, proceed to status report psi ψ.) If there is fewer than 6 time remaining, write it under the final spot instead.",
+       "ops": [
+        {
+         "op": "time_mark",
+         "letter": "ψ",
+         "offset": 6
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "title": "The Coiled Serpent 5",
+     "entry": {
+      "label": [
+       "The Coiled Serpent 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell aided in Flint’s investigation*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell aided in Flint’s investigation"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, as they gain insight into the inner workings of the Red Coterie.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "In the Southeast Asia section of the Campaign Log, find Hong Kong. In its spot, write “50–S.” You are now allowed to travel to Hong Kong whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Hong Kong (50–S)"
+        }
+       ]
+      },
+      {
+       "text": "Mark 3 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "title": "The Coiled Serpent 6",
+     "entry": {
+      "label": [
+       "The Coiled Serpent 6"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Flint abandoned his search*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Flint abandoned his search"
+        }
+       ]
+      },
+      {
+       "text": "Any one investigator may choose to add the Inspector Flint story asset to their deck. It does not count toward their deck size.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Inspector Flint",
+        "max": 1
+       }
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "thin_ice",
+   "match": "On Thin Ice",
+   "title": "33–K: On Thin Ice",
+   "setup": [
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    },
+    {
+     "if": {
+      "reached": "ε"
+     },
+     "text": "Status report ε: gather each *Red Coterie* enemy you “haven’t seen the last of” ({seen_last}), choose one at random and shuffle it into the encounter deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p3",
+     "title": "Raw Deal 3: work with Thorne (trust)",
+     "entry": {
+      "label": [
+       "Raw Deal 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell made a deal with Thorne*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell made a deal with Thorne"
+        }
+       ]
+      },
+      {
+       "text": "Remove 1 [elder thing] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token.",
+       "if": {
+        "chaos": [
+         "tablet",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [tablet] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "tablet",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Put the Thorne story asset into play under the lead investigator’s control and attach The Sable Glass to Thorne, Stable side faceup. Remove all Crimson Conspiracy cards from the game."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "p4",
+     "title": "Raw Deal 4: “We won, fair and square” (secrecy)",
+     "entry": {
+      "label": [
+       "Raw Deal 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Put The Sable Glass key into play under the lead investigator’s control. Spawn the Thorne enemy at the Mountain Stream location."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "p5",
+     "title": "Raw Deal 5: keep the Key from the Coterie (secrecy)",
+     "entry": {
+      "label": [
+       "Raw Deal 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Spawn the Thorne enemy at the Mountain Stream location. Attach The Sable Glass key to Thorne, Unstable side faceup."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *The Void Chimera escaped*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "The Void Chimera escaped"
+        }
+       ]
+      },
+      {
+       "text": "If *the cell made a deal with Thorne* or no investigator controls The Sable Glass, Thorne is its bearer. Otherwise the investigator who controls it is its bearer.",
+       "key_pick": {
+        "key": "The Sable Glass",
+        "others": [
+         "Thorne"
+        ]
+       }
+      },
+      {
+       "text": "If an investigator controls The Sable Glass, record *you haven’t seen the last of Thorne*.",
+       "ask": "Does an investigator control The Sable Glass (and no deal was made with Thorne)?",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Thorne"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Thorne is the bearer of The Sable Glass. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Sable Glass",
+         "bearer": "Thorne"
+        }
+       ]
+      },
+      {
+       "text": "Mark 3 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Thorne*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Thorne"
+        }
+       ]
+      },
+      {
+       "text": "The investigator who controls The Sable Glass is its bearer.",
+       "key_pick": {
+        "key": "The Sable Glass"
+       }
+      },
+      {
+       "text": "Mark 3 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *Thorne disappeared*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Thorne disappeared"
+        }
+       ]
+      },
+      {
+       "text": "If an investigator controls The Sable Glass, that investigator is its bearer. If no investigator controls it, Thorne is its bearer.",
+       "key_pick": {
+        "key": "The Sable Glass",
+        "others": [
+         "Thorne"
+        ]
+       }
+      },
+      {
+       "text": "Mark 3 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "This scenario never happened. Do not mark any time, do not record any experience gained or trauma suffered, and do not update the Keys section."
+      },
+      {
+       "text": "In your Campaign Log, record *there is nothing of note in Anchorage*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "there is nothing of note in Anchorage"
+        }
+       ]
+      },
+      {
+       "text": "You cannot stop at Anchorage again for the remainder of the campaign. You may embark, departing from Anchorage."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "architecture",
+   "match": "Strange Architecture",
+   "title": "36–L: Strange Architecture",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Strange Architecture 2"
+      ]
+     },
+     "if": "the cell appreciated the architecture",
+     "why": "you have seen the building before"
+    },
+    {
+     "entry": {
+      "label": [
+       "Strange Architecture 3"
+      ]
+     },
+     "if": {
+      "not": "the cell appreciated the architecture"
+     },
+     "why": "first time you see the building"
+    },
+    {
+     "entry": {
+      "label": [
+       "Strange Architecture 5"
+      ]
+     },
+     "if": "the cell appreciated the architecture",
+     "why": "you have seen the building before"
+    },
+    {
+     "entry": {
+      "label": [
+       "Strange Architecture 6"
+      ]
+     },
+     "if": {
+      "not": "the cell appreciated the architecture"
+     },
+     "why": "first time you see the building"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "Strange Architecture 2",
+     "entry": {
+      "label": [
+       "Strange Architecture 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, cross off *the cell appreciated the architecture*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell appreciated the architecture",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 2 experience, as they gain insight into the strange happenings around the world.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Strange Architecture 3",
+     "entry": {
+      "label": [
+       "Strange Architecture 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell appreciated the architecture*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell appreciated the architecture"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "title": "Strange Architecture 5",
+     "entry": {
+      "label": [
+       "Strange Architecture 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, cross off *the cell appreciated the architecture*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell appreciated the architecture",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 2 experience, as they gain insight into the strange happenings around the world.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "title": "Strange Architecture 6",
+     "entry": {
+      "label": [
+       "Strange Architecture 6"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell appreciated the architecture*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell appreciated the architecture"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "delivery",
+   "match": "Special Delivery",
+   "title": "37–M: Special Delivery",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Special Delivery 1"
+      ]
+     },
+     "if": {
+      "not": "the cell is delivering intel"
+     },
+     "why": "in Tokyo, not delivering intel yet"
+    },
+    {
+     "entry": {
+      "label": [
+       "Special Delivery 3"
+      ]
+     },
+     "if": {
+      "not": "the cell is delivering intel"
+     },
+     "why": "in Lagos, not delivering intel yet"
+    },
+    {
+     "entry": {
+      "label": [
+       "Special Delivery 2"
+      ]
+     },
+     "if": "the cell is delivering intel",
+     "why": "in Tokyo, delivering intel"
+    },
+    {
+     "entry": {
+      "label": [
+       "Special Delivery 4"
+      ]
+     },
+     "if": "the cell is delivering intel",
+     "why": "in Lagos, delivering intel"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p1",
+     "title": "Special Delivery 1",
+     "entry": {
+      "label": [
+       "Special Delivery 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell is delivering intel*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell is delivering intel"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator must add one copy of Foundation Intel to their deck (Globetrotting encounter set). It does not count toward their deck size.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "assets",
+         "append": "Foundation Intel"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "title": "Special Delivery 2",
+     "entry": {
+      "label": [
+       "Special Delivery 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, cross off *the cell is delivering intel*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell is delivering intel",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator removes one copy of Foundation Intel from their deck.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "assets",
+         "remove": "Foundation Intel"
+        }
+       ]
+      },
+      {
+       "text": "Choose any number token in the chaos bag. Replace it with a number token of a value 1 higher.",
+       "choose": [
+        {
+         "label": "0 → +1",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "0",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "+1",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-1 → 0",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-1",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "0",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-2 → -1",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-2",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-1",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-3 → -2",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-3",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-2",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-4 → -3",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-4",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-3",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-5 → -4",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-5",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-4",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-6 → -5",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-6",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-5",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-8 → -7",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-8",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-7",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Special Delivery 3",
+     "entry": {
+      "label": [
+       "Special Delivery 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell is delivering intel*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell is delivering intel"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator must add one copy of Foundation Intel to their deck (Globetrotting encounter set). It does not count toward their deck size.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "assets",
+         "append": "Foundation Intel"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "Special Delivery 4",
+     "entry": {
+      "label": [
+       "Special Delivery 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, cross off *the cell is delivering intel*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell is delivering intel",
+         "state": "crossed"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator removes one copy of Foundation Intel from their deck.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "assets",
+         "remove": "Foundation Intel"
+        }
+       ]
+      },
+      {
+       "text": "Choose any number token in the chaos bag. Replace it with a number token of a value 1 higher.",
+       "choose": [
+        {
+         "label": "0 → +1",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "0",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "+1",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-1 → 0",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-1",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "0",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-2 → -1",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-2",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-1",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-3 → -2",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-3",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-2",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-4 → -3",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-4",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-3",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-5 → -4",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-5",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-4",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-6 → -5",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-6",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-5",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "label": "-8 → -7",
+         "ops": [
+          {
+           "op": "chaos",
+           "token": "-8",
+           "delta": -1
+          },
+          {
+           "op": "chaos",
+           "token": "-7",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "dogs",
+   "match": "Dogs of War",
+   "title": "38–N: Dogs of War",
+   "play": [
+    {
+     "entry": {
+      "starts": "Upon entering, you are greeted by your host—an elderly man of English or perhaps French descent, wearing a elegant brown coat over an outfit of outdated red formal wear. “Ah, here they are.”"
+     },
+     "if": {
+      "time": [
+       "<",
+       20
+      ]
+     },
+     "why": "fewer than 20 time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 3"
+      ]
+     },
+     "if": {
+      "time": [
+       ">=",
+       20
+      ]
+     },
+     "why": "20 or more time has passed"
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    },
+    {
+     "if": {
+      "reached": "ε"
+     },
+     "text": "Status report ε: gather each *Red Coterie* enemy you “haven’t seen the last of” ({seen_last}), choose one at random and shuffle it into the encounter deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "i4",
+     "title": "Intro 4: defend the Light (trust)",
+     "entry": {
+      "label": [
+       "Intro 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell made a deal with the Claret Knight*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell made a deal with the Claret Knight"
+        }
+       ]
+      },
+      {
+       "text": "Remove 1 [elder thing] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token.",
+       "if": {
+        "chaos": [
+         "tablet",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [tablet] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "tablet",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Proceed to Setup (v. I)."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "i5",
+     "title": "Intro 5: refuse (secrecy)",
+     "entry": {
+      "label": [
+       "Intro 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *the cell is assisting Agent Sirry*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell is assisting Agent Sirry"
+        }
+       ]
+      },
+      {
+       "text": "Proceed to Setup (v. II)."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "i6",
+     "title": "Intro 6: recover the Light (trust)",
+     "entry": {
+      "label": [
+       "Intro 6"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell made a deal with the Claret Knight*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell made a deal with the Claret Knight"
+        }
+       ]
+      },
+      {
+       "text": "Remove 1 [elder thing] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token.",
+       "if": {
+        "chaos": [
+         "tablet",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [tablet] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "tablet",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Proceed to Setup (v. III)."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "i7",
+     "title": "Intro 7: refuse (secrecy)",
+     "entry": {
+      "label": [
+       "Intro 7"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *the cell is assisting Agent Sirry*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell is assisting Agent Sirry"
+        }
+       ]
+      },
+      {
+       "text": "Proceed to Setup (v. III)."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Claret Knight*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Claret Knight"
+        }
+       ]
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Light of Pharos and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Light of Pharos"
+       }
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "Each investigator who was not defeated suffers 1 mental trauma.",
+       "pick_inv": {
+        "field": "mental",
+        "delta": 1
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *the cell failed to fend off the Beast*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell failed to fend off the Beast"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Beast in a Cowl of Crimson*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Beast in a Cowl of Crimson"
+        }
+       ]
+      },
+      {
+       "text": "The Beast in a Cowl of Crimson is the bearer of The Light of Pharos. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Light of Pharos",
+         "bearer": "The Beast in a Cowl of Crimson"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Claret Knight*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Claret Knight"
+        }
+       ]
+      },
+      {
+       "text": "The Claret Knight is the bearer of The Light of Pharos. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Light of Pharos",
+         "bearer": "The Claret Knight"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "title": "Resolution 6",
+     "entry": {
+      "label": [
+       "Resolution 6"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Beast in a Cowl of Crimson*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Beast in a Cowl of Crimson"
+        }
+       ]
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Light of Pharos and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Light of Pharos"
+       }
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r7",
+     "title": "Resolution 7",
+     "entry": {
+      "label": [
+       "Resolution 7"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *the dogs are at war*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the dogs are at war"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r8",
+     "title": "Resolution 8",
+     "entry": {
+      "label": [
+       "Resolution 8"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *the cell aided the knight*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell aided the knight"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of the Beast in a Cowl of Crimson*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of the Beast in a Cowl of Crimson"
+        }
+       ]
+      },
+      {
+       "text": "The Claret Knight is the bearer of The Light of Pharos. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Light of Pharos",
+         "bearer": "The Claret Knight"
+        }
+       ]
+      },
+      {
+       "text": "Mark 3 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "theory",
+   "match": "Theory of Annihilation",
+   "title": "44–O: Theory of Annihilation",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Theory of Annihilation 2"
+      ]
+     },
+     "if": {
+      "all": [
+       "the cell met Dr. Irawan",
+       {
+        "time": [
+         "<",
+         25
+        ]
+       }
+      ]
+     },
+     "why": "the cell met Dr. Irawan and less than 25 time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Theory of Annihilation 3"
+      ]
+     },
+     "if": {
+      "all": [
+       "the cell met Dr. Irawan",
+       {
+        "time": [
+         ">=",
+         25
+        ]
+       }
+      ]
+     },
+     "why": "the cell met Dr. Irawan and 25 or more time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Theory of Annihilation 4"
+      ]
+     },
+     "if": {
+      "not": "the cell met Dr. Irawan"
+     },
+     "why": "the cell hasn’t met Dr. Irawan yet"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "Theory of Annihilation 2",
+     "entry": {
+      "label": [
+       "Theory of Annihilation 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Dr. Irawan traveled to New Guinea*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Dr. Irawan traveled to New Guinea"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, as they gain insight into the strange happenings around the world.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Under “Time Passed,” write δ (delta) underneath the current time. (This symbol has no status report and is only used as a time marker.)",
+       "ops": [
+        {
+         "op": "time_mark",
+         "letter": "δ",
+         "offset": 0
+        }
+       ]
+      },
+      {
+       "text": "In the Southeast Asia section of the Campaign Log, find Manokwari. In its spot, write “45–P.” You are now able to travel to Manokwari whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Manokwari (45–P)"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Theory of Annihilation 3",
+     "entry": {
+      "label": [
+       "Theory of Annihilation 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Dr. Irawan vanished from existence*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Dr. Irawan vanished from existence"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "Theory of Annihilation 4",
+     "entry": {
+      "label": [
+       "Theory of Annihilation 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell met Dr. Irawan*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell met Dr. Irawan"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, as they gain insight into the strange happenings around the world.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "metamorphosis",
+   "match": "Metamorphosis",
+   "title": "45–P: Metamorphosis",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Metamorphosis 2"
+      ]
+     },
+     "if": {
+      "since": [
+       "δ",
+       "<=",
+       10
+      ]
+     },
+     "why": "10 or fewer time has passed since δ"
+    },
+    {
+     "entry": {
+      "label": [
+       "Metamorphosis 3"
+      ]
+     },
+     "if": {
+      "since": [
+       "δ",
+       ">=",
+       11
+      ]
+     },
+     "why": "11 or more time has passed since δ"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "Metamorphosis 2",
+     "entry": {
+      "label": [
+       "Metamorphosis 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Dr. Irawan joined the cell*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Dr. Irawan joined the cell"
+        }
+       ]
+      },
+      {
+       "text": "Any one investigator may choose to add the Dr. Dewi Irawan story asset to their deck. It does not count toward their deck size.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Dr. Dewi Irawan",
+        "max": 1
+       }
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Ruinous Chime and update the Campaign Log accordingly (Globetrotting encounter set).",
+       "key_pick": {
+        "key": "The Ruinous Chime"
+       }
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Metamorphosis 3",
+     "entry": {
+      "label": [
+       "Metamorphosis 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Dr. Irawan vanished from existence*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Dr. Irawan vanished from existence"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 2 experience, as they gain insight into the strange happenings around the world.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "shades",
+   "match": "Shades of Suffering",
+   "title": "46–Q: Shades of Suffering",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1"
+      ]
+     },
+     "if": "Flint traveled to Kuala Lumpur",
+     "why": "Flint traveled to Kuala Lumpur"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ]
+     },
+     "if": "Agent Flint is missing",
+     "why": "Agent Flint is missing"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Bomoh 2"
+      ]
+     },
+     "if": "Flint rejoined the cell",
+     "why": "Flint rejoined the cell"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Bomoh 3"
+      ]
+     },
+     "if": "Agent Flint is missing",
+     "why": "Agent Flint is missing"
+    }
+   ],
+   "setup": [
+    {
+     "if": "Flint rejoined the cell",
+     "text": "*Flint rejoined the cell*: each investigator begins play at Selangor Club. An investigator with Inspector Flint in their deck may put him into play (he takes no ally slot this scenario)."
+    },
+    {
+     "if": "Agent Flint is missing",
+     "text": "*Agent Flint is missing*: each investigator begins play at Kuala Lumpur Station (West Wing)."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "time": [
+         ">=",
+         12
+        ]
+       },
+       {
+        "time": [
+         "<=",
+         18
+        ]
+       }
+      ]
+     },
+     "text": "12–18 time has passed: place three resources on The Shade Reaper, as charges."
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "time": [
+         ">=",
+         19
+        ]
+       },
+       {
+        "time": [
+         "<=",
+         26
+        ]
+       }
+      ]
+     },
+     "text": "19–26 time has passed: place six resources on The Shade Reaper, as charges."
+    },
+    {
+     "if": {
+      "time": [
+       ">=",
+       27
+      ]
+     },
+     "text": "27 or more time has passed: place nine resources on The Shade Reaper, as charges. Place 1 doom on the agenda."
+    },
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    },
+    {
+     "if": {
+      "reached": "ε"
+     },
+     "text": "Status report ε: gather each *Red Coterie* enemy you “haven’t seen the last of” ({seen_last}), choose one at random and shuffle it into the encounter deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "i1",
+     "title": "Intro 1: Flint rejoins",
+     "entry": {
+      "label": [
+       "Intro 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Flint rejoined the cell*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Flint rejoined the cell"
+        }
+       ]
+      },
+      {
+       "text": "Any one investigator may choose to add the Inspector Flint story asset to their deck. It does not count toward their deck size.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Inspector Flint",
+        "max": 1
+       }
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "b3",
+     "title": "The Bomoh 3",
+     "entry": {
+      "label": [
+       "The Bomoh 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, cross off *Agent Flint is missing*. In its place, record *Agent Flint is dead*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Agent Flint is missing",
+         "state": "crossed"
+        },
+        {
+         "op": "note",
+         "text": "Agent Flint is dead"
+        }
+       ]
+      },
+      {
+       "text": "Place two charges on The Shade Reaper."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r0",
+     "title": "No resolution",
+     "entry": {
+      "label": [
+       "If no resolution was reached"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Tzu San Niang*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Tzu San Niang"
+        }
+       ]
+      },
+      {
+       "text": "Tzu San Niang is the bearer of The Shade Reaper. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Shade Reaper",
+         "bearer": "Tzu San Niang"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 bonus experience, as they mastered the Shade Reaper.",
+       "xp": {
+        "bonus": 1
+       }
+      },
+      {
+       "text": "Each investigator suffers 1 physical trauma as the Shade Reaper draws essence from your soul.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "physical",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *Tzu San Niang is under your sway*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Tzu San Niang is under your sway"
+        }
+       ]
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Shade Reaper and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Shade Reaper"
+       }
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Tzu San Niang*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Tzu San Niang"
+        }
+       ]
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Shade Reaper and update the Campaign Log accordingly.",
+       "key_pick": {
+        "key": "The Shade Reaper"
+       }
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *Tzu San Niang has you under her sway*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Tzu San Niang has you under her sway"
+        }
+       ]
+      },
+      {
+       "text": "Tzu San Niang is the bearer of The Shade Reaper. Update the Campaign Log accordingly.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Shade Reaper",
+         "bearer": "Tzu San Niang"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ringing",
+   "match": "Ringing Hollow",
+   "title": "49–R: Ringing Hollow",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Ringing Hollow 1"
+      ]
+     },
+     "if": {
+      "time": [
+       "<",
+       20
+      ]
+     },
+     "why": "less than 20 time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Ringing Hollow 4"
+      ]
+     },
+     "if": {
+      "time": [
+       ">=",
+       20
+      ]
+     },
+     "why": "20 or more time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Ringing Hollow 2"
+      ]
+     },
+     "if": {
+      "all": [
+       "the cell told the truth to Taylor",
+       {
+        "time": [
+         "<",
+         20
+        ]
+       }
+      ]
+     },
+     "why": "the cell told the truth to Taylor"
+    },
+    {
+     "entry": {
+      "label": [
+       "Ringing Hollow 3"
+      ]
+     },
+     "if": {
+      "all": [
+       "the cell hid the truth from Taylor",
+       {
+        "time": [
+         "<",
+         20
+        ]
+       }
+      ]
+     },
+     "why": "the cell hid the truth from Taylor"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "Ringing Hollow 2",
+     "entry": {
+      "label": [
+       "Ringing Hollow 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In the North Atlantic section of the Campaign Log, find London. In its spot, write “27–H.” You are now allowed to travel back to London whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "London (27–H)"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Ringing Hollow 3",
+     "entry": {
+      "label": [
+       "Ringing Hollow 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Agent Quinn does not trust the cell*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Agent Quinn does not trust the cell"
+        }
+       ]
+      },
+      {
+       "text": "In the North Atlantic section of the Campaign Log, find London. In its spot, write “27–H.” You are now allowed to travel back to London whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "London (27–H)"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "Ringing Hollow 4",
+     "entry": {
+      "label": [
+       "Ringing Hollow 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Agent Quinn vanished from existence*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Agent Quinn vanished from existence"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "tea",
+   "match": "Blood, Sweat, and Tea",
+   "title": "50–S: Blood, Sweat, and Tea",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Blood, Sweat, and Tea 1"
+      ]
+     },
+     "if": "the cell aided in Flint’s investigation",
+     "why": "the cell aided in Flint’s investigation"
+    },
+    {
+     "entry": {
+      "label": [
+       "Blood, Sweat, and Tea 2"
+      ]
+     },
+     "if": {
+      "all": [
+       "Flint is working solo",
+       {
+        "since": [
+         "ψ",
+         "<=",
+         10
+        ]
+       }
+      ]
+     },
+     "why": "Flint is working solo, 10 or fewer time since ψ"
+    },
+    {
+     "entry": {
+      "label": [
+       "Blood, Sweat, and Tea 3"
+      ]
+     },
+     "if": {
+      "all": [
+       "Flint is working solo",
+       {
+        "since": [
+         "ψ",
+         ">=",
+         11
+        ]
+       }
+      ]
+     },
+     "why": "Flint is working solo, 11 or more time since ψ"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p1",
+     "title": "Blood, Sweat, and Tea 1",
+     "entry": {
+      "label": [
+       "Blood, Sweat, and Tea 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Flint traveled to Kuala Lumpur*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Flint traveled to Kuala Lumpur"
+        }
+       ]
+      },
+      {
+       "text": "In the Southeast Asia section of the Campaign Log, find Kuala Lumpur. In its spot, write “46–Q.” You are now allowed to travel to Kuala Lumpur whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Kuala Lumpur (46–Q)"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "title": "Blood, Sweat, and Tea 2",
+     "entry": {
+      "label": [
+       "Blood, Sweat, and Tea 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Flint traveled to Kuala Lumpur*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Flint traveled to Kuala Lumpur"
+        }
+       ]
+      },
+      {
+       "text": "In the Southeast Asia section of the Campaign Log, find Kuala Lumpur. In its spot, write “46–Q.” You are now allowed to travel to Kuala Lumpur whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Kuala Lumpur (46–Q)"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Blood, Sweat, and Tea 3",
+     "entry": {
+      "label": [
+       "Blood, Sweat, and Tea 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Agent Flint is missing*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Agent Flint is missing"
+        }
+       ]
+      },
+      {
+       "text": "In the Southeast Asia section of the Campaign Log, find Kuala Lumpur. In its spot, write “46–Q.” You are now allowed to travel to Kuala Lumpur whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Kuala Lumpur (46–Q)"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "romulus",
+   "match": "Romulus and Remus",
+   "title": "51–T: Romulus and Remus",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Romulus and Remus 1"
+      ]
+     },
+     "if": "the cell is off-mission",
+     "why": "the cell is off-mission"
+    },
+    {
+     "entry": {
+      "label": [
+       "Romulus and Remus 2"
+      ]
+     },
+     "if": {
+      "not": "the cell is off-mission"
+     },
+     "why": "the cell isn’t off-mission"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p1",
+     "title": "Romulus and Remus 1",
+     "entry": {
+      "label": [
+       "Romulus and Remus 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In the Americas section of the Campaign Log, inside the Bermuda Triangle (between Ybor City, San Juan and Bermuda), write “56–Y.” You may now travel inside the Bermuda Triangle from Ybor City, San Juan or Bermuda, at the cost of 1 time.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Bermuda Triangle (56–Y)"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "title": "Romulus and Remus 2",
+     "entry": {
+      "label": [
+       "Romulus and Remus 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator may begin the next scenario they play with 1 additional resource in their resource pool."
+      },
+      {
+       "text": "You may return to Rome again during this campaign, but only after playing another scenario. You may embark."
+      }
+     ],
+     "completes": false
+    }
+   ]
+  },
+  {
+   "key": "safehouse",
+   "match": "The Safehouse",
+   "title": "52–U: The Safehouse",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "The Safehouse 2"
+      ]
+     },
+     "if": {
+      "all": [
+       "you know the passphrase",
+       {
+        "reached": "θ"
+       }
+      ]
+     },
+     "why": "you know the passphrase and the time is at or after θ"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Safehouse 3"
+      ]
+     },
+     "if": {
+      "not": {
+       "all": [
+        "you know the passphrase",
+        {
+         "reached": "θ"
+        }
+       ]
+      }
+     },
+     "why": "no passphrase yet, or θ not reached"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "The Safehouse 2",
+     "entry": {
+      "label": [
+       "The Safehouse 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Choose an investigator to be the bearer of The Mirroring Blade and update the Campaign Log accordingly (Globetrotting encounter set).",
+       "key_pick": {
+        "key": "The Mirroring Blade"
+       }
+      },
+      {
+       "text": "Each investigator earns 2 experience, as they gain insight into the inner workings of the Red Coterie.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "The Safehouse 3",
+     "entry": {
+      "label": [
+       "The Safehouse 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "You may return to this location again later. For now, you may embark."
+      }
+     ],
+     "completes": false
+    }
+   ]
+  },
+  {
+   "key": "whistle",
+   "match": "Whistle on the Wind",
+   "title": "53–V: Whistle on the Wind",
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "Whistle on the Wind 2: accept (trust)",
+     "entry": {
+      "label": [
+       "Whistle on the Wind 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell possesses a mysterious whistle*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell possesses a mysterious whistle"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator suffers 1 mental or 1 physical trauma as the shrill sound follows them everywhere they go. Tick those who take mental trauma:",
+       "pick_inv": {
+        "field": "mental",
+        "delta": 1
+       }
+      },
+      {
+       "text": "…and those who take physical trauma:",
+       "pick_inv": {
+        "field": "physical",
+        "delta": 1
+       }
+      },
+      {
+       "text": "Remove 1 [elder thing] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [tablet] token.",
+       "if": {
+        "chaos": [
+         "tablet",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [tablet] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "tablet",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Whistle on the Wind 3: refuse (secrecy)",
+     "entry": {
+      "label": [
+       "Whistle on the Wind 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell refused Aliki’s offer*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell refused Aliki’s offer"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, as they gain insight into the inner workings of the Red Coterie.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Remove 1 [tablet] token from the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "tablet",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "text": "Add 1 [elder thing] token.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         "<",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "elder_thing",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "There are already 4 [elder thing] tokens: each investigator earns 1 experience instead.",
+       "if": {
+        "chaos": [
+         "elder_thing",
+         ">=",
+         4
+        ]
+       },
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "infernal",
+   "match": "Infernal Machinery",
+   "title": "54–W: Infernal Machinery",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Infernal Machinery 2"
+      ]
+     },
+     "if": {
+      "compare": [
+       {
+        "notes": [
+         "La Chica Roja is on your side",
+         "the cell aided the knight",
+         "Aliki is on your side",
+         "Desi is in your debt",
+         "the cell made a deal with Thorne",
+         "Ece trusts the cell"
+        ]
+       },
+       ">=",
+       3
+      ]
+     },
+     "why": "at least three of the listed allies are recorded"
+    },
+    {
+     "entry": {
+      "label": [
+       "Infernal Machinery 3"
+      ]
+     },
+     "if": {
+      "compare": [
+       {
+        "notes": [
+         "La Chica Roja is on your side",
+         "the cell aided the knight",
+         "Aliki is on your side",
+         "Desi is in your debt",
+         "the cell made a deal with Thorne",
+         "Ece trusts the cell"
+        ]
+       },
+       "<",
+       3
+      ]
+     },
+     "why": "fewer than three of the listed allies are recorded"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "Infernal Machinery 2",
+     "entry": {
+      "label": [
+       "Infernal Machinery 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Tuwile Masai is on your side*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Tuwile Masai is on your side"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, as they gain insight into the inner workings of the Red Coterie.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Choose an investigator to be the bearer of The Bale Engine and update the Campaign Log accordingly (Globetrotting encounter set).",
+       "key_pick": {
+        "key": "The Bale Engine"
+       }
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark.",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Infernal Machinery 3",
+     "entry": {
+      "label": [
+       "Infernal Machinery 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Tuwile Masai fled to Bermuda*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Tuwile Masai fled to Bermuda"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "paranatural",
+   "match": "Paranatural Selection",
+   "title": "55–X: Paranatural Selection",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Paranatural Selection 2"
+      ]
+     },
+     "if": {
+      "all": [
+       "the cell met Dr. Irawan",
+       {
+        "time": [
+         "<",
+         25
+        ]
+       }
+      ]
+     },
+     "why": "the cell met Dr. Irawan and less than 25 time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Paranatural Selection 3"
+      ]
+     },
+     "if": {
+      "all": [
+       "the cell met Dr. Irawan",
+       {
+        "time": [
+         ">=",
+         25
+        ]
+       }
+      ]
+     },
+     "why": "the cell met Dr. Irawan and 25 or more time has passed"
+    },
+    {
+     "entry": {
+      "label": [
+       "Paranatural Selection 4"
+      ]
+     },
+     "if": {
+      "not": "the cell met Dr. Irawan"
+     },
+     "why": "the cell hasn’t met Dr. Irawan yet"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "Paranatural Selection 2",
+     "entry": {
+      "label": [
+       "Paranatural Selection 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Dr. Irawan traveled to New Guinea*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Dr. Irawan traveled to New Guinea"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, as they gain insight into the strange happenings around the world.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Under “Time Passed,” write δ (delta) underneath the current time. (This symbol has no status report and is only used as a time marker.)",
+       "ops": [
+        {
+         "op": "time_mark",
+         "letter": "δ",
+         "offset": 0
+        }
+       ]
+      },
+      {
+       "text": "In the Southeast Asia section of the Campaign Log, find Manokwari. In its spot, write “45–P.” You are now able to travel to Manokwari whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Manokwari (45–P)"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "Paranatural Selection 3",
+     "entry": {
+      "label": [
+       "Paranatural Selection 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Dr. Irawan vanished from existence*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Dr. Irawan vanished from existence"
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "Paranatural Selection 4",
+     "entry": {
+      "label": [
+       "Paranatural Selection 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell met Dr. Irawan*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell met Dr. Irawan"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns 1 experience, as they gain insight into the strange happenings around the world.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "xp",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "You may embark."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "trace",
+   "match": "Without a Trace",
+   "title": "56–Y: Without a Trace",
+   "setup": [
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    },
+    {
+     "if": {
+      "reached": "ε"
+     },
+     "text": "Status report ε: gather each *Red Coterie* enemy you “haven’t seen the last of” ({seen_last}), choose one at random and shuffle it into the encounter deck."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "i2",
+     "title": "Intro 2: blow the whistle",
+     "entry": {
+      "label": [
+       "Intro 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell blew the whistle*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell blew the whistle"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "i3",
+     "title": "Intro 3: throw the whistle away",
+     "entry": {
+      "label": [
+       "Intro 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *Agent Quinn has your back*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Agent Quinn has your back"
+        }
+       ]
+      },
+      {
+       "text": "Any one investigator may choose to add the Agent Ari Quinn story asset to their deck. It does not count toward their deck size.",
+       "pick_inv": {
+        "field": "assets",
+        "append": "Agent Ari Quinn",
+        "max": 1
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *the cell threw away the whistle*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell threw away the whistle"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r0",
+     "title": "No resolution (defeated)",
+     "entry": {
+      "label": [
+       "If no resolution was reached because each investigator was defeated"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell was hollowed*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell was hollowed"
+        }
+       ]
+      },
+      {
+       "text": "The investigators lose the campaign."
+      }
+     ]
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 bonus experience, as they gain insight into the strange happenings around the world.",
+       "xp": {
+        "bonus": 1
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *the cell knows the true nature of the Coterie*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell knows the true nature of the Coterie"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *Aliki is on your side*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Aliki is on your side"
+        }
+       ]
+      },
+      {
+       "text": "Mark 3 time in your Campaign Log. You may embark (from Bermuda, Ybor City, or San Juan).",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 1 bonus experience, as they gain insight into the strange happenings around the world.",
+       "xp": {
+        "bonus": 1
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *the cell knows the true nature of the Coterie*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell knows the true nature of the Coterie"
+        }
+       ]
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Aliki Zoni Uperetria*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Aliki Zoni Uperetria"
+        }
+       ]
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. You may embark (from Bermuda, Ybor City, or San Juan).",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "title": "Resolution 3",
+     "entry": {
+      "label": [
+       "Resolution 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *Aliki is on your side*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "Aliki is on your side"
+        }
+       ]
+      },
+      {
+       "text": "Mark 2 time in your Campaign Log. You may embark (from Bermuda, Ybor City, or San Juan).",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "title": "Resolution 4",
+     "entry": {
+      "label": [
+       "Resolution 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display.",
+       "xp": {
+        "bonus": 0
+       }
+      },
+      {
+       "text": "In your Campaign Log, record *you haven’t seen the last of Aliki Zoni Uperetria*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "you haven’t seen the last of Aliki Zoni Uperetria"
+        }
+       ]
+      },
+      {
+       "text": "Mark 1 time in your Campaign Log. You may embark (from Bermuda, Ybor City, or San Juan).",
+       "ops": [
+        {
+         "op": "time",
+         "delta": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "congress",
+   "match": "Congress of the Keys",
+   "title": "59–Z: Congress of the Keys",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Intro 1"
+      ]
+     },
+     "if": {
+      "reached": "Ω"
+     },
+     "why": "time ran out (status report Ω)"
+    },
+    {
+     "entry": {
+      "label": [
+       "Intro 2"
+      ]
+     },
+     "if": {
+      "not": {
+       "reached": "Ω"
+      }
+     },
+     "why": "you traveled to Tunguska of your own accord"
+    },
+    {
+     "entry": {
+      "label": [
+       "The Trial 2"
+      ]
+     },
+     "if": {
+      "trial": "2"
+     },
+     "why": "The Trial 2 (you are deemed a liability)",
+     "undecided": {
+      "trial_open": true
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "The Trial 3"
+      ]
+     },
+     "if": {
+      "trial": "3"
+     },
+     "why": "The Trial 3 (if you try to overthrow the Coterie)",
+     "undecided": {
+      "trial_open": true
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "The Trial 4"
+      ]
+     },
+     "if": {
+      "trial": "4"
+     },
+     "why": "The Trial 4 (if you try to join the Coterie)",
+     "undecided": {
+      "trial_open": true
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "The Trial 5"
+      ]
+     },
+     "if": {
+      "trial": "5"
+     },
+     "why": "The Trial 5 (you are deemed an asset)",
+     "undecided": {
+      "trial_open": true
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "The Trial 6"
+      ]
+     },
+     "if": {
+      "trial": "6"
+     },
+     "why": "The Trial 6 (the cell knows the true nature of the Coterie)",
+     "undecided": {
+      "trial_open": true
+     }
+    },
+    {
+     "entry": {
+      "label": [
+       "The Trial 7"
+      ]
+     },
+     "if": {
+      "trial": "7"
+     },
+     "why": "The Trial 7 (3 or more eerily silent)",
+     "undecided": {
+      "trial_open": true
+     }
+    }
+   ],
+   "setup": [
+    {
+     "if": {
+      "keys": [
+       ">=",
+       1
+      ]
+     },
+     "text": "Keys begin play attached to their bearer: {keys}."
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "keys",
+     "title": "The Trial 1: Keys",
+     "entry": {
+      "starts": "The Coterie casts votes to determine your fate"
+     },
+     "steps": [
+      {
+       "text": "None of the above (The Claret Knight): flip a coin. Heads: the bearer of The Light of Pharos is “The Claret Knight”; tails: “The Beast in a Cowl of Crimson.”",
+       "if": {
+        "not": {
+         "any": [
+          "the cell aided the knight",
+          "the cell failed to fend off the Beast",
+          "you haven’t seen the last of the Claret Knight",
+          "the dogs are at war"
+         ]
+        }
+       },
+       "choose": [
+        {
+         "label": "Heads: The Claret Knight",
+         "ops": [
+          {
+           "op": "key",
+           "key": "The Light of Pharos",
+           "bearer": "The Claret Knight"
+          }
+         ]
+        },
+        {
+         "label": "Tails: The Beast in a Cowl of Crimson",
+         "ops": [
+          {
+           "op": "key",
+           "key": "The Light of Pharos",
+           "bearer": "The Beast in a Cowl of Crimson"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "None of the above (Amaranth): Amaranth is the bearer of The Last Blossom.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Last Blossom",
+         "bearer": "Amaranth"
+        }
+       ],
+       "if": {
+        "not": {
+         "any": [
+          "you haven’t seen the last of Amaranth",
+          "the lovers are reunited",
+          "Amaranth has left the Coterie"
+         ]
+        }
+       }
+      },
+      {
+       "text": "None of the above (Thorne): Thorne is the bearer of The Sable Glass.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Sable Glass",
+         "bearer": "Thorne"
+        }
+       ],
+       "if": {
+        "not": {
+         "any": [
+          "you haven’t seen the last of Thorne",
+          "the cell made a deal with Thorne",
+          "Thorne disappeared"
+         ]
+        }
+       }
+      },
+      {
+       "text": "None of the above (Desi): Desiderio Delgado Álvarez is the bearer of The Mirroring Blade.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Mirroring Blade",
+         "bearer": "Desiderio Delgado Álvarez"
+        }
+       ],
+       "if": {
+        "not": {
+         "any": [
+          {
+           "all": [
+            "Desi is in your debt",
+            {
+             "not": {
+              "any": [
+               "you haven’t seen the last of Desiderio Delgado Álvarez",
+               "you haven’t seen the last of Desi"
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "any": [
+            "you haven’t seen the last of Desiderio Delgado Álvarez",
+            "you haven’t seen the last of Desi",
+            "Desi is in your debt"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "text": "None of the above (La Chica Roja): The Sanguine Watcher is the bearer of The Weeping Lady.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Weeping Lady",
+         "bearer": "The Sanguine Watcher"
+        }
+       ],
+       "if": {
+        "not": {
+         "any": [
+          "you haven’t seen the last of La Chica Roja",
+          "you haven’t seen the last of the Sanguine Watcher",
+          "the Sanguine Watcher’s torment continues"
+         ]
+        }
+       }
+      },
+      {
+       "text": "Neither of the above (Tzu San Niang): Tzu San Niang is the bearer of The Shade Reaper.",
+       "ops": [
+        {
+         "op": "key",
+         "key": "The Shade Reaper",
+         "bearer": "Tzu San Niang"
+        }
+       ],
+       "if": {
+        "not": {
+         "any": [
+          "you haven’t seen the last of Tzu San Niang",
+          "Tzu San Niang has you under her sway",
+          "Tzu San Niang is under your sway"
+         ]
+        }
+       }
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "t2",
+     "title": "The Trial 2: escape",
+     "entry": {
+      "label": [
+       "The Trial 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell escaped the Red Coterie*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell escaped the Red Coterie"
+        }
+       ]
+      },
+      {
+       "text": "Proceed to Setup (v. I)."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "t3",
+     "title": "The Trial 3: overthrow",
+     "entry": {
+      "label": [
+       "The Trial 3"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell overthrew the Red Coterie*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell overthrew the Red Coterie"
+        }
+       ]
+      },
+      {
+       "text": "Skip to The Trial 8."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "t4",
+     "title": "The Trial 4: join",
+     "entry": {
+      "label": [
+       "The Trial 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator chooses an article of clothing depicted in their investigator art. Your keys are now bound through this mundane implement. Its color becomes scarlet-red from now until the end of time."
+      },
+      {
+       "text": "In your Campaign Log, record *the cell joined the Red Coterie*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell joined the Red Coterie"
+        }
+       ]
+      },
+      {
+       "text": "Skip to The Trial 8."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "t5",
+     "title": "The Trial 5: spared",
+     "entry": {
+      "label": [
+       "The Trial 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the Red Coterie spared the cell*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Red Coterie spared the cell"
+        }
+       ]
+      },
+      {
+       "text": "Skip to The Trial 8."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "t6",
+     "title": "The Trial 6: spared",
+     "entry": {
+      "label": [
+       "The Trial 6"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the Red Coterie spared the cell*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Red Coterie spared the cell"
+        }
+       ]
+      },
+      {
+       "text": "Proceed to Setup (v. III)."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "t7",
+     "title": "The Trial 7: destroyed from within",
+     "entry": {
+      "label": [
+       "The Trial 7"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the Red Coterie was destroyed from within*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Red Coterie was destroyed from within"
+        }
+       ]
+      },
+      {
+       "text": "Proceed to Setup (v. III)."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "defeat",
+     "title": "Investigator Defeat",
+     "entry": {
+      "label": [
+       "Investigator Defeat"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Each investigator who was defeated is driven insane and is never seen or heard from again. All memory of their existence is purged from reality.",
+       "pick_inv": {
+        "field": "status",
+        "value": "insane"
+       }
+      },
+      {
+       "text": "If another resolution was reached, the remaining investigators proceed to that resolution. If no resolution was reached: go to Resolution 2."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "r1",
+     "title": "Resolution 1",
+     "entry": {
+      "label": [
+       "Resolution 1"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Lay out the world map. Each investigator tosses a coin or chaos token onto it: that is where they ended up."
+      },
+      {
+       "text": "In your Campaign Log, record *the Outsiders were stopped*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Outsiders were stopped"
+        }
+       ]
+      },
+      {
+       "text": "Each investigator suffers 2 physical trauma and 2 mental trauma, as they may never truly recover from their paradimensional ordeal.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "physical",
+         "delta": 2
+        },
+        {
+         "op": "inv",
+         "all": true,
+         "field": "mental",
+         "delta": 2
+        }
+       ]
+      },
+      {
+       "text": "Each investigator earns experience equal to the Victory X value of each card in the victory display. Each investigator earns 5 bonus experience, having saved their dimension from a terrible fate.",
+       "xp": {
+        "bonus": 5
+       }
+      },
+      {
+       "text": "The investigators win the campaign! Proceed to the Epilogue."
+      }
+     ],
+     "next": "epilogue"
+    },
+    {
+     "id": "r2",
+     "title": "Resolution 2",
+     "entry": {
+      "label": [
+       "Resolution 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell was hollowed*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell was hollowed"
+        }
+       ]
+      },
+      {
+       "text": "The investigators lose the campaign."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "epilogue",
+   "match": "Epilogue",
+   "title": "Epilogue",
+   "play": [
+    {
+     "entry": {
+      "label": [
+       "Epilogue 2"
+      ]
+     },
+     "if": "the cell joined the Red Coterie",
+     "why": "the cell joined the Red Coterie"
+    },
+    {
+     "entry": {
+      "label": [
+       "Epilogue 3"
+      ]
+     },
+     "if": {
+      "not": "the cell joined the Red Coterie"
+     },
+     "why": "the cell didn’t join the Red Coterie"
+    },
+    {
+     "entry": {
+      "label": [
+       "Epilogue 4"
+      ]
+     },
+     "if": {
+      "all": [
+       {
+        "not": "the cell joined the Red Coterie"
+       },
+       {
+        "compare": [
+         {
+          "notes": [
+           "the cell is assisting Agent Sirry",
+           "the cell told the truth to Taylor",
+           "Agent Quinn has your back",
+           {
+            "crossed": "the cell is delivering intel"
+           }
+          ]
+         },
+         ">=",
+         {
+          "notes": [
+           "the cell hid the truth from Taylor",
+           "the cell is off-mission",
+           "the cell aided the knight",
+           "Ece trusts the cell",
+           "the cell made a deal with Thorne",
+           "Aliki is on your side",
+           "Desi is in your debt",
+           "Tuwile Masai is on your side"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "Foundation Trust is at least Cell Deception"
+    },
+    {
+     "entry": {
+      "label": [
+       "Epilogue 5"
+      ]
+     },
+     "if": {
+      "all": [
+       {
+        "not": "the cell joined the Red Coterie"
+       },
+       {
+        "compare": [
+         {
+          "notes": [
+           "the cell is assisting Agent Sirry",
+           "the cell told the truth to Taylor",
+           "Agent Quinn has your back",
+           {
+            "crossed": "the cell is delivering intel"
+           }
+          ]
+         },
+         "<",
+         {
+          "notes": [
+           "the cell hid the truth from Taylor",
+           "the cell is off-mission",
+           "the cell aided the knight",
+           "Ece trusts the cell",
+           "the cell made a deal with Thorne",
+           "Aliki is on your side",
+           "Desi is in your debt",
+           "Tuwile Masai is on your side"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "why": "Cell Deception is greater than Foundation Trust"
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "p2",
+     "title": "Epilogue 2",
+     "entry": {
+      "label": [
+       "Epilogue 2"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the Red Coterie and The Foundation agreed to work together*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the Red Coterie and The Foundation agreed to work together"
+        }
+       ]
+      },
+      {
+       "text": "File closed."
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "Epilogue 4",
+     "entry": {
+      "label": [
+       "Epilogue 4"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell was given a permanent position*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell was given a permanent position"
+        }
+       ]
+      },
+      {
+       "text": "File closed."
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "title": "Epilogue 5",
+     "entry": {
+      "label": [
+       "Epilogue 5"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In your Campaign Log, record *the cell was dismantled*.",
+       "ops": [
+        {
+         "op": "note",
+         "text": "the cell was dismantled"
+        }
+       ]
+      },
+      {
+       "text": "File closed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "status",
+   "match": "Status Reports",
+   "title": "Status Reports",
+   "outcomes": [
+    {
+     "id": "alpha",
+     "title": "Status Report Alpha (α)",
+     "entry": {
+      "label": [
+       "Status Report Alpha"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Add 1 [cultist] token to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "beta",
+     "title": "Status Report Beta (β)",
+     "entry": {
+      "label": [
+       "Status Report Beta"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Add 1 [cultist] token to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "In the Central Asia section of the Campaign Log, find Tunguska. In its spot, write “59–Z.” You may now travel there whenever you embark (this will end the campaign).",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Tunguska (59–Z)"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "epsilon",
+     "title": "Status Report Epsilon (ε)",
+     "entry": {
+      "label": [
+       "Status Report Epsilon"
+      ]
+     },
+     "steps": [
+      {
+       "text": "For the remainder of the campaign, whenever you set up a scenario: gather each Red Coterie enemy you “haven’t seen the last of,” choose one at random and shuffle it into the encounter deck (not during the finale). The setup reminders show it."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "zeta",
+     "title": "Status Report Zeta (ζ)",
+     "entry": {
+      "label": [
+       "Status Report Zeta"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Choose 1 Key borne by an investigator at random (2 instead if the investigators control 5 or more Keys in total): it has been stolen. Then choose at random one of the Red Coterie enemies you “haven’t seen the last of”: that is the thief.",
+       "key_steal": {
+        "thieves": [
+         {
+          "name": "The Red-Gloved Man",
+          "seen": [
+           "you haven’t seen the last of The Red-Gloved Man",
+           "you haven’t seen the last of the Red-Gloved Man"
+          ]
+         },
+         {
+          "name": "The Claret Knight",
+          "seen": [
+           "you haven’t seen the last of The Claret Knight",
+           "you haven’t seen the last of the Claret Knight"
+          ]
+         },
+         {
+          "name": "La Chica Roja",
+          "seen": [
+           "you haven’t seen the last of La Chica Roja",
+           "you haven’t seen the last of La Chica Roja"
+          ]
+         },
+         {
+          "name": "The Beast in a Cowl of Crimson",
+          "seen": [
+           "you haven’t seen the last of The Beast in a Cowl of Crimson",
+           "you haven’t seen the last of the Beast in a Cowl of Crimson"
+          ]
+         },
+         {
+          "name": "The Sanguine Watcher",
+          "seen": [
+           "you haven’t seen the last of The Sanguine Watcher",
+           "you haven’t seen the last of the Sanguine Watcher"
+          ]
+         },
+         {
+          "name": "Thorne",
+          "seen": [
+           "you haven’t seen the last of Thorne",
+           "you haven’t seen the last of Thorne"
+          ]
+         },
+         {
+          "name": "Desiderio Delgado Álvarez",
+          "seen": [
+           "you haven’t seen the last of Desiderio Delgado Álvarez",
+           "you haven’t seen the last of Desiderio Delgado Álvarez",
+           "you haven’t seen the last of Desi"
+          ]
+         },
+         {
+          "name": "Amaranth",
+          "seen": [
+           "you haven’t seen the last of Amaranth",
+           "you haven’t seen the last of Amaranth"
+          ]
+         },
+         {
+          "name": "Tzu San Niang",
+          "seen": [
+           "you haven’t seen the last of Tzu San Niang",
+           "you haven’t seen the last of Tzu San Niang"
+          ]
+         },
+         {
+          "name": "Aliki Zoni Uperetria",
+          "seen": [
+           "you haven’t seen the last of Aliki Zoni Uperetria",
+           "you haven’t seen the last of Aliki Zoni Uperetria"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "text": "In the Central Asia, Americas, and North Atlantic sections of the Campaign Log, find Kabul, Quito, San Juan, and Reykjavik. In each of these spots, write “14–C.” You may now travel to these locations whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Kabul (14–C)"
+        },
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Quito (14–C)"
+        },
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "San Juan (14–C)"
+        },
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Reykjavik (14–C)"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "gamma",
+     "title": "Status Report Gamma (γ)",
+     "entry": {
+      "label": [
+       "Status Report Gamma"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Add 1 [cultist] token to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "Each investigator must add 1 copy of the Paradimensional Understanding weakness to their deck. It does not count toward their deck size.",
+       "ops": [
+        {
+         "op": "inv",
+         "all": true,
+         "field": "assets",
+         "append": "Paradimensional Understanding (weakness)"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "theta",
+     "title": "Status Report Theta (θ)",
+     "entry": {
+      "label": [
+       "Status Report Theta"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Desi’s people in Ybor City know about the new passphrase: you may drop by The Safehouse (52–U)."
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "psi",
+     "title": "Status Report Psi (ψ)",
+     "entry": {
+      "label": [
+       "Status Report Psi"
+      ]
+     },
+     "steps": [
+      {
+       "text": "In the Southeast Asia section of the Campaign Log, find Hong Kong. In its spot, write “50–S.” You may now travel there whenever you embark.",
+       "ops": [
+        {
+         "op": "list",
+         "list": "unlocked",
+         "value": "Hong Kong (50–S)"
+        }
+       ]
+      }
+     ],
+     "completes": false
+    },
+    {
+     "id": "omega",
+     "title": "Status Report Omega (Ω)",
+     "entry": {
+      "label": [
+       "Status Report Omega"
+      ]
+     },
+     "steps": [
+      {
+       "text": "Add 1 [cultist] token to the chaos bag.",
+       "ops": [
+        {
+         "op": "chaos",
+         "token": "cultist",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "text": "You are out of time. Immediately travel directly to Tunguska and proceed to the finale: Congress of the Keys."
+      }
+     ],
+     "completes": false,
+     "next": "congress"
+    }
+   ],
+   "hidden": true
+  }
+ ]
+}
