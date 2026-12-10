@@ -1019,6 +1019,7 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 
 .log-invs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; }
 .inv-card {
+  position: relative;
   display: flex; flex-direction: column; gap: 8px; padding: 12px;
   border: 1px solid var(--border); border-radius: 12px; background: rgba(30, 42, 74, 0.9);
 }
@@ -1026,13 +1027,21 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 .inv-card.killed { border-color: #8b2a2a; }
 .inv-card.insane { border-color: #6b3fa0; }
 .inv-top { display: flex; gap: 6px; align-items: center; }
+/* The name shrinks to fit its box (fitNameInput); the × sits in the card's corner */
 .log-view .inv-name {
-  flex: 1; font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 19px; color: var(--accent);
-  background: transparent; border-color: transparent; padding: 2px 4px;
+  flex: 1; min-width: 0; width: 100%; font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 19px; color: var(--accent);
+  background: transparent; border-color: transparent; padding: 2px 16px 2px 4px; text-overflow: ellipsis;
 }
-.log-view .inv-player { font-size: 13px; background: transparent; border-color: transparent; padding: 2px 4px; color: var(--text2); }
-.log-view .inv-name:hover, .log-view .inv-player:hover { border-color: var(--border); }
-.inv-del { background: transparent; border: none; color: var(--text2); cursor: pointer; opacity: 0.5; }
+/* Chrome keeps room for a dropdown arrow in inputs with suggestions (list=…): not here */
+.log-view .inv-name::-webkit-calendar-picker-indicator, .ptd-inv input::-webkit-calendar-picker-indicator { display: none !important; }
+/* The player: a clear line with an icon, brighter than the card's labels */
+.inv-player-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; padding: 3px 8px; border-radius: 14px; background: rgba(201, 169, 89, 0.12); border: 1px solid rgba(201, 169, 89, 0.35); }
+.inv-player-row svg { flex-shrink: 0; width: 14px; height: 14px; color: var(--accent); }
+.log-view .inv-player { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; background: transparent; border: none; padding: 0; color: #f1e6c8; }
+.log-view .inv-player::placeholder { font-weight: 400; color: var(--text2); }
+.log-view .inv-name:hover { border-color: var(--border); }
+.inv-player-row:hover { border-color: var(--accent); }
+.inv-del { position: absolute; top: 8px; right: 8px; background: transparent; border: none; color: var(--text2); cursor: pointer; opacity: 0.5; }
 .inv-del:hover { opacity: 1; color: var(--danger); }
 .inv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 6px; }
 .inv-stats > div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--text2); text-align: center; }
@@ -3854,6 +3863,34 @@ function renderLogView(panel) {
     view.querySelectorAll('.inv-pick').forEach(b => { b.disabled = true; });
   }
   panel.appendChild(view);
+  view.querySelectorAll('.inv-name').forEach(inp => {
+    fitNameInput(inp);
+    inp.addEventListener('input', () => fitNameInput(inp));
+  });
+}
+
+window.addEventListener('resize', () => {
+  clearTimeout(window.__fitNames);
+  window.__fitNames = setTimeout(() => document.querySelectorAll('.log-view .inv-name').forEach(i => fitNameInput(i)), 150);
+});
+
+// Fonts arrive after the first render: fit the names again once they're in
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => document.querySelectorAll('.log-view .inv-name').forEach(i => fitNameInput(i)));
+}
+
+// An investigator's name in its box: the largest size (19px down to 12px) at
+// which it fits. Measured with the input's own font on a canvas: an input's
+// scrollWidth doesn't report overflow reliably
+const fitCanvas = document.createElement('canvas').getContext('2d');
+function fitNameInput(inp, max = 19, min = 12) {
+  const cs = getComputedStyle(inp);
+  const room = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+  if (room <= 0) return;
+  fitCanvas.font = `${cs.fontStyle} ${cs.fontWeight} ${max}px ${cs.fontFamily}`;
+  const width = fitCanvas.measureText(inp.value || inp.placeholder || '').width;
+  const size = width <= room ? max : Math.max(min, Math.floor(max * room / width * 2) / 2);
+  inp.style.fontSize = size + 'px';
 }
 
 // "Prologue: 7 supply points each" (The Forgotten Age)
@@ -3879,14 +3916,17 @@ function fillInvestigators(box, save) {
         <button class="inv-pick big" title="Choose the investigator">${portraitHtml(inv.code, inv.name)}</button>
         <div class="inv-head-main">
           <div class="inv-top">
-            <input class="inv-name" data-f="name" value="${escAttr(inv.name)}" placeholder="Investigator" maxlength="80" list="invNamesLog">
-            <button class="inv-del" title="Remove investigator">&#10005;</button>
+            <input class="inv-name" data-f="name" value="${escAttr(inv.name)}" placeholder="Investigator" maxlength="80" list="invNamesLog" title="${escAttr(inv.name)}">
           </div>
           ${(() => { const card = investigatorByCode(inv.code) || investigatorByName(inv.name);
             return card ? `<span class="inv-sub" title="${escAttr(card.pack)}">${escHtml(card.subname)}${card.version ? ` · ${escHtml(card.version)}` : ''}</span>` : ''; })()}
-          <input class="inv-player" data-f="player" value="${escAttr(inv.player)}" placeholder="Player" maxlength="80">
+          <label class="inv-player-row" title="Player">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/></svg>
+            <input class="inv-player" data-f="player" value="${escAttr(inv.player)}" placeholder="Player's name" maxlength="80">
+          </label>
         </div>
       </div>
+      <button class="inv-del" title="Remove investigator">&#10005;</button>
       <div class="inv-stats">
         <div><span>Unspent XP</span>${stepper(inv.xp, 'data-f="xp"', 'Experience: + earned, − spent')}<small>${inv.earned || 0} earned</small></div>
         <div><span>Physical</span>${stepper(inv.physical, 'data-f="physical"', 'Physical trauma')}</div>
