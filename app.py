@@ -201,11 +201,16 @@ _portraits_warming = threading.Lock()
 
 def _warm_portraits(items):
     """Crop every missing portrait in the background (one card image at a
-    time), so the picker doesn't wait on ArkhamDB the first time it opens."""
+    time), so the picker doesn't wait on ArkhamDB the first time it opens.
+    Versions whose art must be compared go first (they're hidden until then)."""
     if not _portraits_warming.acquire(blocking=False):
         return
+    by_code = {i["code"]: i for i in items}
+    first = []
+    for v in investigators.needs_check(items):
+        first += [by_code.get(v["original_code"], v), v]
     try:
-        for inv in items:
+        for inv in first + items:
             if not investigators.portrait_path(PORTRAITS_DIR, inv["code"]).exists():
                 try:
                     investigators.ensure_portrait(PORTRAITS_DIR, inv)
@@ -224,7 +229,8 @@ def api_investigators():
         return jsonify({"error": f"Couldn't load the investigators from ArkhamDB: {e}"}), 502
     if not app.config.get("TESTING") and any(not investigators.portrait_path(PORTRAITS_DIR, i["code"]).exists() for i in items):
         threading.Thread(target=_warm_portraits, args=(items,), daemon=True).start()
-    return jsonify([{k: i[k] for k in ("code", "name", "subname", "faction", "pack")} for i in items])
+    shown = investigators.visible(items, PORTRAITS_DIR)
+    return jsonify([{k: i.get(k, "") for k in ("code", "name", "subname", "faction", "pack", "version", "original")} for i in shown])
 
 
 @app.route("/api/investigator/<code>/portrait.jpg")
@@ -237,7 +243,12 @@ def api_investigator_portrait(code):
             inv = next((i for i in _investigator_list() if i["code"] == code), None)
             if not inv:
                 return jsonify({"error": "Unknown investigator"}), 404
-            path = investigators.ensure_portrait(PORTRAITS_DIR, inv)
+            path = investigators.ensure_portrait(PORTRAITS_DIR, inv, wait=3)
+        except investigators.Busy:
+            resp = jsonify({"error": "busy"})
+            resp.status_code = 503
+            resp.headers["Retry-After"] = "3"
+            return resp
         except Exception as e:
             return jsonify({"error": f"Couldn't get the portrait: {e}"}), 502
     resp = send_from_directory(path.parent, path.name, mimetype="image/jpeg")

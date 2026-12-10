@@ -990,6 +990,7 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 .ip-tile .inv-portrait { width: 84px; height: 84px; border-width: 3px; }
 .ip-name { font-size: 13px; line-height: 1.2; }
 .ip-sub { font-size: 11px; color: var(--text2); font-style: italic; line-height: 1.2; }
+.ip-ver { font-size: 10px; color: var(--accent); line-height: 1.2; opacity: 0.85; }
 .ip-empty { color: var(--text2); padding: 20px; text-align: center; grid-column: 1 / -1; }
 .ptd-foot { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
 .ptd-hint { font-size: 12px; color: var(--text2); }
@@ -3139,9 +3140,12 @@ function loadInvestigatorList() {
 }
 const FACTION_LABELS = { guardian: 'Guardian', seeker: 'Seeker', rogue: 'Rogue', mystic: 'Mystic', survivor: 'Survivor', neutral: 'Neutral' };
 function investigatorByCode(code) { return code && investigatorList ? investigatorList.find(i => i.code === code) || null : null; }
+// A typed name stands for the investigator's original version
 function investigatorByName(name) {
   const n = normText(name).replace(/["“”]/g, '');
-  return n && investigatorList ? investigatorList.find(i => normText(i.name).replace(/["“”]/g, '') === n) || null : null;
+  if (!n || !investigatorList) return null;
+  const all = investigatorList.filter(i => normText(i.name).replace(/["“”]/g, '') === n);
+  return all.find(i => i.original) || all[0] || null;
 }
 function initials(name) {
   return String(name || '').replace(/["“”]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
@@ -3152,8 +3156,27 @@ function portraitHtml(code, name) {
   if (!code && name) code = (investigatorByName(name) || {}).code || '';
   const inv = investigatorByCode(code);
   const faction = inv ? ` f-${inv.faction}` : '';
-  if (code) return `<img class="inv-portrait${faction}" src="/api/investigator/${encodeURIComponent(code)}/portrait.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), {className: 'inv-portrait none named', textContent: '${escAttr(initials(name))}'}))">`;
+  if (code) return `<img class="inv-portrait${faction}" src="/api/investigator/${encodeURIComponent(code)}/portrait.jpg?v=${PORTRAIT_V}" alt="${escAttr(initials(name))}" loading="lazy" onerror="portraitRetry(this)">`;
   return `<span class="inv-portrait none${name ? ' named' : ''}">${escHtml(initials(name))}</span>`;
+}
+
+// Bump with investigators.PORTRAIT_REV: browsers keep portraits for 30 days
+const PORTRAIT_V = 2;
+
+// The server is still fetching that portrait from ArkhamDB: try again a few times
+function portraitRetry(img) {
+  const n = Number(img.dataset.retry || 0);
+  if (n < 6 && img.isConnected) {
+    img.dataset.retry = n + 1;
+    setTimeout(() => {
+      if (!img.isConnected) return;
+      const u = new URL(img.src, location.href);
+      u.searchParams.set('r', n + 1);
+      img.src = u.href;
+    }, 3000 + n * 2000);
+  } else if (img.isConnected) {
+    img.replaceWith(Object.assign(document.createElement('span'), { className: 'inv-portrait none named', textContent: img.alt }));
+  }
 }
 
 // Choose an investigator: resolves {code, name} or null when closed
@@ -3184,10 +3207,10 @@ async function pickInvestigator(currentCode, takenCodes = []) {
     if (!investigatorList) return;
     const q = normText(search.value).replace(/["“”]/g, '');
     const shown = investigatorList.filter(i => (pickerFaction === 'all' || i.faction === pickerFaction) &&
-      (!q || normText(i.name).replace(/["“”]/g, '').indexOf(q) >= 0 || normText(i.subname).indexOf(q) >= 0));
+      (!q || normText(i.name).replace(/["“”]/g, '').indexOf(q) >= 0 || normText(i.subname).indexOf(q) >= 0 || normText(i.version || '').indexOf(q) >= 0));
     grid.innerHTML = shown.map(i => `
       <button type="button" class="ip-tile${i.code === currentCode ? ' current' : ''}${takenCodes.indexOf(i.code) >= 0 && i.code !== currentCode ? ' taken' : ''}" data-code="${escAttr(i.code)}" title="${escAttr(`${i.name} — ${i.subname} (${FACTION_LABELS[i.faction]}, ${i.pack})`)}">
-        ${portraitHtml(i.code, i.name)}<span class="ip-name">${escHtml(i.name)}</span><span class="ip-sub">${escHtml(i.subname)}</span></button>`).join('')
+        ${portraitHtml(i.code, i.name)}<span class="ip-name">${escHtml(i.name)}</span><span class="ip-sub">${escHtml(i.subname)}</span>${i.version ? `<span class="ip-ver">${escHtml(i.version)}</span>` : ''}</button>`).join('')
       || `<div class="ip-empty">${investigatorList.length ? 'Nobody matches.' : 'Couldn’t load the investigators from ArkhamDB. Type the name instead.'}</div>`;
   };
   dlg.querySelectorAll('.ip-factions button').forEach(b => b.onclick = () => { pickerFaction = b.dataset.f; render(); });
@@ -3195,6 +3218,7 @@ async function pickInvestigator(currentCode, takenCodes = []) {
   render();
   if (!dlg.open) dlg.showModal();
   search.focus();
+  investigatorListPromise = null;     // fresh list: versions show once the server compared their art
   loadInvestigatorList().then(render);
   return new Promise(resolve => {
     let picked = null;
@@ -3803,7 +3827,8 @@ function fillInvestigators(box, save) {
             <input class="inv-name" data-f="name" value="${escAttr(inv.name)}" placeholder="Investigator" maxlength="80" list="invNamesLog">
             <button class="inv-del" title="Remove investigator">&#10005;</button>
           </div>
-          ${(investigatorByCode(inv.code) || investigatorByName(inv.name)) ? `<span class="inv-sub">${escHtml((investigatorByCode(inv.code) || investigatorByName(inv.name)).subname)}</span>` : ''}
+          ${(() => { const card = investigatorByCode(inv.code) || investigatorByName(inv.name);
+            return card ? `<span class="inv-sub" title="${escAttr(card.pack)}">${escHtml(card.subname)}${card.version ? ` · ${escHtml(card.version)}` : ''}</span>` : ''; })()}
           <input class="inv-player" data-f="player" value="${escAttr(inv.player)}" placeholder="Player" maxlength="80">
         </div>
       </div>
