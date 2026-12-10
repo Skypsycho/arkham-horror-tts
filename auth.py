@@ -1,5 +1,10 @@
 """
-Single-user login for the web app.
+Login for the web app: one owner account, plus guest accounts the owner
+creates in Settings.
+
+Guests can only listen and read: the library in Play mode, audio, the
+Campaign Log. Every request they make is checked against GUEST_ENDPOINTS
+(GET only); anything else answers 403, whatever the page shows.
 
 Credentials and the session secret live in a JSON file (data/_auth.json by
 default). With no account yet, every request is sent to /setup, which only
@@ -29,6 +34,15 @@ LOCKOUT_SECONDS = 15 * 60        # … within this window → locked out for it
 # Reachable without logging in (login page and its artwork)
 PUBLIC_ENDPOINTS = {"auth_login", "auth_setup", "auth_logout", "static",
                     "serve_banner", "serve_background"}
+
+# What a guest may open (GET/HEAD only): the page, the library and its art,
+# audio, the Campaign Log and map progress, investigator portraits
+GUEST_ENDPOINTS = {
+    "index", "api_library", "api_campaign", "api_campaign_cover", "serve_audio",
+    "api_companion", "api_get_progress", "api_investigators", "api_investigator_portrait",
+    "api_get_settings", "api_me", "static", "serve_banner", "serve_background",
+}
+GUEST_DENIED = "Guests can only listen and read the Campaign Log."
 
 _lock = threading.Lock()
 _failures = {}                   # ip -> [count, first_failure_ts]
@@ -72,6 +86,49 @@ def set_credentials(path, username, password):
     data.setdefault("secret_key", secrets.token_hex(32))
     save_auth(path, data)
     return data
+
+
+# ── Guests ──
+
+def list_guests(path):
+    return [g["username"] for g in load_auth(path).get("guests", [])]
+
+
+def _find_guest(data, username):
+    return next((g for g in data.get("guests", []) if g["username"].lower() == (username or "").lower()), None)
+
+
+def save_guest(path, username, password):
+    """Create a guest, or set a new password (signing out their sessions)."""
+    username = (username or "").strip()
+    error = _validate(username, password)
+    if error:
+        return error
+    data = load_auth(path)
+    if username.lower() == (data.get("username") or "").lower():
+        return "That's the owner's username: choose another one for the guest."
+    guest = _find_guest(data, username)
+    if not guest:
+        guest = {"username": username, "created": time.strftime("%Y-%m-%d")}
+        data.setdefault("guests", []).append(guest)
+    guest["password_hash"] = generate_password_hash(password)
+    guest["session_version"] = secrets.token_hex(8)
+    save_auth(path, data)
+    return None
+
+
+def remove_guest(path, username):
+    data = load_auth(path)
+    before = len(data.get("guests", []))
+    data["guests"] = [g for g in data.get("guests", []) if g["username"].lower() != (username or "").lower()]
+    save_auth(path, data)
+    return len(data["guests"]) < before
+
+
+def current_role():
+    """"owner", "guest" or None (set by require_login for this request)."""
+    from flask import g
+    return getattr(g, "role", None)
 
 
 def _secret_key(path):
@@ -159,16 +216,33 @@ def init_app(app, auth_path_fn):
         _get_setup_token()
 
     def logged_in():
+        """The session's role ("owner" / "guest"), or None. A guest who was
+        removed, or whose password changed, is signed out."""
         data = load_auth(auth_path_fn())
-        return (session.get("user")
-                and session.get("user") == data.get("username")
-                and session.get("v") == data.get("session_version"))
+        user, v = session.get("user"), session.get("v")
+        if not user:
+            return None
+        if session.get("role") == "guest":
+            guest = _find_guest(data, user)
+            return "guest" if guest and v == guest.get("session_version") else None
+        return "owner" if user == data.get("username") and v == data.get("session_version") else None
 
     @app.before_request
     def require_login():
-        if app.config.get("AUTH_DISABLED") or request.endpoint in PUBLIC_ENDPOINTS:
+        from flask import g
+        if app.config.get("AUTH_DISABLED"):
+            g.role = app.config.get("AUTH_ROLE", "owner")   # tests can act as a guest
+        elif request.endpoint in PUBLIC_ENDPOINTS:
             return None
-        if logged_in():
+        else:
+            g.role = logged_in()
+        if g.role == "guest":
+            if request.endpoint in GUEST_ENDPOINTS and request.method in ("GET", "HEAD"):
+                return None
+            if request.path.startswith("/api/"):
+                return jsonify({"error": GUEST_DENIED}), 403
+            return redirect(url_for("index"))
+        if g.role:
             return None
         if request.path.startswith("/api/"):
             return jsonify({"error": "Not logged in"}), 401
@@ -176,11 +250,12 @@ def init_app(app, auth_path_fn):
             return redirect(url_for("auth_setup"))
         return redirect(url_for("auth_login", next=request.full_path.rstrip("?")))
 
-    def _start_session(data):
+    def _start_session(data, role="owner"):
         session.clear()
         session.permanent = True
         session["user"] = data["username"]
         session["v"] = data.get("session_version")
+        session["role"] = role
 
     def _safe_next(target):
         # Only redirect back within this site
@@ -204,12 +279,14 @@ def init_app(app, auth_path_fn):
                 data = load_auth(path)
                 username = request.form.get("username", "").strip()
                 password = request.form.get("password", "")
-                # Always check the hash so a wrong username takes as long as a wrong password
-                ok = check_password_hash(data["password_hash"], password)
-                if ok and secrets.compare_digest(username.lower(), data["username"].lower()):
+                # Always check a hash so a wrong username takes as long as a wrong password
+                guest = _find_guest(data, username)
+                account = guest or data
+                ok = check_password_hash(account["password_hash"], password)
+                if ok and secrets.compare_digest(username.lower(), account["username"].lower()):
                     _clear_failures(ip)
-                    _start_session(data)
-                    return redirect(_safe_next(request.args.get("next")))
+                    _start_session(account, "guest" if guest else "owner")
+                    return redirect(_safe_next(request.args.get("next")) if not guest else url_for("index"))
                 _record_failure(ip)
                 error, status = "Wrong username or password.", 401
         return render_template("login.html", mode="login", error=error,
@@ -242,7 +319,26 @@ def init_app(app, auth_path_fn):
 
     @app.route("/api/me")
     def api_me():
-        return jsonify({"username": session.get("user")})
+        return jsonify({"username": session.get("user"), "role": current_role() or "owner"})
+
+    # Guest accounts (owner only: guests can't reach these, see GUEST_ENDPOINTS)
+    @app.route("/api/guests", methods=["GET"], endpoint="api_guests")
+    def api_guests():
+        return jsonify({"guests": list_guests(auth_path_fn())})
+
+    @app.route("/api/guests", methods=["POST"], endpoint="api_save_guest")
+    def api_save_guest():
+        body = request.get_json(silent=True) or {}
+        error = save_guest(auth_path_fn(), body.get("username"), body.get("password") or "")
+        if error:
+            return jsonify({"error": error}), 400
+        return jsonify({"guests": list_guests(auth_path_fn())})
+
+    @app.route("/api/guests/<username>", methods=["DELETE"], endpoint="api_remove_guest")
+    def api_remove_guest(username):
+        if not remove_guest(auth_path_fn(), username):
+            return jsonify({"error": "No such guest"}), 404
+        return jsonify({"guests": list_guests(auth_path_fn())})
 
 
 # ── CLI ──

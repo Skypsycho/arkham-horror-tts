@@ -522,7 +522,8 @@ def _get_campaigns():
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    # Guests get a listen-and-read page (the server refuses everything else anyway)
+    return render_template("index.html", guest=auth.current_role() == "guest")
 
 
 @app.route("/banner.jpg")
@@ -1540,6 +1541,9 @@ def api_generate_active(campaign_id):
 
 @app.route("/api/settings", methods=["GET"])
 def api_get_settings():
+    # Guests only get the look of the page
+    if auth.current_role() == "guest":
+        return jsonify({"tentacle_style": _load_settings().get("tentacle_style", "original")})
     # The API key never leaves the server; the page only learns whether one is set
     s = dict(_load_settings())
     key = s.pop("api_key", "") or ""

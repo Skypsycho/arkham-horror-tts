@@ -1150,6 +1150,33 @@ body:not(.mode-play) .rec-btn { display: none; }
 .sb-apply { margin-left: 6px; background: transparent; border: 1px solid var(--accent2); color: var(--accent); border-radius: 12px; padding: 1px 10px; font-size: 12px; cursor: pointer; }
 .sb-apply.done { border-color: var(--border); color: #8fd6a8; cursor: default; }
 
+/* Guest accounts: listen and read only */
+body.guest .tab[data-tab="import-tab"], body.guest .tab[data-tab="settings-tab"],
+body.guest .credits-bar, body.guest #creditsText,
+body.guest .mode-switch button[data-mode="edit"],
+body.guest .rename-campaign-btn, body.guest .del-campaign-btn,
+body.guest .record-bar, body.guest .rec-btn, body.guest .sb-apply, body.guest .sr-record,
+body.guest .map-reset, body.guest .tt-step,
+body.guest .log-undo, body.guest .inv-del, body.guest .inv-add, body.guest .log-view .stepper button,
+body.guest .sup-add, body.guest .sup button, body.guest .note-cross, body.guest .note-del, body.guest .note-add,
+body.guest .chaos-tok button, body.guest .chaos-add, body.guest .lv button, body.guest .list-add, body.guest .ls-toggle,
+body.guest .ptd-del, body.guest .ptd-h, body.guest .ptd-form, body.guest .update-guide-btn, body.guest .gen-all-btn,
+body.guest .expand-actions, body.guest .char-count { display: none !important; }
+body.guest .file-visited, body.guest .ps-visited, body.guest .inv-pick { pointer-events: none; }
+body.guest .ps-visited:not(.on) { display: none; }
+body.guest .log-view select { appearance: none; -webkit-appearance: none; }
+body.guest .log-view input, body.guest .log-view textarea, body.guest .log-view select { border-color: transparent; background: transparent; resize: none; }
+.guest-note { max-width: 820px; margin: 40px auto; text-align: center; color: var(--text2); line-height: 1.6; }
+
+/* Owner: guest accounts in Settings */
+.guest-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 14px; }
+.guest-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; }
+.guest-row span { flex: 1; }
+.guest-row button { background: transparent; border: 1px solid var(--border); color: var(--text2); border-radius: 12px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
+.guest-row button:hover { color: var(--danger); border-color: var(--danger); }
+.guest-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.guest-form input { flex: 1; min-width: 140px; padding: 8px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-size: 14px; }
+
 /* Congress of the Keys: the Coterie's votes from the log */
 .trial-box .tv-list { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 18px; }
 .trial-box .tv-list li { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 3px 0; border-bottom: 1px dotted rgba(255,255,255,0.08); }
@@ -2082,7 +2109,7 @@ input:focus { outline: none; border-color: var(--accent); }
 }
 </style>
 </head>
-<body>
+<body class="{{ 'guest' if guest else '' }}">
 
 <header>
   <div class="header-banner-wrap"><img src="/banner.jpg" alt="Arkham Horror TTS" class="header-banner"></div>
@@ -2214,6 +2241,17 @@ input:focus { outline: none; border-color: var(--accent); }
       <div class="tentacle-preview" id="tentaclePreview" aria-hidden="true"></div>
       <div class="status-msg" id="appearanceStatus"></div>
     </div>
+    <div class="import-section">
+      <h2>Guest accounts</h2>
+      <p class="settings-hint" style="font-size:13px;color:var(--text2);margin-bottom:10px">Guests can listen to the audio and read the Campaign Log, nothing else: no editing, recording, importing, generating or settings. Give each player their own guest login. Saving an existing guest's name sets a new password and signs them out.</p>
+      <div class="guest-list" id="guestList"></div>
+      <form class="guest-form" id="guestForm" autocomplete="off">
+        <input name="username" placeholder="Guest username" maxlength="60" required autocomplete="off">
+        <input name="password" type="password" placeholder="Password (8+ characters)" minlength="8" required autocomplete="new-password">
+        <button class="btn btn-primary" type="submit">Save guest</button>
+      </form>
+      <div class="status-msg" id="guestStatus"></div>
+    </div>
   </div>
 </div>
 
@@ -2250,7 +2288,7 @@ input:focus { outline: none; border-color: var(--accent); }
 
     <h3>Getting started</h3>
     <ol>
-      <li><strong>Settings:</strong> enter your ElevenLabs API key and a voice ID, and choose a voice model. Under <em>Appearance</em> you can pick how Cthulhu's tentacles look on the selected campaign.</li>
+      <li><strong>Settings:</strong> enter your ElevenLabs API key and a voice ID, and choose a voice model. Under <em>Appearance</em> you can pick how Cthulhu's tentacles look on the selected campaign. Under <em>Guest accounts</em> you can give players their own login: guests can listen to the audio and read the Campaign Log, nothing else.</li>
       <li><strong>Import → Download from FFG:</strong> pick a campaign. The app downloads the official guide PDF and pulls out every read-aloud passage, grouped by scenario. You can also upload a PDF yourself.</li>
       <li><strong>Import → ArkhamDB cards:</strong> select the campaign's packs to add the agenda and act card texts (front and back) to each scenario. Importing a pack again only adds what's missing, and splits older card entries that held several choices in one text.</li>
       <li><strong>Check the text before generating audio.</strong> Generation uses ElevenLabs credits, so make sure the passages read right first.</li>
@@ -2406,6 +2444,9 @@ input:focus { outline: none; border-color: var(--accent); }
   schedule();
 })();
 
+// Guest accounts only listen and read the Campaign Log (the server enforces it)
+const IS_GUEST = {{ 'true' if guest else 'false' }};
+
 // Session expired / logged out elsewhere: any 401 from the API goes to the login page
 const _fetch = window.fetch.bind(window);
 window.fetch = async (...args) => {
@@ -2464,12 +2505,13 @@ let playScenario = null;
 // ── Play / Edit mode ──
 let viewMode = 'play';
 try { const m = localStorage.getItem('viewMode'); viewMode = m === 'edit' || m === 'log' ? m : 'play'; } catch (e) {}
+if (IS_GUEST && viewMode === 'edit') viewMode = 'play';
 document.body.classList.add(`mode-${viewMode}`);
 
 function isPlayMode() { return viewMode === 'play'; }
 
 function setViewMode(mode) {
-  if (mode === viewMode) return;
+  if (mode === viewMode || (IS_GUEST && mode === 'edit')) return;
   viewMode = mode;
   document.body.classList.remove('mode-play', 'mode-edit', 'mode-log');
   document.body.classList.add(`mode-${mode}`);
@@ -2498,7 +2540,7 @@ document.querySelectorAll('.tab').forEach(tab => {
     tab.classList.add('active');
     document.getElementById(tab.dataset.tab).classList.add('active');
     if (tab.dataset.tab === 'import-tab') { refreshCampaignSelect(); loadArkhamDBPacks(); loadFFGCampaigns(); }
-    if (tab.dataset.tab === 'settings-tab') loadSettings();
+    if (tab.dataset.tab === 'settings-tab') { loadSettings(); loadGuests(); }
   });
 });
 
@@ -2521,7 +2563,7 @@ async function loadLibrary() {
     const el = document.createElement('div');
     el.className = 'campaign-item' + (currentCampaignId === c.id ? ' active' : '') + (c.cover ? ' has-cover' : '');
     if (c.cover) el.style.setProperty('--cover', `url("${c.cover}")`);
-    el.draggable = true;
+    el.draggable = !IS_GUEST;
     el.dataset.id = c.id;
     el.dataset.idx = idx;
     el.innerHTML = `
@@ -2529,7 +2571,7 @@ async function loadLibrary() {
         <div class="name">${escHtml(c.full_name)}</div>
       </div>
       <button class="rename-campaign-btn" onclick="event.stopPropagation(); startRenameCampaign('${c.id}', this.closest('.campaign-item'))" title="Rename campaign">&#9998;</button>
-      <button class="del-campaign-btn" onclick="event.stopPropagation(); confirmDeleteCampaign('${c.id}', '${escAttr(c.full_name)}')" title="Delete campaign">&#10005;</button>
+      <button class="del-campaign-btn" onclick="event.stopPropagation(); confirmDeleteCampaign('${c.id}', '${escJs(c.full_name)}')" title="Delete campaign">&#10005;</button>
     `;
     if (currentCampaignId === c.id) addCthulhu(el, c.id);
     el.onclick = () => selectCampaign(c.id);
@@ -2595,7 +2637,7 @@ function buildExpandedHtml(si, ei, entry, caption = '') {
   return `
     <div class="entry-expanded" id="expanded-${si}-${ei}">
       ${caption ? `<div class="side-caption">${escHtml(caption)}</div>` : ''}
-      <textarea id="text-${si}-${ei}" oninput="updateCharCount(${si}, ${ei})">${escHtml(entry.text)}</textarea>
+      <textarea id="text-${si}-${ei}" oninput="updateCharCount(${si}, ${ei})"${IS_GUEST ? ' readonly' : ''}>${escHtml(entry.text)}</textarea>
       <div class="char-count" id="charcount-${si}-${ei}">${ttsChars(entry.text)} characters</div>
       <div class="expand-actions">
         <button class="btn btn-secondary" onclick="toggleExpand(${si}, ${ei})">Collapse</button>
@@ -2632,7 +2674,7 @@ function buildEntryWrapper(scenario, si, entry, ei) {
   wrapper.innerHTML = `
     <div class="entry-item${hasAudio ? '' : ' no-audio'}" id="entry-${si}-${ei}">
       <span class="drag-handle" title="Drag to reorder">&#8942;&#8942;</span>
-      <button class="play-btn" ${hasAudio ? '' : 'disabled'} onclick="playEntry('${escAttr(audioPath)}', '${escAttr(entry.display_label)}', '${escAttr(scenario.scenario)}', '${si}-${ei}')">
+      <button class="play-btn" ${hasAudio ? '' : 'disabled'} onclick="playEntry('${escJs(audioPath)}', '${escJs(entry.display_label)}', '${escJs(scenario.scenario)}', '${si}-${ei}')">
         &#9654;
       </button>
       <div class="entry-info">
@@ -2649,7 +2691,7 @@ function buildEntryWrapper(scenario, si, entry, ei) {
         <input type="file" id="attach-${si}-${ei}" accept=".mp3,.wav,.m4a,.ogg" style="display:none" onchange="attachAudioFile(${si}, ${ei}, this)">
         <button class="icon-btn attach-btn" onclick="event.stopPropagation(); document.getElementById('attach-${si}-${ei}').click()" title="Attach audio file">&#128206;</button>
         <button class="icon-btn" onclick="toggleExpand(${si}, ${ei})" title="Expand text">&#9776;</button>
-        <button class="icon-btn del-btn" onclick="confirmDeleteEntry(${si}, ${ei}, '${escAttr(entry.display_label)}', '${escAttr(scenario.scenario)}')" title="Delete entry">&#10005;</button>
+        <button class="icon-btn del-btn" onclick="confirmDeleteEntry(${si}, ${ei}, '${escJs(entry.display_label)}', '${escJs(scenario.scenario)}')" title="Delete entry">&#10005;</button>
       </div>
     </div>
     ${buildExpandedHtml(si, ei, entry)}
@@ -2674,7 +2716,7 @@ function audioPathFor(scenario, entry) {
 
 function playCall(scenario, si, ei) {
   const e = scenario.entries[ei];
-  return `playEntry('${escAttr(audioPathFor(scenario, e))}', '${escAttr(e.display_label)}', '${escAttr(scenario.scenario)}', '${si}-${ei}')`;
+  return `playEntry('${escJs(audioPathFor(scenario, e))}', '${escJs(e.display_label)}', '${escJs(scenario.scenario)}', '${si}-${ei}')`;
 }
 
 // Splits a scenario into intro entries, the act/agenda decks, and everything else
@@ -2800,6 +2842,7 @@ function filePlace(scenario) {
 let campaignProgress = { visited: [], time: 0 };
 // Map state belongs to the active playthrough (the first one is created on demand)
 async function saveProgress(change) {
+  if (IS_GUEST) return campaignProgress;
   const id = currentCampaignId;
   const r = await fetch(`/api/campaign/${id}/progress`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -2826,7 +2869,7 @@ async function setVisited(scenario, visited) {
 }
 // Playing anything in a file marks it visited
 function markVisitedFromEntry(entryId) {
-  if (!isMapCampaign()) return;
+  if (!isMapCampaign() || IS_GUEST) return;
   const [si, ei] = String(entryId).split('-').map(Number);
   const scenario = currentCampaignData[si];
   // Dossiers can be read at any time, from anywhere: not a visit
@@ -2844,6 +2887,7 @@ function statusReportEntry(letter) {
 }
 
 async function setTime(value) {
+  if (IS_GUEST) return;
   const before = campaignProgress.time;
   const after = Math.max(0, Math.min(TIME_TRACK.size, value));
   if (after === before) return;
@@ -3274,7 +3318,7 @@ function storePt(pt) {
 // Sends operations for the active playthrough (see companion.py apply_op)
 async function ptOps(ops, record = null) {
   const pt = companion.pt;
-  if (!pt) return null;
+  if (!pt || IS_GUEST) return null;
   const r = await fetch(`/api/campaign/${companion.campaignId}/playthroughs/${pt.id}`, {
     method: 'PATCH', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(record ? { ops, record } : { ops }),
@@ -3287,7 +3331,7 @@ async function ptOps(ops, record = null) {
 
 async function ptUndo() {
   const pt = companion.pt;
-  if (!pt) return;
+  if (!pt || IS_GUEST) return;
   const r = await fetch(`/api/campaign/${companion.campaignId}/playthroughs/${pt.id}/undo`, { method: 'POST' });
   if (r.ok) storePt(await r.json());
   renderScenarios();
@@ -3744,6 +3788,11 @@ function renderLogView(panel) {
   const view = document.createElement('div');
   view.className = 'log-view';
   const pt = companion.pt;
+  if (!pt && IS_GUEST) {
+    view.innerHTML = '<div class="guest-note">No Campaign Log for this campaign yet.</div>';
+    panel.appendChild(view);
+    return;
+  }
   if (!pt) {
     view.innerHTML = `
       <div class="log-empty">
@@ -3798,6 +3847,12 @@ function renderLogView(panel) {
   hist.innerHTML = pt.history.length
     ? `<ol class="log-hist">${pt.history.slice().reverse().map(h => `<li><span>${escHtml(h.title)}</span><time>${escHtml((h.at || '').replace('T', ' ').slice(0, 16))}</time></li>`).join('')}</ol>`
     : `<div class="log-none">${companion.def ? 'Nothing recorded yet. In Play mode, press “Record” after reading a resolution.' : 'Guided recording isn’t set up for this campaign yet: keep the log by hand above.'}</div>`;
+  if (IS_GUEST) {
+    view.querySelectorAll('input, textarea, select').forEach(el => {
+      if (el.tagName === 'SELECT' || el.type === 'checkbox') el.disabled = true; else el.readOnly = true;
+    });
+    view.querySelectorAll('.inv-pick').forEach(b => { b.disabled = true; });
+  }
   panel.appendChild(view);
 }
 
@@ -5324,7 +5379,7 @@ function updateCharCount(si, ei) {
 
 async function saveText(si, ei) {
   const textarea = document.getElementById(`text-${si}-${ei}`);
-  if (!textarea) return;
+  if (!textarea || IS_GUEST) return;
   const newText = textarea.value;
   if (currentCampaignData[si] && currentCampaignData[si].entries[ei] && newText === currentCampaignData[si].entries[ei].text) return;
 
@@ -5838,7 +5893,7 @@ async function startBulkGenerate(si, sgName) {
 }
 
 async function resumeBulkJob(campaignId) {
-  if (bulkJob && bulkJob.campaignId === campaignId) return;
+  if (IS_GUEST || (bulkJob && bulkJob.campaignId === campaignId)) return;
   try {
     const data = await (await fetch(`/api/generate/active/${campaignId}`)).json();
     if (data.job_id && currentCampaignId === campaignId) watchBulkJob(campaignId, data.job_id);
@@ -5916,6 +5971,38 @@ function fillBulkProgress(el) {
   const close = el.querySelector('.bp-close');
   if (close) close.onclick = () => { bulkJob = null; el.remove(); };
 }
+
+// ── Guest accounts (owner) ──
+async function loadGuests(data) {
+  const list = document.getElementById('guestList');
+  if (!data) {
+    const r = await fetch('/api/guests');
+    if (!r.ok) return;
+    data = await r.json();
+  }
+  list.innerHTML = data.guests.length
+    ? data.guests.map(g => `<div class="guest-row"><span>${escHtml(g)}</span><button type="button" data-g="${escAttr(g)}">Remove</button></div>`).join('')
+    : '<div style="font-size:13px;color:var(--text2)">No guests yet.</div>';
+  list.querySelectorAll('button').forEach(b => b.onclick = () => showModal('Remove guest',
+    `Remove the guest account “${b.dataset.g}”? They are signed out right away.`, async () => {
+      const r = await fetch(`/api/guests/${encodeURIComponent(b.dataset.g)}`, { method: 'DELETE' });
+      if (r.ok) loadGuests(await r.json());
+    }, false, 'Remove', 'btn-danger'));
+}
+document.getElementById('guestForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target, status = document.getElementById('guestStatus');
+  const r = await fetch('/api/guests', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: f.username.value.trim(), password: f.password.value }),
+  });
+  const data = await r.json();
+  if (!r.ok) { status.textContent = data.error || 'Could not save the guest.'; status.className = 'status-msg error'; return; }
+  status.textContent = `Saved “${f.username.value.trim()}”. They can log in on the usual page.`;
+  status.className = 'status-msg success';
+  f.reset();
+  loadGuests(data);
+};
 
 // ── Settings ──
 async function loadSettings() {
@@ -6240,12 +6327,19 @@ function escHtml(s) {
   return d.innerHTML;
 }
 
+// For a value inside an HTML attribute (value="…", data-…="…", title="…")
 function escAttr(s) {
-  return s.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+// For a JavaScript string inside an inline handler: onclick="f('${escJs(x)}')"
+function escJs(s) {
+  return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 }
 
 // ── Credits ──
 async function loadCredits() {
+  if (IS_GUEST) return;
   try {
     const res = await fetch('/api/credits');
     const data = await res.json();

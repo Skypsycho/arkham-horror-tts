@@ -13,7 +13,7 @@ A web app that extracts read-aloud narrative text from Arkham Horror LCG campaig
 ## Project Structure
 ```
 app.py                  - Flask web app (main entry point)
-auth.py                 - Single-user login (setup token, sessions, lockout, set-password CLI)
+auth.py                 - Login: one owner + guest accounts (listen/read only), setup token, sessions, lockout, set-password CLI
 extract.py              - PDF extraction logic (font-based italic text detection)
 generate.py             - ElevenLabs TTS generation (supports model selection)
 arkham_tts.py           - CLI entry point (extract / generate / voices / merge)
@@ -27,7 +27,7 @@ templates/login.html    - Login / first-run account setup page
 data/                   - Campaign JSON files (extracted sections)
 data/_arkhamdb_packs.json - Cached ArkhamDB pack list (with cycle grouping)
 data/_progress.json     - Playthroughs per campaign (Campaign Log, chaos bag, investigators, Scarlet Keys map) shared by every device
-data/_auth.json         - Login account (username, password hash), session secret — never commit
+data/_auth.json         - Login account (username, password hash), guest accounts, session secret — never commit
 data/_arkhamdb_investigators.json - Cached investigator list (refreshed weekly; a stale copy is used when ArkhamDB is down)
 data/_portraits/        - Investigator portraits `<code>-r<PORTRAIT_REV>.jpg` (256px squares cropped from the ArkhamDB card image)
 data/_covers/           - Cover strips per campaign (`<id>-r<COVER_REV>.jpg`), re-rendered from the PDF in uploads/
@@ -129,7 +129,8 @@ CLAUDE.md               - This file (project context for Claude Code)
 - To add a campaign: run `tools/draft_effects.py` on its guide, check each bullet against the page (two-column pages attribute some bullets to the wrong label), write the rules file, run the tests
 
 ### Authentication (`auth.py`)
-- One account. Every route requires login except `/login`, `/setup`, `/logout`, `/static/*`, `/banner.jpg`, `/background.jpg`; `/api/*` → 401 JSON, pages → redirect to `/login?next=…`
+- **Guest accounts** (owner adds/removes them in Settings → Guest accounts; `GET/POST /api/guests`, `DELETE /api/guests/<name>`; stored in `_auth.json` `guests: [{username, password_hash, session_version}]`): log in on the same page; the session has `role: guest`. `require_login` lets a guest through only to `GUEST_ENDPOINTS` with GET/HEAD (the page, library, campaign, covers, audio, companion = Campaign Log, map progress, investigators/portraits, `/api/settings` reduced to `tentacle_style`, `/api/me`); everything else → 403 JSON (`GUEST_DENIED`) / redirect to `/`. Saving a guest again sets a new password and signs them out; removing one signs them out. `index` renders with `guest` → `<body class="guest">` and `IS_GUEST` in the script: CSS hides Import/Settings tabs, credits, Edit mode, sidebar rename/delete/drag, Record/setup/status-report record buttons, map reset and time +/−; the Log is read-only (inputs readOnly/disabled, edit buttons hidden); `ptOps`, `saveProgress`, `setTime`, `markVisitedFromEntry`, `saveText`, `loadCredits`, `resumeBulkJob` do nothing. A guest still picks which playthrough to view (per device) and plays audio. Tests can act as a guest with `AUTH_DISABLED` + `AUTH_ROLE = "guest"`
+- The owner: one account. Every route requires login except `/login`, `/setup`, `/logout`, `/static/*`, `/banner.jpg`, `/background.jpg`; `/api/*` → 401 JSON, pages → redirect to `/login?next=…`
 - No account yet → everything redirects to `/setup`, which needs the one-time token printed in the server console (safe even if the instance is already public)
 - `python arkham_tts.py set-password` creates/resets the account; changing the password bumps `session_version`, signing out all sessions
 - Passwords hashed with werkzeug; sessions are permanent cookies (30 days, HttpOnly, SameSite=Lax); 5 failed logins per IP → 15 min lockout
@@ -182,6 +183,7 @@ CLAUDE.md               - This file (project context for Claude Code)
 - **ArkhamDB import**: accordion pack picker grouped by cycle with select-all cycle checkboxes; packs without agenda/act cards filtered out; imported Act/Agenda Deck subgroups auto-positioned before Resolutions
 - **Settings tab**: API key, voice ID, TTS model dropdown, save button; Appearance section with the tentacle style (`tentacle_style` in settings.json, saved on change so it applies on every device: `original` / `outline` / `glow` / `pale` / `dim` → `tentacles-<style>` class on body, CSS next to `.campaign-item.dragging`) and a live preview row (`renderTentaclePreview`; its SVG gets its own gradient/filter ids because the sidebar's sit in a hidden tab). Sidebar queries are scoped to `#campaignList .campaign-item` so the preview row isn't counted
 - **Credits indicator**: below tab buttons, shows remaining characters with color-coded bar and days until reset countdown, refreshes every 60s and after generation
+- **Escaping in templates**: `escHtml` for text, `escAttr` for any HTML attribute value (entities: `'` → `&#39;`), `escJs` only for a JavaScript string inside an inline handler (`onclick="f('${escJs(x)}')"`, `playCall`). Don't use `escAttr` in handler code or `escJs` in attributes (it once turned `O'Toole` into `O'Toole` in the Log)
 - **Old-browser support (Tabletop Simulator tablet = Chrome 74) — no longer a target** (dropped 2026-12): new code may use modern CSS/JS and isn't tested in Chrome 74. Leftovers from that support: Flex `gap` fallback: `flexGapFallback()` at the top of the script detects it and re-applies gaps as child margins (remembered in `data-gapmargin-*`; only written when the value changes, since clearing and re-setting margins made `transition: all` elements wobble; player-bar text changes are ignored). The header banner sits in an absolutely-filled wrapper so it can't set the header's height. The tablet viewport is ~1024×600: `@media (max-height: 760px)` and `(max-width: 1100px)` compact the Play view so intro + both cards fit without scrolling
 - **Custom banner and background**: Banner5.jpg header image, Background.jpg full-page background with semi-transparent UI panels
 - **Entry text auto-save**: text saves automatically on collapse or click-away (no Save button needed)
@@ -231,7 +233,7 @@ python -m pytest -m "not pdf"   # fast unit + ArkhamDB tests only
 - `tests/test_extract_units.py` — extract.py helpers (labels, filters, header position, sort order)
 - `tests/test_extract_guides.py` (`pdf` marker) — runs extraction on the real guides in `uploads/` (or `$ARKHAM_PDF_DIR`); skipped if a PDF is missing. Pins verified behaviors per campaign; unlabeled counts are upper bounds — tighten them when extraction improves
 - `tests/test_arkhamdb_import.py` — import endpoint with saved pack responses in `tests/fixtures/` (no network): aliases, twins, backs without italics, branching backs → choices, replacing merged entries
-- `tests/test_auth.py` — login, setup token, lockout, logout, API key never returned
+- `tests/test_auth.py` — login, setup token, lockout, logout, API key never returned; guests: owner manages them, guest can only listen/read (every write → 403), signed out when removed or password changes, lockout applies
 - `tests/test_generate_bulk.py` — bulk generation scope, skipping, edits during a job, one job per campaign (fake TTS)
 - `tests/test_merge_endpoint.py` — Update from guide endpoint (preview, apply + backup, non-catalog campaigns, slow guide → job + polling, Apply reuses the extraction, slow import → job)
 - `tests/test_covers.py` — cover strips: render on request / on upload, library URL, cleanup on delete, crop centre

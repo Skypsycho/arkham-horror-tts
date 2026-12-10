@@ -141,3 +141,78 @@ def test_cookie_secure_only_over_https(account):
     r = c2.post("/login", data={"username": "sky", "password": "correct horse"},
                 base_url="https://arkham.example")
     assert "Secure" in r.headers["Set-Cookie"]
+
+
+# ── Guests: listen and read only ──
+
+def test_owner_manages_guests(account):
+    c = appmod.app.test_client()
+    login(c)
+    assert c.post("/api/guests", json={"username": "ada", "password": "short"}).status_code == 400
+    assert c.post("/api/guests", json={"username": "SKY", "password": "longenough"}).status_code == 400   # owner's name
+    r = c.post("/api/guests", json={"username": "ada", "password": "guest pass 1"})
+    assert r.status_code == 200 and r.json["guests"] == ["ada"]
+    assert c.get("/api/guests").json["guests"] == ["ada"]
+    data = json.loads((account / "_auth.json").read_text())
+    assert "guest pass 1" not in json.dumps(data)
+    assert c.delete("/api/guests/ada").json["guests"] == []
+    assert c.delete("/api/guests/ada").status_code == 404
+
+
+def test_guest_can_only_listen_and_read(account):
+    auth.save_guest(account / "_auth.json", "ada", "guest pass 1")
+    (account / "camp.json").write_text(json.dumps([{"scenario": "Prologue", "entries": []}]))
+    c = appmod.app.test_client()
+    r = login(c, "Ada", "guest pass 1")
+    assert r.status_code == 302 and r.headers["Location"].endswith("/")
+    assert c.get("/api/me").json == {"username": "ada", "role": "guest"}
+    assert c.get("/").status_code == 200
+    assert c.get("/api/library").status_code == 200
+    assert c.get("/api/campaign/camp").status_code == 200
+    assert c.get("/api/campaign/camp/companion").status_code == 200
+    # Settings: only the look of the page, never the key hint
+    assert c.get("/api/settings").json == {"tentacle_style": "original"}
+    # Everything that changes something, or isn't for listening, is refused
+    for method, url, body in [
+        ("put", "/api/settings", {"voice_id": "x"}),
+        ("get", "/api/credits", None),
+        ("get", "/api/guests", None),
+        ("post", "/api/guests", {"username": "eve", "password": "longenough"}),
+        ("patch", "/api/campaign/camp/entry", {}),
+        ("delete", "/api/campaign/camp", {}),
+        ("post", "/api/campaign/camp/playthroughs", {"group": "x"}),
+        ("post", "/api/campaign/camp/progress", {"time": 3}),
+        ("post", "/api/generate/camp", {}),
+        ("post", "/api/campaign/camp/merge-extraction", {}),
+        ("get", "/api/arkhamdb/packs", None),
+    ]:
+        resp = getattr(c, method)(url, json=body) if body is not None else getattr(c, method)(url)
+        assert resp.status_code == 403, (method, url, resp.status_code)
+        assert "Guests" in resp.json["error"]
+    assert json.loads((account / "camp.json").read_text())[0]["scenario"] == "Prologue"
+
+
+def test_removed_or_changed_guest_is_signed_out(account):
+    path = account / "_auth.json"
+    auth.save_guest(path, "ada", "guest pass 1")
+    c = appmod.app.test_client()
+    login(c, "ada", "guest pass 1")
+    assert c.get("/api/library").status_code == 200
+    auth.save_guest(path, "ada", "guest pass 2")          # new password
+    assert c.get("/api/library").status_code == 401
+    login(c, "ada", "guest pass 2")
+    assert c.get("/api/library").status_code == 200
+    auth.remove_guest(path, "ada")
+    assert c.get("/api/library").status_code == 401
+    # The owner isn't affected by any of it
+    o = appmod.app.test_client()
+    login(o)
+    assert o.get("/api/me").json["role"] == "owner"
+
+
+def test_guest_wrong_password_counts_toward_lockout(account):
+    auth.save_guest(account / "_auth.json", "ada", "guest pass 1")
+    c = appmod.app.test_client()
+    for _ in range(auth.MAX_FAILURES):
+        assert login(c, "ada", "nope nope").status_code == 401
+    assert login(c, "ada", "guest pass 1").status_code == 429
