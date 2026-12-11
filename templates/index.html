@@ -1030,12 +1030,12 @@ body.mode-edit .entry-wrapper.card-back .entry-info .label::before {
 /* The name shrinks to fit its box (fitNameInput); the × sits in the card's corner */
 .log-view .inv-name {
   flex: 1; min-width: 0; width: 100%; font-family: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif; font-size: 19px; color: var(--accent);
-  background: transparent; border-color: transparent; padding: 2px 16px 2px 4px; text-overflow: ellipsis;
+  background: transparent; border-color: transparent; padding: 2px 4px; text-overflow: ellipsis;
 }
 /* Chrome keeps room for a dropdown arrow in inputs with suggestions (list=…): not here */
 .log-view .inv-name::-webkit-calendar-picker-indicator, .ptd-inv input::-webkit-calendar-picker-indicator { display: none !important; }
-/* The player: a clear line with an icon, brighter than the card's labels */
-.inv-player-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; padding: 3px 8px; border-radius: 14px; background: rgba(201, 169, 89, 0.12); border: 1px solid rgba(201, 169, 89, 0.35); }
+/* The player: a clear line with an icon at the top of the card, brighter than the card's labels (room for the × on the right) */
+.inv-player-row { display: flex; align-items: center; gap: 6px; margin-right: 22px; padding: 3px 8px; border-radius: 14px; background: rgba(201, 169, 89, 0.12); border: 1px solid rgba(201, 169, 89, 0.35); }
 .inv-player-row svg { flex-shrink: 0; width: 14px; height: 14px; color: var(--accent); }
 .log-view .inv-player { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; background: transparent; border: none; padding: 0; color: #f1e6c8; }
 .log-view .inv-player::placeholder { font-weight: 400; color: var(--text2); }
@@ -3933,6 +3933,10 @@ function fillInvestigators(box, save) {
   const supplyItems = supplyDef ? supplyDef.items : [];
   box.innerHTML = pt.investigators.map((inv, i) => `
     <div class="inv-card${inv.status ? ' out ' + inv.status : ''}" data-i="${i}">
+      <label class="inv-player-row" title="Player">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/></svg>
+        <input class="inv-player" data-f="player" value="${escAttr(inv.player)}" placeholder="Player's name" maxlength="80">
+      </label>
       <div class="inv-head">
         <button class="inv-pick big" title="Choose the investigator">${portraitHtml(inv.code, inv.name)}</button>
         <div class="inv-head-main">
@@ -3941,10 +3945,6 @@ function fillInvestigators(box, save) {
           </div>
           ${(() => { const card = investigatorByCode(inv.code) || investigatorByName(inv.name);
             return card ? `<span class="inv-sub" title="${escAttr(card.pack)}">${escHtml(card.subname)}${card.version ? ` · ${escHtml(card.version)}` : ''}</span>` : ''; })()}
-          <label class="inv-player-row" title="Player">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/></svg>
-            <input class="inv-player" data-f="player" value="${escAttr(inv.player)}" placeholder="Player's name" maxlength="80">
-          </label>
         </div>
       </div>
       <button class="inv-del" title="Remove investigator">&#10005;</button>
