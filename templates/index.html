@@ -2263,6 +2263,12 @@ input:focus { outline: none; border-color: var(--accent); }
       <div class="status-msg" id="appearanceStatus"></div>
     </div>
     <div class="import-section">
+      <h2>Updates</h2>
+      <p class="settings-hint" style="font-size:13px;color:var(--text2);margin-bottom:10px">New versions install themselves within 5 minutes of being published. This checks right now: if there is a new version, the app restarts and the page needs a reload.</p>
+      <button class="btn btn-primary" id="updateCheckBtn" onclick="checkForUpdate()">Check for updates now</button>
+      <div class="status-msg" id="updateStatus"></div>
+    </div>
+    <div class="import-section">
       <h2>Guest accounts</h2>
       <p class="settings-hint" style="font-size:13px;color:var(--text2);margin-bottom:10px">Guests can listen to the audio and read the Campaign Log, nothing else: no editing, recording, importing, generating or settings. Give each player their own guest login. Saving an existing guest's name sets a new password and signs them out.</p>
       <div class="guest-list" id="guestList"></div>
@@ -6144,6 +6150,33 @@ async function saveSettings() {
   setTimeout(() => {
     document.getElementById('settingsStatus').textContent = '';
   }, 3000);
+}
+
+// ── Updates: ask the updater to look for a new image now ──
+async function checkForUpdate() {
+  const btn = document.getElementById('updateCheckBtn');
+  const status = document.getElementById('updateStatus');
+  btn.disabled = true;
+  status.textContent = 'Checking...';
+  status.className = 'status-msg';
+  try {
+    const res = await fetch('/api/update-check', { method: 'POST' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || res.status);
+    if (data.finished) {
+      status.textContent = 'Checked: this is already the latest version.';
+    } else {
+      status.textContent = 'A new version is being installed. The app restarts in a moment: reload the page in about a minute.';
+    }
+    status.className = 'status-msg success';
+  } catch (e) {
+    // The app restarting mid-request also lands here (network error)
+    status.textContent = e instanceof TypeError
+      ? 'The app is restarting. Reload the page in about a minute.'
+      : 'Could not check: ' + e.message;
+    status.className = e instanceof TypeError ? 'status-msg success' : 'status-msg error';
+  }
+  btn.disabled = false;
 }
 
 // ── Delete / Confirmation Modal ──

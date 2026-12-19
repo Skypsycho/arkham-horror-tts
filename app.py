@@ -12,6 +12,7 @@ import re
 import shutil
 import threading
 import time
+import urllib.request
 import uuid
 from glob import escape as glob_escape
 from pathlib import Path
@@ -1563,6 +1564,42 @@ def api_update_settings():
     settings.update(updates)
     _save_settings(settings)
     return jsonify({"ok": True})
+
+
+# Watchtower (the updater container next to the app) can be asked to look for a
+# new image now, over its HTTP API, instead of waiting for its 5-minute poll.
+# When it finds one it restarts this very container, so the call runs in a
+# thread and we only wait a few seconds to report an immediate failure.
+UPDATE_CHECK_WAIT = 8
+
+
+@app.route("/api/update-check", methods=["POST"])
+def api_update_check():
+    token = os.environ.get("WATCHTOWER_TOKEN")
+    if not token:
+        return jsonify({"error": "The updater is not set up here (WATCHTOWER_TOKEN is missing)"}), 400
+    base = os.environ.get("WATCHTOWER_URL", "http://watchtower:8080").rstrip("/")
+    outcome = {}
+
+    def call():
+        req = urllib.request.Request(
+            base + "/v1/update", method="POST",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                outcome["status"] = r.status
+        except Exception as e:
+            outcome["error"] = str(e)
+
+    worker = threading.Thread(target=call, daemon=True)
+    worker.start()
+    worker.join(UPDATE_CHECK_WAIT)
+    if "error" in outcome:
+        return jsonify({"error": f"Could not reach the updater: {outcome['error']}"}), 502
+    # finished = the check ended without restarting us, i.e. nothing new;
+    # still running = it is pulling an image or restarting the app
+    return jsonify({"ok": True, "finished": not worker.is_alive()})
 
 
 @app.route("/api/credits")

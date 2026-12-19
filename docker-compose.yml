@@ -18,6 +18,9 @@ services:
       ARKHAM_STORAGE: /storage
       # The DSM reverse proxy passes the visitor's IP/scheme in X-Forwarded-* headers
       ARKHAM_TRUST_PROXY: "1"
+      # Settings → "Check for updates now" asks Watchtower (same token below)
+      WATCHTOWER_URL: http://watchtower:8080
+      WATCHTOWER_TOKEN: arkham-update
       # Your time zone, for the "generated at" timestamps (defaults to UTC)
       # TZ: Europe/London
     labels:
@@ -33,3 +36,9 @@ services:
       WATCHTOWER_LABEL_ENABLE: "true"
       WATCHTOWER_POLL_INTERVAL: "300"
       WATCHTOWER_CLEANUP: "true"
+      # HTTP API for the app's "Check for updates now" button. Port 8080 is not
+      # published: only containers of this project can reach it. PERIODIC_POLLS
+      # keeps the 5-minute poll running alongside the API.
+      WATCHTOWER_HTTP_API_UPDATE: "true"
+      WATCHTOWER_HTTP_API_PERIODIC_POLLS: "true"
+      WATCHTOWER_HTTP_API_TOKEN: arkham-update
