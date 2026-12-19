@@ -75,11 +75,13 @@ button:hover { background: var(--accent); color: var(--bg); }
   font-size: 13px;
 }
 code { background: var(--bg); padding: 1px 5px; border-radius: 3px; font-size: 12px; white-space: nowrap; }
+.test-banner { padding: 8px 12px; background: var(--accent2); color: #fff; font-size: 13px; text-align: center; letter-spacing: 0.3px; }
 </style>
 </head>
 <body>
 <div class="panel">
   <img class="banner" src="/banner.jpg" alt="Arkham Horror TTS">
+  <div class="test-banner">TEST: Watchtower update check</div>
 
   {% if mode == 'login' %}
   <form method="post">
